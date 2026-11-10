@@ -402,6 +402,29 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .lqtab td:not(:first-child){min-width:15em}
 .lqtab td:first-child{font-weight:600;color:var(--muted)}
 .lqvars{max-width:80ch}
+/* modo presentación */
+html.pres .phide{display:none!important}
+html.pres #lppres{display:none}
+html.pres .wrap{max-width:1680px;padding-bottom:90px}
+html.pres .etopic[data-route="edo-laplace"]{font-size:17px}
+html.pres .etopic[data-route="edo-laplace"] p,html.pres .etopic[data-route="edo-laplace"] li,html.pres .etopic[data-route="edo-laplace"] td{font-size:17px}
+html.pres .etopic[data-route="edo-laplace"] h2{font-size:24px}
+html.pres .etopic[data-route="edo-laplace"] .lpw h3,html.pres .etopic[data-route="edo-laplace"] .lpidea h3{font-size:16px}
+html.pres .etopic[data-route="edo-laplace"] .lpp,html.pres .etopic[data-route="edo-laplace"] .lpidea p{max-width:95ch}
+html.pres .etopic[data-route="edo-laplace"] .region-desc{font-size:15px}
+html.pres .etopic[data-route="edo-laplace"] .lpidea{grid-template-columns:minmax(0,1fr);padding:24px 32px}
+html.pres .etopic[data-route="edo-laplace"] .formula{font-size:19px}
+html.pres .etopic[data-route="edo-laplace"] .lpflow{max-width:600px;margin:0 auto}
+html.pres .etopic[data-route="edo-laplace"] .lplist{max-width:95ch;font-size:17px}
+html.pres.ptitle .etopic[data-route="edo-laplace"] > header{min-height:70vh;flex-direction:column;justify-content:center;align-items:flex-start;border:none}
+html.pres.ptitle .etopic[data-route="edo-laplace"] > header h1{font-size:clamp(44px,6vw,76px)}
+html.pres.ptitle .etopic[data-route="edo-laplace"] > header .lede{font-size:21px;max-width:60ch}
+.presbar{display:none;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;box-shadow:0 6px 22px rgba(0,0,0,.18);z-index:100;max-width:calc(100vw - 16px)}
+html.pres .presbar{display:flex}
+.presbar select{width:auto;max-width:min(46vw,380px);font-size:13px;padding:5px 6px}
+.presbar output{font:13px var(--mono);white-space:nowrap;color:var(--muted)}
+.presbar button{padding:6px 10px;white-space:nowrap}
+@media (max-width:600px){.presbar .pfull{display:none}}
 </style>
 
 
@@ -1246,6 +1269,7 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
   <div>
     <div class="eyebrow">Ecuaciones Diferenciales · IN1526C · Unidad 3 · Práctico 13</div>
     <h1>Transformada de Laplace</h1>
+    <button type="button" id="lppres" class="primary" style="margin-top:10px">▶ Presentar en clases</button>
   </div>
   <p class="lede">La transformada de Laplace cambia una función del tiempo \(t\) por una función de una nueva variable \(s\). Con ese cambio, derivar se vuelve multiplicar por \(s\), y un problema de valor inicial se vuelve una ecuación algebraica. Aquí vemos por qué sirve, cómo se ve la transformación, cómo se vuelve al tiempo con la inversa, y la usamos en el Práctico 13 y en problemas aplicados.</p>
 </header>
@@ -1381,12 +1405,12 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 <!-- ===== 3b. Álgebra lineal y Laplace ===== -->
 <section class="panel lpw" aria-label="Álgebra lineal y Laplace">
   <div class="view-head"><h2>3 · Álgebra lineal y Laplace: de la matriz a la integral</h2><span class="hint">Mueva α y β: la misma regla rige a ambos lados</span></div>
-  <p class="lpp">En Álgebra Lineal, una <b>transformación lineal</b> \(T:\mathbb{R}^n\to\mathbb{R}^m\) lleva <b>vectores</b> en vectores y se escribe con una matriz: \(T(\mathbf{x}) = A\mathbf{x}\). La transformada de Laplace también es lineal, pero lleva <b>funciones</b> en <b>funciones</b>: entra una curva completa \(f(t)\) y sale otra curva \(F(s)\), en otra variable. Las dos cumplen la misma regla, \(T(\alpha u + \beta v) = \alpha T(u) + \beta T(v)\). La diferencia está en los objetos: un vector de \(\mathbb{R}^2\) son 2 números, y una función son infinitos valores, uno para cada \(t\).</p>
-  <div class="lpctl">
+  <p class="lpp" data-pp="a">En Álgebra Lineal, una <b>transformación lineal</b> \(T:\mathbb{R}^n\to\mathbb{R}^m\) lleva <b>vectores</b> en vectores y se escribe con una matriz: \(T(\mathbf{x}) = A\mathbf{x}\). La transformada de Laplace también es lineal, pero lleva <b>funciones</b> en <b>funciones</b>: entra una curva completa \(f(t)\) y sale otra curva \(F(s)\), en otra variable. Las dos cumplen la misma regla, \(T(\alpha u + \beta v) = \alpha T(u) + \beta T(v)\). La diferencia está en los objetos: un vector de \(\mathbb{R}^2\) son 2 números, y una función son infinitos valores, uno para cada \(t\).</p>
+  <div class="lpctl" data-pp="a">
     <div class="slider"><label for="lqa">α</label><input type="range" id="lqa" min="-2" max="2" step="0.1" value="1"><output id="olqa"></output></div>
     <div class="slider"><label for="lqb">β</label><input type="range" id="lqb" min="-2" max="2" step="0.1" value="1"><output id="olqb"></output></div>
   </div>
-  <div class="cx-two">
+  <div class="cx-two" data-pp="a">
     <div class="cvplane lqcard">
       <h3>Álgebra lineal: \(T(\mathbf{x}) = A\mathbf{x}\) deforma el plano \(\mathbb{R}^2\)</h3>
       <div class="seg2" id="lqA">
@@ -1414,25 +1438,25 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
     </div>
   </div>
 
-  <h3 style="margin-top:8px">La integral es una «matriz» con infinitas filas y columnas</h3>
-  <p class="lpp">Recordemos el producto de una matriz por un vector: \((A\mathbf{x})_i = \sum_j a_{ij}\,x_j\). Ahora partimos \([0,T]\) en \(n\) instantes \(t_j\) y elegimos \(n\) valores \(s_i\). El vector \(\mathbf{x}\) es la lista de valores \(f(t_j)\), y la matriz tiene entradas \(a_{ij} = e^{-s_i t_j}\,\Delta t\). Cada fila del producto es una suma de Riemann de la integral de Laplace:</p>
-  <div class="formula">\[ \underbrace{\sum_{j=1}^{n} e^{-s_i t_j}\,f(t_j)\,\Delta t}_{\text{fila } i \text{ de } A\mathbf{x}} \;\xrightarrow[\;n\to\infty\;]{}\; \int_0^{\infty} e^{-s_i t}\,f(t)\,dt = F(s_i) \]</div>
-  <p class="lpp">El <b>núcleo</b> \(e^{-st}\) hace el papel de la matriz: \(s\) indica la fila y \(t\) la columna. Al refinar, la suma sobre \(j\) se vuelve una integral en \(t\), y los índices \(i\) y \(j\) pasan a ser variables continuas.</p>
-  <div class="lpctl">
+  <h3 data-pp="b" style="margin-top:8px">La integral es una «matriz» con infinitas filas y columnas</h3>
+  <p class="lpp" data-pp="b">Recordemos el producto de una matriz por un vector: \((A\mathbf{x})_i = \sum_j a_{ij}\,x_j\). Ahora partimos \([0,T]\) en \(n\) instantes \(t_j\) y elegimos \(n\) valores \(s_i\). El vector \(\mathbf{x}\) es la lista de valores \(f(t_j)\), y la matriz tiene entradas \(a_{ij} = e^{-s_i t_j}\,\Delta t\). Cada fila del producto es una suma de Riemann de la integral de Laplace:</p>
+  <div class="formula" data-pp="b">\[ \underbrace{\sum_{j=1}^{n} e^{-s_i t_j}\,f(t_j)\,\Delta t}_{\text{fila } i \text{ de } A\mathbf{x}} \;\xrightarrow[\;n\to\infty\;]{}\; \int_0^{\infty} e^{-s_i t}\,f(t)\,dt = F(s_i) \]</div>
+  <p class="lpp" data-pp="b">El <b>núcleo</b> \(e^{-st}\) hace el papel de la matriz: \(s\) indica la fila y \(t\) la columna. Al refinar, la suma sobre \(j\) se vuelve una integral en \(t\), y los índices \(i\) y \(j\) pasan a ser variables continuas.</p>
+  <div class="lpctl" data-pp="b">
     <div class="field"><label for="lqmf">Función f(t)</label><select id="lqmf">
       <option value="e">f(t) = e^(−t)</option><option value="sen">f(t) = sen(2t)</option><option value="one">f(t) = 1</option><option value="te">f(t) = t·e^(−t)</option></select></div>
     <div class="slider"><label for="lqn">n</label><input type="range" id="lqn" min="3" max="60" step="1" value="8"><output id="olqn"></output></div>
     <label class="check"><input type="checkbox" id="lqsp"> Cambiar f en un solo instante (t ≈ 2)</label>
   </div>
-  <div class="lqmat">
+  <div class="lqmat" data-pp="b">
     <div class="cvplane"><h3>Producto matriz × vector (pase el cursor por una fila)</h3><div class="canvas-box"><canvas class="chart" id="lqm"></canvas></div></div>
     <div class="cvplane"><h3>Cada fila da un valor de F(s)</h3><div class="canvas-box"><canvas class="chart" id="lqmc"></canvas><div class="tip" hidden></div></div>
       <div class="legend"><span><i class="sw acc"></i>F(s) exacta</span><span><i class="sw num"></i>filas de A<b>x</b> (n valores)</span></div></div>
   </div>
-  <div class="region-desc" id="lqmread"></div>
+  <div class="region-desc" data-pp="b" id="lqmread"></div>
 
-  <h3 style="margin-top:8px">Comparación lado a lado</h3>
-  <div style="overflow-x:auto"><table class="regimes lqtab">
+  <h3 data-pp="c" style="margin-top:8px">Comparación lado a lado</h3>
+  <div data-pp="c" style="overflow-x:auto"><table class="regimes lqtab">
     <tr><th></th><th>Transformación lineal (Álgebra Lineal)</th><th>Transformada de Laplace</th></tr>
     <tr><td>Qué transforma</td><td>Vectores \(\mathbf{x}\in\mathbb{R}^n\): \(n\) números</td><td>Funciones \(f(t)\), \(t\ge 0\): un valor para cada \(t\), infinitos números</td></tr>
     <tr><td>Qué entrega</td><td>Un vector \(A\mathbf{x}\in\mathbb{R}^m\)</td><td>Una función \(F(s)\) de otra variable</td></tr>
@@ -1446,8 +1470,8 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
     <tr><td>Para qué sirve</td><td>Cambiar de base para que \(A\) quede diagonal: \(P^{-1}AP=D\)</td><td>Cambiar de dominio para que derivar se vuelva multiplicar: \(\mathcal{L}\{y'\}=sY-y(0)\)</td></tr>
     <tr><td>Resolver</td><td>\(A\mathbf{x}=\mathbf{b}\ \Rightarrow\ \mathbf{x}=A^{-1}\mathbf{b}\)</td><td>\(ay''+by'+cy=g\ \Rightarrow\ (as^2+bs+c)\,Y=G+\text{(cond. iniciales)}\ \Rightarrow\ y=\mathcal{L}^{-1}\{Y\}\)</td></tr>
   </table></div>
-  <p class="hint"><b>Sobre los nombres.</b> Un <i>funcional</i> lleva una función a un <b>número</b>. Si se fija \(s\), la regla \(f\mapsto F(s)\) es un funcional lineal: es una sola fila de la «matriz». La transformada completa lleva funciones a <b>funciones</b>, y por eso se la llama <i>transformación integral</i> u <i>operador lineal</i> entre espacios de funciones.</p>
-  <ol class="vars lqvars">
+  <p class="hint" data-pp="c"><b>Sobre los nombres.</b> Un <i>funcional</i> lleva una función a un <b>número</b>. Si se fija \(s\), la regla \(f\mapsto F(s)\) es un funcional lineal: es una sola fila de la «matriz». La transformada completa lleva funciones a <b>funciones</b>, y por eso se la llama <i>transformación integral</i> u <i>operador lineal</i> entre espacios de funciones.</p>
+  <ol class="vars lqvars" data-pp="c">
     <li>Elija la proyección y ponga α = 1, β = −1.8. El vector αu + βv no es cero, pero ¿cuánto vale A(αu + βv)? Por eso la proyección no tiene inversa. ¿Puede pasar algo así en Laplace con dos funciones continuas distintas?</li>
     <li>En el producto matriz × vector, active el cambio en un solo instante y suba n. ¿Cómo cambia el efecto sobre F(s)? ¿Qué pasa en el límite?</li>
     <li>Con f = sen(2t) y n = 4, la aproximación es mala. ¿Cuántas columnas hacen falta para que las filas sigan a la curva exacta? ¿Por qué esta f pide más columnas que e<sup>−t</sup>?</li>
@@ -3626,6 +3650,81 @@ const lqPick=ev=>{const cv=$('#lqm'),c=cv._lq;if(!c)return;const r=cv.getBoundin
 $('#lqm').addEventListener('pointermove',lqPick);$('#lqm').addEventListener('pointerdown',lqPick);
 hover($('#lqt'),lqFun,'t');hover($('#lqs'),lqFun,'s');hover($('#lqmc'),lqMat,'s');
 LQ.row=2;
+
+/* =========================================================
+   Modo presentación
+   ========================================================= */
+const PRES={on:false,i:0,list:[],bar:null};
+function presSlides(){
+  const T=$('.etopic[data-route="edo-laplace"]'),q=s=>T.querySelector(s);
+  const idea=q('section[aria-label="Idea de la transformada"]'),al=q('section[aria-label="Álgebra lineal y Laplace"]'),vh=al.querySelector(':scope > .view-head');
+  const L=[
+    {t:'Transformada de Laplace',e:[q(':scope > header')],title:true},
+    {t:'Definición y por qué sirve',e:[idea.children[0]]},
+    {t:'El camino de Laplace y dónde se usa',e:[idea.children[1]]},
+    {t:'Tabla básica y propiedades',e:[idea.children[2]]},
+    {t:'1 · Cómo se construye F(s)',e:[q('section[aria-label="Cómo se construye F(s)"]')]},
+    {t:'2 · El plano complejo s',e:[q('section[aria-label="El plano s"]')]}
+  ];
+  [['a','3 · Misma regla: matriz y Laplace'],['b','3 · La integral como una matriz'],['c','3 · Comparación lado a lado']].forEach(([k,t])=>L.push({t,e:[vh,...al.querySelectorAll(':scope > [data-pp="'+k+'"]')]}));
+  L.push({t:'Volver al tiempo: la transformada inversa',e:[q('section[aria-label="La transformada inversa"]')]});
+  $$('#lpbar button').forEach(b=>L.push({t:'Problema '+b.dataset.lp+' · '+b.querySelector('small').textContent,e:[q('.edo-top')],go:()=>b.click()}));
+  return L;
+}
+function presBar(){
+  if(PRES.bar)return PRES.bar;
+  const d=document.createElement('div');d.className='presbar';d.setAttribute('role','toolbar');d.setAttribute('aria-label','Presentación');
+  d.innerHTML='<button type="button" data-a="prev" aria-label="Diapositiva anterior">◀</button><select aria-label="Ir a la diapositiva"></select><output></output>'+
+    '<button type="button" data-a="next" aria-label="Diapositiva siguiente">▶</button><button type="button" data-a="full" class="pfull">⛶ Pantalla completa</button><button type="button" data-a="exit">✕ Salir</button>';
+  document.body.appendChild(d);
+  d.addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(a==='prev')presGo(PRES.i-1);else if(a==='next')presGo(PRES.i+1);else if(a==='exit')presExit();else if(a==='full')presFull();});
+  d.querySelector('select').addEventListener('change',e=>{presGo(+e.target.value);e.target.blur();});
+  if(!document.fullscreenEnabled)d.querySelector('.pfull').hidden=true;
+  PRES.bar=d;return d;
+}
+function presClear(){$$('.phide').forEach(e=>e.classList.remove('phide'));}
+function presGo(i){
+  const L=PRES.list;i=Math.max(0,Math.min(L.length-1,i));PRES.i=i;const S=L[i];
+  if(S.go)S.go();
+  presClear();
+  const keep=new Set(S.e.filter(Boolean)),chain=new Set();
+  keep.forEach(el=>{let p=el;while(p&&p!==document.body){chain.add(p);p=p.parentElement;}});
+  chain.forEach(el=>{if(keep.has(el))return;[...el.children].forEach(c=>{if(!chain.has(c))c.classList.add('phide');});});
+  [...document.body.children].forEach(c=>{if(!chain.has(c)&&!c.classList.contains('presbar'))c.classList.add('phide');});
+  document.documentElement.classList.toggle('ptitle',!!S.title);
+  const bar=presBar(),sel=bar.querySelector('select');sel.value=i;
+  bar.querySelector('output').textContent=(i+1)+' / '+L.length;
+  bar.querySelector('[data-a="prev"]').disabled=i===0;bar.querySelector('[data-a="next"]').disabled=i===L.length-1;
+  window.scrollTo(0,0);
+  requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));all();});
+}
+function presStart(){
+  PRES.list=presSlides();const bar=presBar(),sel=bar.querySelector('select');
+  sel.innerHTML=PRES.list.map((s,i)=>'<option value="'+i+'">'+(i+1)+'. '+s.t+'</option>').join('');
+  PRES.on=true;document.documentElement.classList.add('pres');presGo(0);
+}
+function presExit(){
+  if(!PRES.on)return;PRES.on=false;presClear();document.documentElement.classList.remove('pres','ptitle');
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+  requestAnimationFrame(()=>{window.dispatchEvent(new Event('resize'));all();$('#lppres').scrollIntoView({block:'center'});});
+}
+function presFull(){
+  try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{});}catch(e){}
+}
+$('#lppres').addEventListener('click',presStart);
+document.addEventListener('keydown',e=>{
+  if(!PRES.on||e.altKey||e.ctrlKey||e.metaKey)return;
+  const tg=e.target,tag=tg&&tg.tagName,field=tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA';
+  const k=e.key;
+  if(k==='Escape'){presExit();return;}
+  if(field&&k!=='PageDown'&&k!=='PageUp')return;
+  if(k==='ArrowRight'||k==='PageDown'||(k===' '&&tag!=='BUTTON')){e.preventDefault();presGo(PRES.i+1);}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();presGo(PRES.i-1);}
+  else if(k==='Home'){e.preventDefault();presGo(0);}
+  else if(k==='End'){e.preventDefault();presGo(PRES.list.length-1);}
+  else if(k==='f'||k==='F')presFull();
+});
+window.addEventListener('hashchange',()=>{if(PRES.on&&location.hash!=='#edo-laplace')presExit();});
 
 /* ---------- ciclo de vida ---------- */
 function all(){if(!isOn())return;w1All();pmapDraw();ptDraw();init3();theme3();lpDraw();lqAll();}

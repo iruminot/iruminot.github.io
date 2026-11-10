@@ -402,6 +402,29 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .lqtab td:not(:first-child){min-width:15em}
 .lqtab td:first-child{font-weight:600;color:var(--muted)}
 .lqvars{max-width:80ch}
+/* modo presentación */
+html.pres .phide{display:none!important}
+html.pres #lppres{display:none}
+html.pres .wrap{max-width:1680px;padding-bottom:90px}
+html.pres .etopic[data-route="edo-laplace"]{font-size:17px}
+html.pres .etopic[data-route="edo-laplace"] p,html.pres .etopic[data-route="edo-laplace"] li,html.pres .etopic[data-route="edo-laplace"] td{font-size:17px}
+html.pres .etopic[data-route="edo-laplace"] h2{font-size:24px}
+html.pres .etopic[data-route="edo-laplace"] .lpw h3,html.pres .etopic[data-route="edo-laplace"] .lpidea h3{font-size:16px}
+html.pres .etopic[data-route="edo-laplace"] .lpp,html.pres .etopic[data-route="edo-laplace"] .lpidea p{max-width:95ch}
+html.pres .etopic[data-route="edo-laplace"] .region-desc{font-size:15px}
+html.pres .etopic[data-route="edo-laplace"] .lpidea{grid-template-columns:minmax(0,1fr);padding:24px 32px}
+html.pres .etopic[data-route="edo-laplace"] .formula{font-size:19px}
+html.pres .etopic[data-route="edo-laplace"] .lpflow{max-width:600px;margin:0 auto}
+html.pres .etopic[data-route="edo-laplace"] .lplist{max-width:95ch;font-size:17px}
+html.pres.ptitle .etopic[data-route="edo-laplace"] > header{min-height:70vh;flex-direction:column;justify-content:center;align-items:flex-start;border:none}
+html.pres.ptitle .etopic[data-route="edo-laplace"] > header h1{font-size:clamp(44px,6vw,76px)}
+html.pres.ptitle .etopic[data-route="edo-laplace"] > header .lede{font-size:21px;max-width:60ch}
+.presbar{display:none;position:fixed;left:50%;bottom:12px;transform:translateX(-50%);gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 8px;box-shadow:0 6px 22px rgba(0,0,0,.18);z-index:100;max-width:calc(100vw - 16px)}
+html.pres .presbar{display:flex}
+.presbar select{width:auto;max-width:min(46vw,380px);font-size:13px;padding:5px 6px}
+.presbar output{font:13px var(--mono);white-space:nowrap;color:var(--muted)}
+.presbar button{padding:6px 10px;white-space:nowrap}
+@media (max-width:600px){.presbar .pfull{display:none}}
 </style>
 
 
