@@ -385,6 +385,14 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .fr i:first-child{border-bottom:1px solid currentColor}
 .etopic[data-route="edo-laplace"] mjx-container:not([display=true]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
 .lpside input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
+.lqcard{gap:10px}
+.lqmat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:900px){.lqmat{grid-template-columns:minmax(0,1fr)}}
+#lqm{touch-action:none;cursor:crosshair}
+.lqtab td{vertical-align:top;font-size:14px}
+.lqtab td:not(:first-child){min-width:15em}
+.lqtab td:first-child{font-weight:600;color:var(--muted)}
+.lqvars{max-width:80ch}
 </style>
 
 <div class="wrap">
@@ -1760,6 +1768,82 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
     <tr><td>Par \(\pm i\omega\) sobre el eje imaginario</td><td>\(\operatorname{sen}\omega t\), \(\cos\omega t\)</td><td>Oscila para siempre (sin roce)</td></tr>
     <tr><td>Semiplano derecho, σ &gt; 0</td><td>\(e^{\sigma t}\cdots\)</td><td>Crece sin límite: sistema inestable</td></tr>
   </table></div>
+</section>
+
+<!-- ===== 3b. Álgebra lineal y Laplace ===== -->
+<section class="panel lpw" aria-label="Álgebra lineal y Laplace">
+  <div class="view-head"><h2>3 · Álgebra lineal y Laplace: de la matriz a la integral</h2><span class="hint">Mueva α y β: la misma regla rige a ambos lados</span></div>
+  <p class="lpp">En Álgebra Lineal, una <b>transformación lineal</b> \(T:\mathbb{R}^n\to\mathbb{R}^m\) lleva <b>vectores</b> en vectores y se escribe con una matriz: \(T(\mathbf{x}) = A\mathbf{x}\). La transformada de Laplace también es lineal, pero lleva <b>funciones</b> en <b>funciones</b>: entra una curva completa \(f(t)\) y sale otra curva \(F(s)\), en otra variable. Las dos cumplen la misma regla, \(T(\alpha u + \beta v) = \alpha T(u) + \beta T(v)\). La diferencia está en los objetos: un vector de \(\mathbb{R}^2\) son 2 números, y una función son infinitos valores, uno para cada \(t\).</p>
+  <div class="lpctl">
+    <div class="slider"><label for="lqa">α</label><input type="range" id="lqa" min="-2" max="2" step="0.1" value="1"><output id="olqa"></output></div>
+    <div class="slider"><label for="lqb">β</label><input type="range" id="lqb" min="-2" max="2" step="0.1" value="1"><output id="olqb"></output></div>
+  </div>
+  <div class="cx-two">
+    <div class="cvplane lqcard">
+      <h3>Álgebra lineal: \(T(\mathbf{x}) = A\mathbf{x}\) deforma el plano \(\mathbb{R}^2\)</h3>
+      <div class="seg2" id="lqA">
+        <button type="button" data-k="shear" aria-pressed="true">Cizalle</button>
+        <button type="button" data-k="rot">Rotación y estiramiento</button>
+        <button type="button" data-k="esc">Escalamiento</button>
+        <button type="button" data-k="proy">Proyección (det A = 0)</button>
+      </div>
+      <div class="sweep"><button type="button" id="lqplay">▶ Deformar</button><input type="range" id="lqk" min="0" max="1000" value="1000" aria-label="Deformación de la identidad a A"><output id="olqk"></output></div>
+      <div class="canvas-box"><canvas class="chart" id="lqv"></canvas></div>
+      <div class="legend"><span><i class="sw acc"></i>A<b>u</b></span><span><i class="sw imc"></i>A<b>v</b></span><span><i class="sw num"></i>A(α<b>u</b> + β<b>v</b>)</span><span><i class="sw jlo"></i>cuadrado unitario → paralelogramo</span></div>
+      <div class="region-desc" id="lqvread"></div>
+    </div>
+    <div class="cvplane lqcard">
+      <h3>Laplace: \(\mathcal{L}\{f\} = F\) lleva una curva en t a una curva en s</h3>
+      <div class="seg2" id="lqF">
+        <button type="button" data-k="0" aria-pressed="true">e⁻ᵗ y sen 2t</button>
+        <button type="button" data-k="1">1 y t</button>
+        <button type="button" data-k="2">cos t y e⁻²ᵗ</button>
+      </div>
+      <div class="canvas-box"><canvas class="chart" id="lqt"></canvas><div class="tip" hidden></div></div>
+      <div class="canvas-box"><canvas class="chart" id="lqs"></canvas><div class="tip" hidden></div></div>
+      <div class="legend"><span><i class="sw acc"></i>f y F</span><span><i class="sw imc"></i>g y G</span><span><i class="sw num"></i>αf + βg y su transformada</span><span><i class="sw" style="background:var(--ink)"></i>integral calculada numéricamente</span></div>
+      <div class="region-desc" id="lqfread"></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:8px">La integral es una «matriz» con infinitas filas y columnas</h3>
+  <p class="lpp">Recordemos el producto de una matriz por un vector: \((A\mathbf{x})_i = \sum_j a_{ij}\,x_j\). Ahora partimos \([0,T]\) en \(n\) instantes \(t_j\) y elegimos \(n\) valores \(s_i\). El vector \(\mathbf{x}\) es la lista de valores \(f(t_j)\), y la matriz tiene entradas \(a_{ij} = e^{-s_i t_j}\,\Delta t\). Cada fila del producto es una suma de Riemann de la integral de Laplace:</p>
+  <div class="formula">\[ \underbrace{\sum_{j=1}^{n} e^{-s_i t_j}\,f(t_j)\,\Delta t}_{\text{fila } i \text{ de } A\mathbf{x}} \;\xrightarrow[\;n\to\infty\;]{}\; \int_0^{\infty} e^{-s_i t}\,f(t)\,dt = F(s_i) \]</div>
+  <p class="lpp">El <b>núcleo</b> \(e^{-st}\) hace el papel de la matriz: \(s\) indica la fila y \(t\) la columna. Al refinar, la suma sobre \(j\) se vuelve una integral en \(t\), y los índices \(i\) y \(j\) pasan a ser variables continuas.</p>
+  <div class="lpctl">
+    <div class="field"><label for="lqmf">Función f(t)</label><select id="lqmf">
+      <option value="e">f(t) = e^(−t)</option><option value="sen">f(t) = sen(2t)</option><option value="one">f(t) = 1</option><option value="te">f(t) = t·e^(−t)</option></select></div>
+    <div class="slider"><label for="lqn">n</label><input type="range" id="lqn" min="3" max="60" step="1" value="8"><output id="olqn"></output></div>
+    <label class="check"><input type="checkbox" id="lqsp"> Cambiar f en un solo instante (t ≈ 2)</label>
+  </div>
+  <div class="lqmat">
+    <div class="cvplane"><h3>Producto matriz × vector (pase el cursor por una fila)</h3><div class="canvas-box"><canvas class="chart" id="lqm"></canvas></div></div>
+    <div class="cvplane"><h3>Cada fila da un valor de F(s)</h3><div class="canvas-box"><canvas class="chart" id="lqmc"></canvas><div class="tip" hidden></div></div>
+      <div class="legend"><span><i class="sw acc"></i>F(s) exacta</span><span><i class="sw num"></i>filas de A<b>x</b> (n valores)</span></div></div>
+  </div>
+  <div class="region-desc" id="lqmread"></div>
+
+  <h3 style="margin-top:8px">Comparación lado a lado</h3>
+  <div style="overflow-x:auto"><table class="regimes lqtab">
+    <tr><th></th><th>Transformación lineal (Álgebra Lineal)</th><th>Transformada de Laplace</th></tr>
+    <tr><td>Qué transforma</td><td>Vectores \(\mathbf{x}\in\mathbb{R}^n\): \(n\) números</td><td>Funciones \(f(t)\), \(t\ge 0\): un valor para cada \(t\), infinitos números</td></tr>
+    <tr><td>Qué entrega</td><td>Un vector \(A\mathbf{x}\in\mathbb{R}^m\)</td><td>Una función \(F(s)\) de otra variable</td></tr>
+    <tr><td>La regla</td><td>\((A\mathbf{x})_i=\sum_j a_{ij}x_j\)</td><td>\(F(s)=\int_0^\infty e^{-st}f(t)\,dt\): la suma se vuelve integral</td></tr>
+    <tr><td>Quién la representa</td><td>Una matriz \(m\times n\) (finita)</td><td>El núcleo \(e^{-st}\): una «matriz» de índices continuos \(s\) y \(t\)</td></tr>
+    <tr><td>Linealidad</td><td>\(A(\alpha\mathbf{u}+\beta\mathbf{v})=\alpha A\mathbf{u}+\beta A\mathbf{v}\)</td><td>\(\mathcal{L}\{\alpha f+\beta g\}=\alpha F+\beta G\)</td></tr>
+    <tr><td>¿Siempre existe?</td><td>Sí, \(A\mathbf{x}\) está definido para todo \(\mathbf{x}\)</td><td>No: la integral debe converger. Se pide \(f\) de orden exponencial y \(s&gt;c\)</td></tr>
+    <tr><td>Inversa</td><td>\(A^{-1}\) existe si \(\det A\neq 0\); se calcula con Gauss–Jordan</td><td>\(\mathcal{L}^{-1}\) es única entre funciones continuas (Lerch); se calcula con tabla y fracciones parciales, no con una matriz inversa</td></tr>
+    <tr><td>Cuándo se pierde información</td><td>Si \(\det A=0\), vectores distintos tienen la misma imagen (núcleo \(\neq\{\mathbf{0}\}\))</td><td>Si \(f\) cambia en un solo instante, la integral no cambia: \(F\) es la misma. Por eso la unicidad se enuncia para funciones continuas</td></tr>
+    <tr><td>Vectores propios</td><td>\(A\mathbf{v}=\lambda\mathbf{v}\)</td><td>\(\dfrac{d}{dt}e^{at}=a\,e^{at}\): \(e^{at}\) es una «función propia» de derivar, y \(\mathcal{L}\{e^{at}\}=\dfrac{1}{s-a}\) tiene su polo justo en \(s=a\)</td></tr>
+    <tr><td>Para qué sirve</td><td>Cambiar de base para que \(A\) quede diagonal: \(P^{-1}AP=D\)</td><td>Cambiar de dominio para que derivar se vuelva multiplicar: \(\mathcal{L}\{y'\}=sY-y(0)\)</td></tr>
+    <tr><td>Resolver</td><td>\(A\mathbf{x}=\mathbf{b}\ \Rightarrow\ \mathbf{x}=A^{-1}\mathbf{b}\)</td><td>\(ay''+by'+cy=g\ \Rightarrow\ (as^2+bs+c)\,Y=G+\text{(cond. iniciales)}\ \Rightarrow\ y=\mathcal{L}^{-1}\{Y\}\)</td></tr>
+  </table></div>
+  <p class="hint"><b>Sobre los nombres.</b> Un <i>funcional</i> lleva una función a un <b>número</b>. Si se fija \(s\), la regla \(f\mapsto F(s)\) es un funcional lineal: es una sola fila de la «matriz». La transformada completa lleva funciones a <b>funciones</b>, y por eso se la llama <i>transformación integral</i> u <i>operador lineal</i> entre espacios de funciones.</p>
+  <ol class="vars lqvars">
+    <li>Elija la proyección y ponga α = 1, β = −1.8. El vector αu + βv no es cero, pero ¿cuánto vale A(αu + βv)? Por eso la proyección no tiene inversa. ¿Puede pasar algo así en Laplace con dos funciones continuas distintas?</li>
+    <li>En el producto matriz × vector, active el cambio en un solo instante y suba n. ¿Cómo cambia el efecto sobre F(s)? ¿Qué pasa en el límite?</li>
+    <li>Con f = sen(2t) y n = 4, la aproximación es mala. ¿Cuántas columnas hacen falta para que las filas sigan a la curva exacta? ¿Por qué esta f pide más columnas que e<sup>−t</sup>?</li>
+  </ol>
 </section>
 
 <!-- ===== 4. La inversa ===== -->
@@ -6802,10 +6886,143 @@ $$('#lpbar button').forEach(b=>b.addEventListener('click',()=>lpLoad(b.dataset.l
 $('#lprestore').addEventListener('click',()=>lpLoad(LP.id));
 hover($('#lpst'),lpDraw,'t');hover($('#lpsf'),lpDraw,'s');
 
+/* =========================================================
+   3 · Álgebra lineal y Laplace
+   ========================================================= */
+const LQ={a:1,b:1,A:'shear',k:1,pair:0,mf:'e',n:8,spike:false,row:null,anim:null};
+const LQA={shear:{M:[[1,1],[0,1]],n:'cizalle'},rot:{M:[[1.2,-0.8],[0.8,1.2]],n:'rotación y estiramiento'},esc:{M:[[1.6,0],[0,0.6]],n:'escalamiento'},proy:{M:[[1,0.5],[0.5,0.25]],n:'proyección'}};
+const LQU=[2,0.5],LQV=[0.5,1.5];
+const LQP=[
+  {f:t=>Math.exp(-t),g:t=>Math.sin(2*t),F:s=>1/(s+1),G:s=>2/(s*s+4),fn:'e<sup>−t</sup>',gn:'sen 2t',Fn:'<span class="fr"><i>1</i><i>s + 1</i></span>',Gn:'<span class="fr"><i>2</i><i>s<sup>2</sup> + 4</i></span>'},
+  {f:t=>1,g:t=>t,F:s=>1/s,G:s=>1/(s*s),fn:'1',gn:'t',Fn:'<span class="fr"><i>1</i><i>s</i></span>',Gn:'<span class="fr"><i>1</i><i>s<sup>2</sup></i></span>'},
+  {f:t=>Math.cos(t),g:t=>Math.exp(-2*t),F:s=>s/(s*s+1),G:s=>1/(s+2),fn:'cos t',gn:'e<sup>−2t</sup>',Fn:'<span class="fr"><i>s</i><i>s<sup>2</sup> + 1</i></span>',Gn:'<span class="fr"><i>1</i><i>s + 2</i></span>'}
+];
+const LQM={e:{f:t=>Math.exp(-t),F:s=>1/(s+1)},sen:{f:t=>Math.sin(2*t),F:s=>2/(s*s+4)},one:{f:t=>1,F:s=>1/s},te:{f:t=>t*Math.exp(-t),F:s=>1/((s+1)*(s+1))}};
+const v2=x=>'('+num(x[0])+', '+num(x[1])+')';
+const cf=(c,first)=>{const k=num(Math.abs(c)),m=k==='1'?'':k+'·';return first?(c<0?'−':'')+m:(c<0?' − ':' + ')+m;};
+function arrow(g,X,Y,from,to,col,w){
+  const x0=X(from[0]),y0=Y(from[1]),x1=X(to[0]),y1=Y(to[1]),L=Math.hypot(x1-x0,y1-y0);
+  g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||2.6;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+  if(L<4)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,h=Math.min(11,L*0.4);
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-h*ux-h*0.5*uy,y1-h*uy+h*0.5*ux);g.lineTo(x1-h*ux+h*0.5*uy,y1-h*uy-h*0.5*ux);g.closePath();g.fill();
+}
+function lqVec(){
+  const cv=$('#lqv'),W0=cv.parentElement.clientWidth;const S=setup(cv,Math.max(240,Math.min(W0,400)));if(!S)return;const {g,W,H}=S;
+  const A=LQA[LQ.A].M,k=LQ.k,M=[[1-k+k*A[0][0],k*A[0][1]],[k*A[1][0],1-k+k*A[1][1]]];
+  const ap=p=>[M[0][0]*p[0]+M[0][1]*p[1],M[1][0]*p[0]+M[1][1]*p[1]];
+  const R=4.2,sc=Math.min(W,H)/(2*R),cx=W/2,cy=H/2,X=x=>cx+x*sc,Y=y=>cy-y*sc;
+  const ink=tok('--ink'),line=tok('--line'),muted=tok('--muted'),acc=tok('--accent'),im=tok('--im'),nc=tok('--num');
+  // cuadrícula original
+  g.lineWidth=1;g.strokeStyle=line;for(let i=-8;i<=8;i++){g.beginPath();g.moveTo(X(i),Y(-8));g.lineTo(X(i),Y(8));g.moveTo(X(-8),Y(i));g.lineTo(X(8),Y(i));g.stroke();}
+  // cuadrícula transformada
+  g.strokeStyle=alpha(acc,.45);g.lineWidth=1.1;
+  for(let i=-8;i<=8;i++){[[ [i,-8],[i,8] ],[ [-8,i],[8,i] ]].forEach(([p,q])=>{const P=ap(p),Q=ap(q);g.beginPath();g.moveTo(X(P[0]),Y(P[1]));g.lineTo(X(Q[0]),Y(Q[1]));g.stroke();});}
+  // ejes
+  g.strokeStyle=muted;g.lineWidth=1;g.beginPath();g.moveTo(0,Y(0)+.5);g.lineTo(W,Y(0)+.5);g.moveTo(X(0)+.5,0);g.lineTo(X(0)+.5,H);g.stroke();
+  // cuadrado unitario
+  const sq=[[0,0],[1,0],[1,1],[0,1]].map(ap);g.fillStyle=alpha(acc,.16);g.strokeStyle=acc;g.lineWidth=1.4;g.beginPath();sq.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.closePath();g.fill();g.stroke();
+  // vectores
+  const Au=ap(LQU),Av=ap(LQV),aAu=[LQ.a*Au[0],LQ.a*Au[1]],bAv=[LQ.b*Av[0],LQ.b*Av[1]],W2=[aAu[0]+bAv[0],aAu[1]+bAv[1]];
+  g.setLineDash([5,4]);g.lineWidth=1.3;g.strokeStyle=muted;g.beginPath();
+  g.moveTo(X(0),Y(0));g.lineTo(X(aAu[0]),Y(aAu[1]));g.lineTo(X(W2[0]),Y(W2[1]));g.lineTo(X(bAv[0]),Y(bAv[1]));g.closePath();g.stroke();g.setLineDash([]);
+  arrow(g,X,Y,[0,0],Au,acc);arrow(g,X,Y,[0,0],Av,im);arrow(g,X,Y,[0,0],W2,nc,3.2);
+  g.font='600 13px "IBM Plex Sans", sans-serif';g.textBaseline='bottom';
+  [[Au,acc,'Au'],[Av,im,'Av'],[W2,nc,'A(αu+βv)']].forEach(([p,c,t])=>{if(Math.hypot(p[0],p[1])<0.05)return;g.fillStyle=c;g.textAlign=p[0]>=0?'left':'right';g.fillText(t,X(p[0])+(p[0]>=0?5:-5),Y(p[1])-3);});
+  if(Math.hypot(W2[0],W2[1])<0.05){g.fillStyle=nc;g.beginPath();g.arc(X(0),Y(0),5,0,7);g.fill();}
+  // lectura (con A completa)
+  const T=p=>[A[0][0]*p[0]+A[0][1]*p[1],A[1][0]*p[0]+A[1][1]*p[1]];
+  const w=[LQ.a*LQU[0]+LQ.b*LQV[0],LQ.a*LQU[1]+LQ.b*LQV[1]],Tw=T(w),det=A[0][0]*A[1][1]-A[0][1]*A[1][0];
+  let h='A = [['+num(A[0][0])+', '+num(A[0][1])+'], ['+num(A[1][0])+', '+num(A[1][1])+']] ('+LQA[LQ.A].n+'),  det A = '+num(det)+'<br>'+
+    'u = '+v2(LQU)+', v = '+v2(LQV)+',  αu + βv = '+v2(w)+'<br>'+
+    'A(αu + βv) = '+v2(Tw)+' = '+cf(LQ.a,true)+v2(T(LQU))+cf(LQ.b)+v2(T(LQV))+'  ✓ lineal';
+  if(Math.abs(det)<1e-9)h+='<br><b>det A = 0:</b> todo el plano se aplasta sobre una recta. Vectores distintos van a la misma imagen y A no tiene inversa.';
+  else h+='<br>Un punto va a un punto: las rectas siguen rectas y paralelas, y el área del cuadrado se multiplica por |det A| = '+num(Math.abs(det))+'.';
+  if(k<0.999)h+='<br><span class="hint">Deformación al '+Math.round(k*100)+' %: la figura pasa de la identidad I a A.</span>';
+  $('#lqvread').innerHTML=h;$('#olqk').textContent=Math.round(k*100)+' %';
+}
+function lqFun(){
+  const P=LQP[LQ.pair],a=LQ.a,b=LQ.b,acc=tok('--accent'),im=tok('--im'),nc=tok('--num'),ink=tok('--ink');
+  const ft=[],gt=[],ht=[];for(let i=0;i<=400;i++){const t=8*i/400;ft.push([t,P.f(t)]);gt.push([t,P.g(t)]);ht.push([t,a*P.f(t)+b*P.g(t)]);}
+  let lo=0,hi=0;ft.concat(gt,ht).forEach(p=>{lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);});const cap=LQ.pair===1?Math.max(3,Math.abs(a)+Math.abs(b))*3:Infinity;
+  lo=Math.max(lo,-cap);hi=Math.min(hi,cap);const m=(hi-lo)*0.08||1;
+  plot($('#lqt'),{h:190,xr:[0,8],yr:[lo-m,hi+m],xlab:'t',ylab:'dominio t',series:[{pts:ft,color:acc,width:1.6,label:'f'},{pts:gt,color:im,width:1.6,label:'g'},{pts:ht,color:nc,width:2.8,label:'αf + βg'}]});
+  const s0=0.4,s1=5,Fs=[],Gs=[],Hs=[],dots=[];
+  for(let i=0;i<=300;i++){const s=s0+(s1-s0)*i/300;Fs.push([s,P.F(s)]);Gs.push([s,P.G(s)]);Hs.push([s,a*P.F(s)+b*P.G(s)]);}
+  for(let i=0;i<=9;i++){const s=0.6+i*0.48;dots.push([s,simpson(t=>(a*P.f(t)+b*P.g(t))*Math.exp(-s*t),0,60,3000)]);}
+  let l2=0,h2=0;Fs.concat(Gs,Hs).forEach(p=>{l2=Math.min(l2,p[1]);h2=Math.max(h2,p[1]);});const c2=Math.max(Math.abs(a)+Math.abs(b),1)*(LQ.pair===1?2.2:1.2);
+  l2=Math.max(l2,-c2);h2=Math.min(h2,c2);const m2=(h2-l2)*0.08||1;
+  plot($('#lqs'),{h:190,xr:[s0,s1],yr:[l2-m2,h2+m2],xlab:'s',ylab:'dominio s',series:[{pts:Fs,color:acc,width:1.6,label:'F'},{pts:Gs,color:im,width:1.6,label:'G'},{pts:Hs,color:nc,width:2.8,label:'αF + βG'},{pts:dots,color:ink,dots:true,dotsOnly:true,r:3.4}]});
+  $('#lqfread').innerHTML='ℒ{'+cf(a,true)+P.fn+cf(b)+P.gn+'} = '+cf(a,true)+P.Fn+cf(b)+P.Gn+'<br>'+
+    'Los puntos negros son la integral ∫ e<sup>−st</sup>(αf + βg) dt calculada numéricamente: caen sobre αF + βG.<br>'+
+    'Una <b>curva entera</b> va a otra curva. Cada valor F(s) depende de <b>todos</b> los valores de f(t) en t ≥ 0, ponderados por e<sup>−st</sup>.';
+}
+function lqMatData(){
+  const n=LQ.n,T=10,dt=T/n,F=LQM[LQ.mf],s0=0.5,s1=4;
+  const t=[],s=[],x=[];for(let j=0;j<n;j++){t.push((j+0.5)*dt);x.push(F.f((j+0.5)*dt));}
+  const js=LQ.spike?Math.min(n-1,Math.floor(2/dt)):-1;if(js>=0)x[js]+=4;
+  for(let i=0;i<n;i++)s.push(n===1?s0:s0+(s1-s0)*i/(n-1));
+  const K=s.map(si=>t.map(tj=>Math.exp(-si*tj)*dt)),y=K.map(r=>r.reduce((a,v,j)=>a+v*x[j],0));
+  return {n,T,dt,t,s,x,K,y,js,F};
+}
+function lqMat(){
+  const D=lqMatData(),cv=$('#lqm'),W0=cv.parentElement.clientWidth;
+  const H=Math.max(230,Math.min(360,W0*0.72)),S=setup(cv,H);if(!S)return;const {g,W}=S;
+  const ink=tok('--ink'),muted=tok('--muted'),acc=tok('--accent'),nc=tok('--num'),line=tok('--line'),panel=tok('--panel');
+  const top=30,side=Math.min(H-top-8,W-150),cw=Math.max(12,Math.min(24,side/8)),mx=34,ch=side/D.n,cwm=side/D.n;
+  const fx=mx+side+28,yx=fx+cw+30;cv._lq={top,mx,side,ch};
+  const kmax=Math.max(...D.K[0]);
+  for(let i=0;i<D.n;i++)for(let j=0;j<D.n;j++){g.fillStyle=alpha(acc,0.06+0.94*D.K[i][j]/kmax);g.fillRect(mx+j*cwm,top+i*ch,Math.ceil(cwm),Math.ceil(ch));}
+  const xm=Math.max(...D.x.map(Math.abs),1e-9),ym=Math.max(...D.y.map(Math.abs),1e-9);
+  const cell=(v,m)=>v>=0?alpha(acc,0.08+0.92*v/m):alpha(nc,0.08+0.92*(-v)/m);
+  for(let j=0;j<D.n;j++){g.fillStyle=j===D.js?nc:cell(D.x[j],xm);g.fillRect(fx,top+j*ch,cw,Math.ceil(ch));}
+  for(let i=0;i<D.n;i++){g.fillStyle=cell(D.y[i],ym);g.fillRect(yx,top+i*ch,cw,Math.ceil(ch));}
+  g.strokeStyle=line;g.lineWidth=1;[[mx,side],[fx,cw],[yx,cw]].forEach(([x0,w])=>g.strokeRect(x0+.5,top+.5,w,side));
+  g.fillStyle=ink;g.font='600 18px "IBM Plex Sans", sans-serif';g.textAlign='center';g.textBaseline='middle';
+  g.fillText('×',mx+side+14,top+side/2);g.fillText('=',fx+cw+15,top+side/2);
+  g.font='12px "IBM Plex Mono", monospace';g.fillStyle=muted;g.textBaseline='bottom';
+  g.fillText('A: aᵢⱼ = e^(−sᵢtⱼ)Δt',mx+side/2,top-14);g.fillText('t →',mx+side/2,top-1);g.fillText('x = f(tⱼ)',fx+cw/2,top-14);g.fillText('Ax',yx+cw/2,top-14);
+  g.textBaseline='middle';g.fillText('s',mx-14,top+side/2-9);g.fillText('↓',mx-14,top+side/2+9);
+  if(LQ.row!=null&&LQ.row<D.n){const i=LQ.row;g.strokeStyle=nc;g.lineWidth=2;g.strokeRect(mx,top+i*ch,side,Math.max(ch,2));g.strokeRect(fx-1,top,cw+2,side);g.strokeRect(yx-1,top+i*ch,cw+2,Math.max(ch,2));}
+  // gráfico F(s)
+  const ex=[],pts=D.s.map((s,i)=>[s,D.y[i]]);for(let i=0;i<=300;i++){const s=0.4+3.7*i/300;ex.push([s,D.F.F(s)]);}
+  const r=LQ.row!=null&&LQ.row<D.n?LQ.row:null;
+  plot($('#lqmc'),{h:H,xr:[0.4,4.1],xlab:'s',series:[{pts:ex,color:acc,width:2.4,label:'F(s) exacta'},{pts:pts,color:nc,width:1,alpha:.5,dots:true,r:3.6,label:'fila de Ax'}],
+    points:r!=null?[{x:D.s[r],y:D.y[r],color:nc,r:6.5}]:[]});
+  let err=0;D.s.forEach((s,i)=>{err=Math.max(err,Math.abs(D.y[i]-D.F.F(s)));});
+  let h='n = '+D.n+' columnas (t de 0 a '+D.T+', Δt = '+num(D.dt)+') y '+D.n+' filas (s de 0.5 a 4). Error máximo de las filas frente a F(s): '+num(err)+'.';
+  if(r!=null){const terms=D.K[r].map((k,j)=>k*D.x[j]);h+='<br><b>Fila '+(r+1)+', s = '+num(D.s[r])+':</b> Σ e<sup>−'+num(D.s[r])+'·tⱼ</sup> f(tⱼ) Δt = '+num(D.y[r])+';  exacto F('+num(D.s[r])+') = '+num(D.F.F(D.s[r]))+'.';}
+  else h+='<br>Pase el cursor o toque una fila de la matriz para ver su suma.';
+  if(LQ.spike){const dF=4*Math.exp(-0.5*D.t[D.js])*D.dt;
+    h+='<br><b>Cambio en un instante:</b> f(t) sube en 4 solo en la columna t = '+num(D.t[D.js])+'. Las filas se mueven a lo más '+num(dF)+' (proporcional a Δt). Al subir n eso tiende a 0: en el límite la integral no ve el cambio, y dos funciones que difieren en un punto tienen la misma F(s).';}
+  $('#lqmread').innerHTML=h;$('#olqn').textContent=D.n;
+}
+function lqAll(){$('#olqa').textContent=LQ.a.toFixed(1);$('#olqb').textContent=LQ.b.toFixed(1);lqVec();lqFun();lqMat();}
+function lqStop(){if(LQ.anim){cancelAnimationFrame(LQ.anim);LQ.anim=null;}$('#lqplay').textContent='▶ Deformar';}
+$('#lqa').addEventListener('input',e=>{LQ.a=+e.target.value;lqAll();});
+$('#lqb').addEventListener('input',e=>{LQ.b=+e.target.value;lqAll();});
+$('#lqk').addEventListener('input',e=>{lqStop();LQ.k=+e.target.value/1000;lqVec();});
+$$('#lqA button').forEach(b=>b.addEventListener('click',()=>{$$('#lqA button').forEach(x=>x.setAttribute('aria-pressed',x===b));LQ.A=b.dataset.k;lqVec();}));
+$$('#lqF button').forEach(b=>b.addEventListener('click',()=>{$$('#lqF button').forEach(x=>x.setAttribute('aria-pressed',x===b));LQ.pair=+b.dataset.k;lqFun();}));
+$('#lqplay').addEventListener('click',()=>{
+  if(LQ.anim){lqStop();return;}
+  $('#lqplay').textContent='■ Detener';const t0=performance.now();
+  const step=now=>{const u=Math.min(1,(now-t0)/1800);LQ.k=u<0.5?2*u*u:1-2*(1-u)*(1-u);$('#lqk').value=Math.round(LQ.k*1000);lqVec();
+    if(u<1)LQ.anim=requestAnimationFrame(step);else lqStop();};
+  LQ.anim=requestAnimationFrame(step);
+});
+$('#lqmf').addEventListener('change',e=>{LQ.mf=e.target.value;lqMat();});
+$('#lqn').addEventListener('input',e=>{LQ.n=+e.target.value;LQ.row=null;lqMat();});
+$('#lqsp').addEventListener('change',e=>{LQ.spike=e.target.checked;lqMat();});
+const lqPick=ev=>{const cv=$('#lqm'),c=cv._lq;if(!c)return;const r=cv.getBoundingClientRect(),y=ev.clientY-r.top,x=ev.clientX-r.left;
+  if(y<c.top||y>c.top+c.side||x<c.mx-14)return;const i=Math.min(LQ.n-1,Math.floor((y-c.top)/c.ch));if(i!==LQ.row){LQ.row=i;lqMat();}};
+$('#lqm').addEventListener('pointermove',lqPick);$('#lqm').addEventListener('pointerdown',lqPick);
+hover($('#lqt'),lqFun,'t');hover($('#lqs'),lqFun,'s');hover($('#lqmc'),lqMat,'s');
+LQ.row=2;
+
 /* ---------- ciclo de vida ---------- */
-function all(){if(!isOn())return;w1All();pmapDraw();ptDraw();init3();theme3();lpDraw();}
-const ro=new ResizeObserver(()=>{if(!isOn())return;w1Draw();pmapDraw();ptDraw();lpDraw();if(!D3.ok)init3();});
-['#lpc1','#lpc2','#lppm','#lppt','#lpsp','#lpsf','#lpst'].forEach(s=>ro.observe($(s).parentElement));
+function all(){if(!isOn())return;w1All();pmapDraw();ptDraw();init3();theme3();lpDraw();lqAll();}
+const ro=new ResizeObserver(()=>{if(!isOn())return;w1Draw();pmapDraw();ptDraw();lpDraw();lqAll();if(!D3.ok)init3();});
+['#lpc1','#lpc2','#lppm','#lppt','#lpsp','#lpsf','#lpst','#lqv','#lqt','#lqs','#lqm','#lqmc'].forEach(s=>ro.observe($(s).parentElement));
 ro.observe(D3.box);
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);}catch(e){}
 new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
