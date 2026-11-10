@@ -71,8 +71,9 @@
                    {"titulo": "Resonancia, pulsaciones y respuesta en frecuencia (Problemas 12 a 14)", "lab": "edo-resortes"}
                  ]},
                 {"titulo": "Transformada de Laplace",
-                 "temas": ["Definición, existencia y propiedades", "Transformada inversa y resolución de PVI", "Teoremas de traslación; Heaviside y delta de Dirac", "Convolución y ecuaciones integrales"],
-                 "recursos": []},
+                 "temas": ["Definición, existencia y propiedades", "Transformada inversa y resolución de PVI", "Teoremas de traslación; Heaviside y delta de Dirac", "Convolución y ecuaciones integrales"], "actual": true,
+                 "recursos": [{"titulo": "Transformada de Laplace: idea, plano s, inversa y Práctico 13", "lab": "edo-laplace"},
+                              {"titulo": "Problemas aplicados: mezcla, fármaco, pulsaciones y circuito RLC", "lab": "edo-laplace"}]},
                 {"titulo": "Sistemas de ecuaciones lineales",
                  "temas": ["Notación matricial", "Valores y vectores propios; forma de Jordan", "Matriz fundamental", "Sistemas no homogéneos", "Aplicaciones: compartimentos y redes eléctricas"],
                  "recursos": []}

@@ -343,6 +343,57 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .feplanes{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:16px;align-items:start}
 @media (max-width:860px){.feplanes{grid-template-columns:minmax(0,1fr)}}
 #femesh,#fepm{cursor:crosshair}
+[hidden]{display:none!important}
+/* ---------- EDO: Transformada de Laplace ---------- */
+:root{--m4:#7c4dbd;--m5:#9a6b00;--m6:#c2336b}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--m4:#b796ef;--m5:#e0b44a;--m6:#f07aa6} }
+:root[data-theme="dark"]{--m4:#b796ef;--m5:#e0b44a;--m6:#f07aa6}
+.lpidea{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+@media (max-width:900px){.lpidea{grid-template-columns:minmax(0,1fr)}}
+.lpidea p{margin:0 0 8px;max-width:68ch}
+.lplist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;max-width:62ch}
+.lpflow{display:block;width:100%;max-width:440px;height:auto}
+.lpflow .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.lpflow .bx.hl{fill:var(--accent-weak);stroke:var(--accent)}
+.lpflow text{fill:var(--ink);font:13px var(--body)}
+.lpflow .b{font-weight:600;font-size:14px}
+.lpflow .s{fill:var(--muted);font-size:12px}
+.lpflow .cap{fill:var(--muted);font:500 11px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.lpflow .op{font:italic 600 18px var(--display);fill:var(--accent)}
+.lpflow .arr{stroke:var(--accent);stroke-width:2;fill:none}
+.lpflow .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.lpflow .ah{fill:var(--accent)}
+.lptables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.lptab td{white-space:nowrap}
+.lpw{display:flex;flex-direction:column;gap:12px}
+.lpp{margin:0;max-width:80ch}
+.lpctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 22px;align-items:end}
+.lpctl .slider{grid-template-columns:2.2em 1fr 6ch}
+.lpctl .slider label{font:14px var(--mono);color:var(--ink)}
+.lpctl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:560px){.lpctl2{grid-template-columns:minmax(0,1fr)}}
+.lpctl2 .slider{grid-template-columns:6.4em 1fr 5ch}
+.lpctl2 .slider label{font-size:13px}
+.lpplane{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media (max-width:900px){.lpplane{grid-template-columns:minmax(0,1fr)}}
+#lppm{touch-action:none}
+.lpsidewrap{position:static}
+.lpside{display:flex;flex-direction:column;gap:10px}
+.lpside h2{margin:0}
+.lpw h3,.lpside h3{text-transform:none;letter-spacing:.01em;font-size:13.5px}
+.lpsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:560px){.lpsplit{grid-template-columns:minmax(0,1fr)}}
+.lpF{font-size:14px}
+.lppf{overflow-x:auto}
+.pft{font:13px var(--body)}
+.pft td,.pft th{text-align:left;vertical-align:middle;padding:5px 8px}
+.pft th{position:static;background:none}
+.pft td:nth-child(3),.pft td:nth-child(4){font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 1px}
+.fr i{font-style:normal;padding:0 2px}
+.fr i:first-child{border-bottom:1px solid currentColor}
+.etopic[data-route="edo-laplace"] mjx-container:not([display=true]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.lpside input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 </style>
 
 
@@ -350,9 +401,11 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 <section class="course" id="tab-edo" role="tabpanel" aria-labelledby="ctab-edo">
 <nav class="topics" aria-label="Temas de Ecuaciones Diferenciales">
   <span class="lbl">Tema:</span>
-  <a href="#edo-resortes" aria-current="page">Sistemas masa–resorte</a>
+  <a href="#edo-resortes" aria-current="page">1. Sistemas masa–resorte</a>
+  <a href="#edo-laplace">2. Transformada de Laplace</a>
   <span class="soon">Más temas se agregan durante el semestre</span>
 </nav>
+<div class="etopic" data-route="edo-resortes">
 <header>
   <div>
     <div class="eyebrow">Ecuaciones Diferenciales · IN1526C · Práctico 11</div>
@@ -1179,6 +1232,676 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 </div>
 </div>
 </div>
+</div>
+<div class="etopic" data-route="edo-laplace" hidden>
+<header>
+  <div>
+    <div class="eyebrow">Ecuaciones Diferenciales · IN1526C · Unidad 3 · Práctico 13</div>
+    <h1>Transformada de Laplace</h1>
+  </div>
+  <p class="lede">La transformada de Laplace cambia una función del tiempo \(t\) por una función de una nueva variable \(s\). Con ese cambio, derivar se vuelve multiplicar por \(s\), y un problema de valor inicial se vuelve una ecuación algebraica. Aquí vemos por qué sirve, cómo se ve la transformación, cómo se vuelve al tiempo con la inversa, y la usamos en el Práctico 13 y en problemas aplicados.</p>
+</header>
+
+<div class="edo">
+<!-- ===== 1. Idea y utilidad ===== -->
+<section class="panel lpidea" aria-label="Idea de la transformada">
+  <div>
+    <h3 style="margin-bottom:6px">Definición</h3>
+    <div class="formula">\[ \mathcal{L}\{f(t)\} = F(s) = \int_0^{\infty} e^{-st}\,f(t)\,dt \]</div>
+    <p>Para cada valor de \(s\) se multiplica \(f(t)\) por el <b>peso</b> \(e^{-st}\) y se calcula el área bajo el producto. Ese número es \(F(s)\). Al cambiar \(s\) cambia el peso y cambia el área: así se arma la función \(F\).</p>
+    <p><b>Existencia.</b> Si \(f\) es continua por tramos y de <b>orden exponencial</b> (\(|f(t)| \le M e^{ct}\) para \(t\) grande), la integral converge para todo \(s &gt; c\). El peso \(e^{-st}\) tiene que ganarle al crecimiento de \(f\).</p>
+    <h3 style="margin:14px 0 6px">Por qué sirve: derivar es multiplicar por s</h3>
+    <div class="formula">\[ \mathcal{L}\{y'\} = sY(s) - y(0),\qquad \mathcal{L}\{y''\} = s^2Y(s) - s\,y(0) - y'(0) \]</div>
+    <p>Sale integrando por partes (el término de borde en \(\infty\) se anula para \(s\) en la región de convergencia):</p>
+    <div class="formula">\[ \int_0^\infty e^{-st}y'\,dt = \big[e^{-st}y\big]_0^\infty + s\int_0^\infty e^{-st}y\,dt = -y(0) + sY(s) \]</div>
+    <p>La segunda fórmula es aplicar la primera dos veces.</p>
+    <p>Consecuencias: una EDO lineal con coeficientes constantes se vuelve una ecuación <b>algebraica</b> en \(Y(s)\), y las <b>condiciones iniciales entran solas</b> en esa ecuación. No hay que buscar la solución general y después ajustar constantes.</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:6px">El camino de Laplace</h3>
+    <svg class="lpflow" viewBox="0 0 400 290" role="img" aria-label="Diagrama: el problema en t se transforma a una ecuación algebraica en s, se despeja Y(s), se descompone en fracciones parciales y se vuelve a t con la inversa">
+      <defs><marker id="lpar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+      <text x="200" y="16" class="cap" text-anchor="middle">dominio del tiempo t</text>
+      <rect x="8" y="26" width="150" height="62" rx="8" class="bx"/>
+      <text x="83" y="50" text-anchor="middle" class="b">PVI en t</text>
+      <text x="83" y="70" text-anchor="middle" class="s">EDO + condiciones</text>
+      <rect x="242" y="26" width="150" height="62" rx="8" class="bx hl"/>
+      <text x="317" y="50" text-anchor="middle" class="b">solución y(t)</text>
+      <text x="317" y="70" text-anchor="middle" class="s">suma de modos</text>
+      <path d="M162 57H238" class="dash" marker-end="url(#lpar)"/>
+      <text x="200" y="50" text-anchor="middle" class="s">directo: difícil</text>
+      <path d="M83 92V188" class="arr" marker-end="url(#lpar)"/>
+      <text x="92" y="144" class="op">ℒ</text>
+      <path d="M317 188V92" class="arr" marker-end="url(#lpar)"/>
+      <text x="326" y="144" class="op">ℒ⁻¹</text>
+      <rect x="8" y="192" width="150" height="62" rx="8" class="bx"/>
+      <text x="83" y="216" text-anchor="middle" class="b">ecuación algebraica</text>
+      <text x="83" y="236" text-anchor="middle" class="s">despejar Y(s)</text>
+      <rect x="242" y="192" width="150" height="62" rx="8" class="bx"/>
+      <text x="317" y="216" text-anchor="middle" class="b">fracciones parciales</text>
+      <text x="317" y="236" text-anchor="middle" class="s">un término por polo</text>
+      <path d="M162 223H238" class="arr" marker-end="url(#lpar)"/>
+      <text x="200" y="216" text-anchor="middle" class="s">álgebra</text>
+      <text x="200" y="280" class="cap" text-anchor="middle">dominio de la frecuencia s</text>
+    </svg>
+    <h3 style="margin:10px 0 6px">Dónde se usa</h3>
+    <ul class="lplist">
+      <li><b>Circuitos:</b> la bobina se vuelve \(Ls\), el condensador \(1/(Cs)\) y la resistencia \(R\). Un circuito se resuelve como en corriente continua, pero con \(s\) (problema A4).</li>
+      <li><b>Control automático:</b> el cociente salida/entrada \(H(s)\) (función de transferencia) resume un sistema. Sus polos dicen si es estable.</li>
+      <li><b>Vibraciones y estructuras:</b> resortes, suspensiones y edificios; resonancia y pulsaciones (problema A3).</li>
+      <li><b>Compartimentos:</b> mezclas, fármacos en el cuerpo, contaminantes (problemas A1 y A2).</li>
+      <li><b>Más adelante:</b> fuerzas que se encienden y apagan (Heaviside), impulsos (delta de Dirac) y convolución; todo esto se trata con la misma herramienta.</li>
+    </ul>
+  </div>
+  <div style="grid-column:1/-1;min-width:0">
+    <h3 style="margin-bottom:6px">Tabla básica y propiedades</h3>
+    <div class="lptables">
+    <div style="overflow-x:auto"><table class="regimes lptab">
+      <tr><th>\(f(t)\)</th><th>\(F(s)\)</th><th>válida para</th></tr>
+      <tr><td>\(1\)</td><td>\(\dfrac{1}{s}\)</td><td>\(s&gt;0\)</td></tr>
+      <tr><td>\(t^n\)</td><td>\(\dfrac{n!}{s^{n+1}}\)</td><td>\(s&gt;0\)</td></tr>
+      <tr><td>\(e^{at}\)</td><td>\(\dfrac{1}{s-a}\)</td><td>\(s&gt;a\)</td></tr>
+      <tr><td>\(\operatorname{sen} bt\)</td><td>\(\dfrac{b}{s^2+b^2}\)</td><td>\(s&gt;0\)</td></tr>
+      <tr><td>\(\cos bt\)</td><td>\(\dfrac{s}{s^2+b^2}\)</td><td>\(s&gt;0\)</td></tr>
+      <tr><td>\(\operatorname{senh} bt\)</td><td>\(\dfrac{b}{s^2-b^2}\)</td><td>\(s&gt;|b|\)</td></tr>
+      <tr><td>\(\cosh bt\)</td><td>\(\dfrac{s}{s^2-b^2}\)</td><td>\(s&gt;|b|\)</td></tr>
+    </table></div>
+    <div style="overflow-x:auto"><table class="regimes lptab">
+      <tr><th>Propiedad</th><th>En t</th><th>En s</th></tr>
+      <tr><td>Linealidad</td><td>\(\alpha f + \beta g\)</td><td>\(\alpha F + \beta G\)</td></tr>
+      <tr><td>Primera traslación</td><td>\(e^{at} f(t)\)</td><td>\(F(s-a)\)</td></tr>
+      <tr><td>Derivada</td><td>\(f'(t)\)</td><td>\(sF(s) - f(0)\)</td></tr>
+      <tr><td>Segunda derivada</td><td>\(f''(t)\)</td><td>\(s^2F(s) - sf(0) - f'(0)\)</td></tr>
+      <tr><td>Integral</td><td>\(\int_0^t f(\tau)\,d\tau\)</td><td>\(\dfrac{F(s)}{s}\)</td></tr>
+      <tr><td>Cuidado</td><td>\(f(t)\,g(t)\)</td><td>\(\neq F(s)\,G(s)\)</td></tr>
+    </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. Ver la transformada ===== -->
+<section class="panel lpw" aria-label="Cómo se construye F(s)">
+  <div class="view-head"><h2>1 · Cómo se construye F(s): el área bajo \(e^{-st}f(t)\)</h2><span class="hint">Mueva s y vea cómo el peso aplasta a f</span></div>
+  <div class="lpctl">
+    <div class="field"><label for="lpf">Función f(t)</label><select id="lpf"></select></div>
+    <div class="slider" id="lpaw"><label for="lpa">a</label><input type="range" id="lpa" min="-3" max="2" step="0.1" value="-1"><output id="olpa"></output></div>
+    <div class="slider" id="lpbw"><label for="lpb">b</label><input type="range" id="lpb" min="0.5" max="6" step="0.1" value="2"><output id="olpb"></output></div>
+    <div class="slider"><label for="lps">s</label><input type="range" id="lps" min="-2" max="6" step="0.02" value="1"><output id="olps"></output></div>
+    <div class="slider"><label for="lpT">T</label><input type="range" id="lpT" min="0.5" max="10" step="0.1" value="10"><output id="olpT"></output></div>
+    <div class="btns"><button type="button" id="lpsweep">▶ Barrer s</button></div>
+  </div>
+  <div class="cx-two">
+    <div class="cvplane"><h3>Dominio t: f(t), el peso e<sup>−st</sup> y el producto</h3><div class="canvas-box"><canvas class="chart" id="lpc1"></canvas><div class="tip" hidden></div></div>
+      <div class="legend"><span><i class="sw" style="background:var(--muted)"></i>f(t)</span><span><i class="sw env"></i>peso e<sup>−st</sup></span><span><i class="sw acc"></i>e<sup>−st</sup>f(t) y su área de 0 a T</span></div></div>
+    <div class="cvplane"><h3>Dominio s: la función F(s)</h3><div class="canvas-box"><canvas class="chart" id="lpc2"></canvas><div class="tip" hidden></div></div>
+      <div class="legend"><span><i class="sw acc"></i>F(s) exacta</span><span><i class="sw num"></i>área calculada hasta T</span><span><i class="sw jlo"></i>no converge</span></div></div>
+  </div>
+  <div class="region-desc" id="lpread"></div>
+  <p class="hint">Cada punto de la curva F(s) es el área de la izquierda para ese s. Si s es menor que la abscisa de convergencia, el peso no alcanza a frenar a f: el área crece sin límite al aumentar T y F(s) no existe ahí.</p>
+</section>
+
+<!-- ===== 3. Plano s ===== -->
+<section class="panel lpw" aria-label="El plano s">
+  <div class="view-head"><h2>2 · El plano complejo s: los polos cuentan la historia de f(t)</h2><span class="hint">Arrastre el polo; la superficie se deforma</span></div>
+  <p class="lpp">Si \(s = \sigma + i\omega\) es complejo, \(F(s)\) sigue teniendo sentido. Sobre el plano \(s\), la altura \(|F(s)|\) forma una superficie con «carpas» que suben al infinito en los <b>polos</b>, los ceros del denominador. La posición de cada polo determina un término de \(f(t)\): la parte real \(\sigma\) dice si crece o decae (\(e^{\sigma t}\)) y la parte imaginaria \(\omega\) dice con qué frecuencia oscila.</p>
+  <div class="lpplane">
+    <div class="cvplane"><h3>Mapa de polos (arrastrable)</h3><div class="canvas-box"><canvas class="chart" id="lppm"></canvas></div>
+      <div class="seg2" id="lppre">
+        <button type="button" data-p="-1,0">Decae sin oscilar</button>
+        <button type="button" data-p="0,2">Oscila sin decaer</button>
+        <button type="button" data-p="-0.6,2.5">Oscila y decae</button>
+        <button type="button" data-p="0.35,2">Oscila y crece</button>
+        <button type="button" data-p="0.4,0">Crece sin oscilar</button>
+      </div>
+    </div>
+    <div class="cvplane"><h3>Superficie |F(s)| sobre el plano s</h3><div class="box3d" id="lp3d"></div>
+      <p class="hint">Gire con el mouse. Eje largo: Re s = σ. Eje corto: Im s = ω. La pared azul transparente es la recta Re s = σ<sub>c</sub>: la integral que define F(s) converge solo a su derecha (región de convergencia), y los polos quedan siempre a la izquierda o sobre ella.</p></div>
+  </div>
+  <div class="cvplane"><h3>Lo que ese polo produce en el tiempo</h3><div class="canvas-box"><canvas class="chart" id="lppt"></canvas><div class="tip" hidden></div></div>
+    <div class="legend"><span><i class="sw acc"></i>f(t)</span><span><i class="sw env"></i>envolvente ± e<sup>σt</sup></span></div></div>
+  <div class="region-desc" id="lppread"></div>
+  <div style="overflow-x:auto"><table class="regimes">
+    <tr><th>Dónde está el polo</th><th>Término en f(t)</th><th>Comportamiento</th></tr>
+    <tr><td>Eje real, σ &lt; 0</td><td>\(e^{\sigma t}\)</td><td>Decae sin oscilar; más rápido mientras más a la izquierda</td></tr>
+    <tr><td>Origen, s = 0</td><td>constante (polo doble: \(t\))</td><td>Se queda en un valor (o crece como rampa)</td></tr>
+    <tr><td>Par \(\sigma \pm i\omega\), σ &lt; 0</td><td>\(e^{\sigma t}\operatorname{sen}\omega t\), \(e^{\sigma t}\cos\omega t\)</td><td>Oscila con amplitud que decae (subamortiguado)</td></tr>
+    <tr><td>Par \(\pm i\omega\) sobre el eje imaginario</td><td>\(\operatorname{sen}\omega t\), \(\cos\omega t\)</td><td>Oscila para siempre (sin roce)</td></tr>
+    <tr><td>Semiplano derecho, σ &gt; 0</td><td>\(e^{\sigma t}\cdots\)</td><td>Crece sin límite: sistema inestable</td></tr>
+  </table></div>
+</section>
+
+<!-- ===== 4. La inversa ===== -->
+<section class="panel lpidea" aria-label="La transformada inversa">
+  <div>
+    <h3 style="margin-bottom:6px">Volver al tiempo: la transformada inversa</h3>
+    <p>\(\mathcal{L}^{-1}\{F(s)\}\) es la función \(f(t)\) cuya transformada es \(F(s)\). Está bien definida por el <b>teorema de unicidad (Lerch)</b>: dos funciones continuas con la misma transformada son iguales. Además es lineal: \(\mathcal{L}^{-1}\{\alpha F + \beta G\} = \alpha f + \beta g\).</p>
+    <p>En la práctica no se calcula ninguna integral. Se escribe \(F(s)\) como suma de piezas que están en la tabla, usando <b>fracciones parciales</b>, y se lee cada pieza:</p>
+    <ol class="reslist">
+      <li>Factorizar el denominador. Cada factor es un polo (o un par de polos complejos).</li>
+      <li>Escribir un término por cada factor, según la tabla de la derecha.</li>
+      <li>Calcular los coeficientes. Para un factor lineal simple \((s-a)\) sirve el <b>método de cubrimiento</b>: \(A = \big[(s-a)F(s)\big]_{s=a}\). Los demás salen comparando coeficientes.</li>
+      <li>Si hay un factor cuadrático sin raíces reales, completar el cuadrado y usar la primera traslación.</li>
+    </ol>
+    <p class="hint"><b>Para saber más.</b> Existe una fórmula de inversión (Bromwich): \( f(t) = \frac{1}{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty} e^{st}F(s)\,ds \), una integral sobre una recta vertical del plano s a la derecha de todos los polos. Al evaluarla con residuos se obtiene exactamente la suma de los términos de las fracciones parciales, un término por polo.</p>
+  </div>
+  <div>
+    <div style="overflow-x:auto"><table class="regimes lptab">
+      <tr><th>Factor en el denominador</th><th>Fracción</th><th>Término en f(t)</th></tr>
+      <tr><td>\(s-a\)</td><td>\(\dfrac{A}{s-a}\)</td><td>\(A\,e^{at}\)</td></tr>
+      <tr><td>\((s-a)^k\)</td><td>\(\dfrac{A_1}{s-a}+\cdots+\dfrac{A_k}{(s-a)^k}\)</td><td>\(\Big(A_1 + A_2 t + \cdots + A_k\dfrac{t^{k-1}}{(k-1)!}\Big)e^{at}\)</td></tr>
+      <tr><td>\((s-\alpha)^2+\beta^2\)</td><td>\(\dfrac{B(s-\alpha)+C\beta}{(s-\alpha)^2+\beta^2}\)</td><td>\(e^{\alpha t}\big(B\cos\beta t + C\operatorname{sen}\beta t\big)\)</td></tr>
+    </table></div>
+    <p class="hint" style="margin-top:10px">En cada problema de abajo, el panel «De s a t» hace esta descomposición en vivo: muestra los polos, cada fracción con su término en t, y cómo la suma de los términos arma la solución.</p>
+  </div>
+</section>
+
+<!-- ===== 5. Problemas ===== -->
+<div class="probgroups" id="lpbar" role="group" aria-label="Problema de Laplace">
+<div class="probgroup"><span class="lbl">Práctico 13 · Transformadas</span><div class="probbar">
+  <button type="button" data-lp="1a">1a<small>(eᵗ − e⁻ᵗ)²</small></button>
+  <button type="button" data-lp="1b">1b<small>t² + e⁻⁵ᵗ + sen 2t + 5</small></button>
+  <button type="button" data-lp="1c">1c<small>senh 3t</small></button>
+</div></div>
+<div class="probgroup"><span class="lbl">Práctico 13 · Inversas</span><div class="probbar">
+  <button type="button" data-lp="2a">2a<small>polos simples</small></button>
+  <button type="button" data-lp="2b">2b<small>polo doble</small></button>
+  <button type="button" data-lp="2c">2c<small>factor cuadrático</small></button>
+  <button type="button" data-lp="5">5<small>completar cuadrado</small></button>
+</div></div>
+<div class="probgroup"><span class="lbl">Práctico 13 · Ecuaciones</span><div class="probbar">
+  <button type="button" data-lp="3">3<small>integro-diferencial</small></button>
+  <button type="button" data-lp="4a">4a<small>y″ + y = 3/2 sen 2t</small></button>
+  <button type="button" data-lp="4b">4b<small>y″ + 3y′ + 2y = t</small></button>
+</div></div>
+<div class="probgroup"><span class="lbl">Problemas aplicados</span><div class="probbar">
+  <button type="button" data-lp="A1">A1<small>Mezcla en un estanque</small></button>
+  <button type="button" data-lp="A2">A2<small>Fármaco en la sangre</small></button>
+  <button type="button" data-lp="A3">A3<small>Pulsaciones</small></button>
+  <button type="button" data-lp="A4">A4<small>Circuito RLC</small></button>
+</div></div>
+</div>
+
+<div class="edo-top">
+<article class="panel worked" id="lpworked" aria-live="polite">
+  <div class="modbanner" id="lpmod" hidden>
+    <span>Los datos cambiaron. El desarrollo de abajo corresponde a los datos originales; el panel «De s a t» ya usa los nuevos.</span>
+    <button type="button" id="lprestore">Volver a los datos del problema</button>
+  </div>
+
+  <!-- 1a -->
+  <div data-lp="1a">
+    <h2>Problema 1a · \( f(t) = (e^t - e^{-t})^2 \)</h2>
+    <p class="stmt">Use la linealidad de \(\mathcal{L}\) y las transformadas de funciones básicas para encontrar \(\mathcal{L}\{(e^t-e^{-t})^2\}\).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Linealidad.</b> La integral es lineal, así que \(\mathcal{L}\{\alpha f+\beta g\} = \alpha F + \beta G\) para los \(s\) donde existen ambas transformadas.</li>
+      <li><b>Exponencial.</b> \( \mathcal{L}\{e^{at}\} = \int_0^\infty e^{-(s-a)t}dt = \frac{1}{s-a} \) si \(s&gt;a\) (si \(s \le a\) el integrando no decae). Con \(a=0\): \(\mathcal{L}\{1\} = 1/s\).</li>
+      <li><b>Ojo con los productos.</b> La linealidad no sirve sobre un cuadrado: \(\mathcal{L}\{g^2\} \neq (\mathcal{L}\{g\})^2\). Primero hay que desarrollar.</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Desarrollar el cuadrado, usando \(e^t e^{-t} = 1\): \( (e^t-e^{-t})^2 = e^{2t} - 2 + e^{-2t} \).</li>
+      <li>Transformar término a término: \( \mathcal{L}\{e^{2t}\} = \frac{1}{s-2}\) (\(s&gt;2\)), \( \mathcal{L}\{2\} = \frac{2}{s}\) (\(s&gt;0\)), \( \mathcal{L}\{e^{-2t}\} = \frac{1}{s+2}\) (\(s&gt;-2\)).</li>
+      <li>La suma existe donde existen las tres: \(s&gt;2\), la condición más exigente.</li>
+      <li>Denominador común \(s(s-2)(s+2) = s(s^2-4)\). Numerador: \( s(s+2) - 2(s^2-4) + s(s-2) = s^2+2s-2s^2+8+s^2-2s = 8 \).</li>
+    </ol>
+    <div class="ans">\[ \mathcal{L}\{(e^t-e^{-t})^2\} = \frac{1}{s-2} - \frac{2}{s} + \frac{1}{s+2} = \frac{8}{s\,(s^2-4)},\qquad s&gt;2 \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Cada exponente es un polo.</b> Los polos de \(F\) son \(s = 0, 2, -2\): justo los exponentes de los tres términos \(e^{0t}, e^{2t}, e^{-2t}\). En el mapa de polos del panel se ven sobre el eje real, con el color de su término.</li>
+      <li><b>El polo de más a la derecha manda.</b> El término \(e^{2t}\) crece más rápido que todos, y es él quien fija la convergencia: \(F\) existe solo a la derecha del polo \(s = 2\). En el gráfico de \(F(s)\) se ve cómo \(F\) se dispara al acercarse a 2.</li>
+      <li><b>Lectura con funciones hiperbólicas.</b> Como \(e^t - e^{-t} = 2\operatorname{senh}t\), el resultado también dice \( \mathcal{L}\{\operatorname{senh}^2 t\} = \frac{2}{s(s^2-4)} \). Una función que crece como \(e^{2t}\) queda comprimida en una fracción simple: su crecimiento está codificado en la posición del polo.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Calcule \(\mathcal{L}\{(e^t+e^{-t})^2\}\). ¿Cambian los polos? ¿Cambia la región de convergencia?</li>
+      <li>Compruebe que \(\mathcal{L}\{g^2\}\neq G^2\) con \(g = e^t\): compare \(\mathcal{L}\{e^{2t}\}\) con \(\big(\frac{1}{s-1}\big)^2\). ¿Dónde están los polos de cada una?</li>
+      <li>En la sección 1, elija \(e^{at}\) con \(a = 2\) y baje \(s\) hasta 2. ¿Qué le pasa al área cuando aumenta T?</li>
+    </ol>
+  </div>
+
+  <!-- 1b -->
+  <div data-lp="1b" hidden>
+    <h2>Problema 1b · \( f(t) = t^2 + e^{-5t} + \operatorname{sen}(2t) + 5 \)</h2>
+    <p class="stmt">Use la linealidad de \(\mathcal{L}\) y las transformadas de funciones básicas para encontrar \(\mathcal{L}\{t^2 + e^{-5t} + \operatorname{sen}(2t) + 5\}\).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Potencias.</b> \( \mathcal{L}\{t^n\} = \frac{n!}{s^{n+1}} \), \(s&gt;0\). Sale integrando por partes \(n\) veces: cada vez baja el exponente y aparece un factor \(1/s\).</li>
+      <li><b>Seno.</b> \( \mathcal{L}\{\operatorname{sen}bt\} = \frac{b}{s^2+b^2} \), \(s&gt;0\) (integrando por partes dos veces y despejando).</li>
+      <li><b>Exponencial y constante.</b> \(\mathcal{L}\{e^{at}\} = \frac{1}{s-a}\), \(\mathcal{L}\{c\} = \frac{c}{s}\). Y linealidad para sumar.</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>\( \mathcal{L}\{t^2\} = \frac{2!}{s^3} = \frac{2}{s^3} \), \(s&gt;0\).</li>
+      <li>\( \mathcal{L}\{e^{-5t}\} = \frac{1}{s-(-5)} = \frac{1}{s+5} \), \(s&gt;-5\).</li>
+      <li>\( \mathcal{L}\{\operatorname{sen}2t\} = \frac{2}{s^2+4} \), \(s&gt;0\).</li>
+      <li>\( \mathcal{L}\{5\} = \frac{5}{s} \), \(s&gt;0\).</li>
+      <li>Sumando, válido donde valen todas: \(s&gt;0\).</li>
+    </ol>
+    <div class="ans">\[ F(s) = \frac{2}{s^3} + \frac{1}{s+5} + \frac{2}{s^2+4} + \frac{5}{s},\qquad s&gt;0 \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Cada tipo de función deja su huella.</b> El polinomio \(t^2\) da un polo triple en el origen; la constante 5, un polo simple en el mismo lugar (en el mapa se ven juntos como un polo de multiplicidad 3); la exponencial que decae, un polo en \(-5\), a la izquierda; la oscilación \(\operatorname{sen}2t\), un par \(\pm 2i\) sobre el eje imaginario.</li>
+      <li><b>Quién fija la convergencia.</b> Aquí no es la exponencial (su polo está en \(-5\)) sino los polos sobre el eje imaginario y el origen: \(t^2\), la constante y el seno no decaen, así que se necesita \(s&gt;0\).</li>
+      <li><b>No conviene juntar todo en una fracción.</b> Para resolver EDO la forma separada es más útil: cada sumando se lee directo en la tabla. En el panel, al apagar un término se ve cuánto aporta: para t grande, \(t^2\) domina a todos.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Cambie \(\operatorname{sen}2t\) por \(\cos 2t\). ¿Qué fracción cambia? ¿Cambian los polos?</li>
+      <li>¿Cuánto vale \(\mathcal{L}\{t^2 e^{-5t}\}\)? Use la primera traslación y diga dónde queda el polo y con qué multiplicidad.</li>
+      <li>Si se quita el término 5, ¿cambia la multiplicidad del polo en el origen? ¿Por qué?</li>
+    </ol>
+  </div>
+
+  <!-- 1c -->
+  <div data-lp="1c" hidden>
+    <h2>Problema 1c · \( f(t) = \operatorname{senh}(3t) \)</h2>
+    <p class="stmt">Use la linealidad de \(\mathcal{L}\) y las transformadas de funciones básicas para encontrar \(\mathcal{L}\{\operatorname{senh}(3t)\}\).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Definición del seno hiperbólico:</b> \( \operatorname{senh}x = \frac{e^x - e^{-x}}{2} \). Es una combinación lineal de exponenciales, así que basta con la linealidad y \(\mathcal{L}\{e^{at}\}\).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>\( \operatorname{senh}3t = \tfrac12 e^{3t} - \tfrac12 e^{-3t} \).</li>
+      <li>\( \mathcal{L}\{\operatorname{senh}3t\} = \tfrac12\cdot\frac{1}{s-3} - \tfrac12\cdot\frac{1}{s+3} \), válido para \(s&gt;3\).</li>
+      <li>Denominador común: \( \tfrac12\cdot\frac{(s+3)-(s-3)}{(s-3)(s+3)} = \tfrac12\cdot\frac{6}{s^2-9} = \frac{3}{s^2-9} \).</li>
+    </ol>
+    <div class="ans">\[ \mathcal{L}\{\operatorname{senh}3t\} = \frac{3}{s^2-9},\qquad s&gt;3 \]<p>En general, \( \mathcal{L}\{\operatorname{senh}bt\} = \frac{b}{s^2-b^2} \) para \(s&gt;|b|\).</p></div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Un signo cambia todo.</b> Compare con \(\mathcal{L}\{\operatorname{sen}3t\} = \frac{3}{s^2+9}\). Solo cambia el signo del denominador, pero los polos pasan de \(\pm 3i\) (eje imaginario: oscilación) a \(\pm 3\) (eje real: exponenciales). Es la versión en \(s\) de que \(\operatorname{senh}\) no oscila.</li>
+      <li><b>Crece.</b> El polo \(s = 3\) está en el semiplano derecho, así que \(\operatorname{senh}3t\) crece como \(\tfrac12 e^{3t}\). En el panel, el término de \(e^{-3t}\) se vuelve despreciable muy rápido y la curva se pega a \(\tfrac12 e^{3t}\).</li>
+      <li><b>Convergencia.</b> Para \(s \le 3\) la integral no existe: el peso \(e^{-st}\) no alcanza a frenar a \(e^{3t}\).</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Deduzca \(\mathcal{L}\{\cosh 3t\}\) del mismo modo.</li>
+      <li>Compruebe con la regla de la derivada: \((\operatorname{senh}3t)' = 3\cosh 3t\) y \(\mathcal{L}\{f'\} = sF(s) - f(0)\). ¿Coincide con lo anterior?</li>
+      <li>En la sección 1, elija senh(bt) con b = 3 y ponga s = 2. ¿Qué pasa con el área al aumentar T?</li>
+    </ol>
+  </div>
+
+  <!-- 2a -->
+  <div data-lp="2a" hidden>
+    <h2>Problema 2a · \( \mathcal{L}^{-1}\Big\{\frac{8}{s(s+1)(s+2)}\Big\} \)</h2>
+    <p class="stmt">Calcule \( \mathcal{L}^{-1}\Big\{\dfrac{8}{s(s+1)(s+2)}\Big\} \).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Fracciones parciales con factores lineales distintos:</b> \( \frac{8}{s(s+1)(s+2)} = \frac{A}{s} + \frac{B}{s+1} + \frac{C}{s+2} \).</li>
+      <li><b>Método de cubrimiento.</b> Al multiplicar por \((s-a)\) y evaluar en \(s=a\), todos los términos se anulan menos uno: \(A = [sF(s)]_{s=0}\), etc.</li>
+      <li><b>Linealidad de la inversa</b> y \( \mathcal{L}^{-1}\{\frac{1}{s-a}\} = e^{at} \).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>\( A = \Big[\frac{8}{(s+1)(s+2)}\Big]_{s=0} = \frac{8}{1\cdot 2} = 4 \).</li>
+      <li>\( B = \Big[\frac{8}{s(s+2)}\Big]_{s=-1} = \frac{8}{(-1)(1)} = -8 \).</li>
+      <li>\( C = \Big[\frac{8}{s(s+1)}\Big]_{s=-2} = \frac{8}{(-2)(-1)} = 4 \).</li>
+      <li>Control: para \(s\) grande, \(sF(s)\to 0\), y eso exige \(A+B+C=0\): \(4-8+4 = 0\). ✓</li>
+      <li>Inversa término a término: \( 4\cdot 1 - 8e^{-t} + 4e^{-2t} \).</li>
+    </ol>
+    <div class="ans">\[ \mathcal{L}^{-1}\Big\{\frac{8}{s(s+1)(s+2)}\Big\} = 4 - 8e^{-t} + 4e^{-2t} = 4\,(1-e^{-t})^2 \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Tres polos, tres modos.</b> El polo en el origen da la constante 4; los polos \(-1\) y \(-2\) dan exponenciales que se apagan. Para \(t\) grande solo queda 4. En el panel, active y desactive cada término para ver que ninguno por sí solo es la respuesta.</li>
+      <li><b>Valores inicial y final sin invertir.</b> \(f(0) = \lim_{s\to\infty} sF(s) = 0\) y \(\lim_{t\to\infty} f(t) = \lim_{s\to 0} sF(s) = 8/2 = 4\) (esta última vale porque los demás polos están a la izquierda). La curva arranca en 0 y se estabiliza en 4.</li>
+      <li><b>Lectura como sistema.</b> \(F(s) = \frac{1}{s}\cdot\frac{8}{(s+1)(s+2)}\): una entrada constante (el \(1/s\)) que pasa por un sistema de dos etapas sin oscilación. Por eso la salida sube suave, en forma de S, sin pasarse del valor final.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Si el numerador fuera \(8s\), ¿qué coeficiente desaparece y cuál sería el valor final?</li>
+      <li>En el panel, desactive el término \(4e^{-2t}\). ¿Cuánto vale ahora la suma en \(t = 0\)? ¿Qué condición se pierde?</li>
+      <li>¿En qué instante \(f(t)\) llega al 95 % de su valor final? (Resuelva \((1-e^{-t})^2 = 0.95\).)</li>
+    </ol>
+  </div>
+
+  <!-- 2b -->
+  <div data-lp="2b" hidden>
+    <h2>Problema 2b · \( \mathcal{L}^{-1}\Big\{\frac{12}{s^2(s+3)}\Big\} \)</h2>
+    <p class="stmt">Calcule \( \mathcal{L}^{-1}\Big\{\dfrac{12}{s^2(s+3)}\Big\} \).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Factor lineal repetido.</b> \(s^2\) aporta dos fracciones: \( \frac{A}{s} + \frac{B}{s^2} \). El cubrimiento solo da el coeficiente de la potencia más alta (\(B\)); el resto sale comparando coeficientes.</li>
+      <li><b>Tabla:</b> \( \mathcal{L}^{-1}\{1/s\} = 1 \), \( \mathcal{L}^{-1}\{1/s^2\} = t \), \( \mathcal{L}^{-1}\{1/(s+3)\} = e^{-3t} \).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>\( \frac{12}{s^2(s+3)} = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s+3} \), es decir \( 12 = A\,s(s+3) + B(s+3) + C s^2 \).</li>
+      <li>\(s = 0\): \(12 = 3B \Rightarrow B = 4\).</li>
+      <li>\(s = -3\): \(12 = 9C \Rightarrow C = \tfrac43\).</li>
+      <li>Coeficiente de \(s^2\): \(0 = A + C \Rightarrow A = -\tfrac43\). Control con el coeficiente de \(s\): \(3A + B = -4 + 4 = 0\). ✓</li>
+      <li>Inversa: \( -\tfrac43 + 4t + \tfrac43 e^{-3t} \).</li>
+    </ol>
+    <div class="ans">\[ \mathcal{L}^{-1}\Big\{\frac{12}{s^2(s+3)}\Big\} = -\frac43 + 4t + \frac43 e^{-3t} \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Polo doble en el origen, rampa en el tiempo.</b> Dividir por \(s\) es integrar. Como \( F = \frac{1}{s^2}\cdot\frac{12}{s+3} \), \(f\) es la integral doble de \(12e^{-3t}\) desde 0. Por eso \(f(0) = f'(0) = 0\) y \(f'' = 12e^{-3t}\).</li>
+      <li><b>Lectura física.</b> Un carro parte del reposo con una aceleración \(12e^{-3t}\) que se va apagando (un motor que pierde fuerza). Su velocidad tiende a \(12/3 = 4\) y su posición se acerca a la recta \(4t - \tfrac43\). El \(-\tfrac43\) es lo que «perdió» por no partir a velocidad máxima.</li>
+      <li>En el panel se ve que el término \(\tfrac43e^{-3t}\) se apaga en menos de 2 unidades de tiempo y después \(f\) es casi una recta.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>¿Qué términos aparecen con \(\frac{12}{s^3(s+3)}\)? ¿Qué potencia de t es la más alta?</li>
+      <li>¿Desde qué t la diferencia entre \(f\) y la recta \(4t - \tfrac43\) es menor que 0.01?</li>
+      <li>¿Por qué no aparece un término \(t\,e^{-3t}\)?</li>
+    </ol>
+  </div>
+
+  <!-- 2c -->
+  <div data-lp="2c" hidden>
+    <h2>Problema 2c · \( \mathcal{L}^{-1}\Big\{\frac{3s+5}{s^3+4s}\Big\} \)</h2>
+    <p class="stmt">Calcule \( \mathcal{L}^{-1}\Big\{\dfrac{3s+5}{s^3+4s}\Big\} \).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Factor cuadrático irreducible.</b> \(s^2+4\) no tiene raíces reales (discriminante \(-16\)) y aporta una fracción \( \frac{Bs+C}{s^2+4} \).</li>
+      <li><b>Ajustar la constante.</b> La tabla trae \( \frac{s}{s^2+b^2}\to\cos bt \) y \( \frac{b}{s^2+b^2}\to\operatorname{sen}bt \). Para usar la segunda hay que tener \(b = 2\) en el numerador: \( \frac{C}{s^2+4} = \frac{C}{2}\cdot\frac{2}{s^2+4} \).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Factorizar: \(s^3+4s = s(s^2+4)\). Planteo: \( \frac{3s+5}{s(s^2+4)} = \frac{A}{s} + \frac{Bs+C}{s^2+4} \).</li>
+      <li>Cubrimiento en \(s=0\): \( A = \frac{5}{4} \).</li>
+      <li>\( 3s+5 = A(s^2+4) + (Bs+C)s = (A+B)s^2 + Cs + 4A \). Comparando: \(A + B = 0 \Rightarrow B = -\tfrac54\); \(C = 3\); \(4A = 5\) ✓.</li>
+      <li>\( \frac{-\frac54 s + 3}{s^2+4} = -\frac54\cdot\frac{s}{s^2+4} + \frac32\cdot\frac{2}{s^2+4} \).</li>
+      <li>Inversa: \( \frac54 - \frac54\cos 2t + \frac32\operatorname{sen}2t \).</li>
+    </ol>
+    <div class="ans">\[ \mathcal{L}^{-1}\Big\{\frac{3s+5}{s^3+4s}\Big\} = \frac54 - \frac54\cos 2t + \frac32\operatorname{sen}2t \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Qué EDO resuelve.</b> \(F\) es la transformada de la solución de \( f'' + 4f = 5 \), \(f(0) = 0\), \(f'(0) = 3\): transformando, \( s^2F - 3 + 4F = 5/s \), de donde \( F = \frac{3s+5}{s(s^2+4)} \). Es un resorte sin roce (\(\omega_0 = 2\)) al que se le aplica una fuerza constante y parte con velocidad 3.</li>
+      <li><b>Oscila para siempre alrededor de 5/4.</b> El polo en 0 da el nuevo equilibrio \(5/4\) (la fuerza constante estira el resorte). El par \(\pm 2i\) da una oscilación de frecuencia 2 que no decae, de amplitud \( \sqrt{(5/4)^2 + (3/2)^2} = \sqrt{61}/4 \approx 1.95 \). En el panel se ve la oscilación centrada en 5/4.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>¿Qué numerador da \(f = \frac54(1-\cos 2t)\), sin seno? ¿Qué condición inicial cambió?</li>
+      <li>Si hubiera roce, el factor sería \(s^2 + 2s + 5\). ¿Dónde quedan los polos y qué le pasa a la oscilación?</li>
+      <li>Verifique en el gráfico que el máximo de \(f\) es \(\frac54 + \frac{\sqrt{61}}{4}\approx 3.2\).</li>
+    </ol>
+  </div>
+
+  <!-- 5 -->
+  <div data-lp="5" hidden>
+    <h2>Problema 5 · \( F(s) = \frac{4s+10}{s^2+4s+13} \)</h2>
+    <p class="stmt">Dada \( F(s) = \dfrac{4s+10}{s^2+4s+13} \), determine \(\mathcal{L}^{-1}\{F(s)\}\).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Primera traslación:</b> \( \mathcal{L}\{e^{at}f(t)\} = F(s-a) \). Leída al revés: si en \(F\) aparece \(s-a\) en lugar de \(s\), la función lleva un factor \(e^{at}\).</li>
+      <li>Por eso: \( \frac{s-a}{(s-a)^2+b^2}\to e^{at}\cos bt \) y \( \frac{b}{(s-a)^2+b^2}\to e^{at}\operatorname{sen}bt \).</li>
+      <li><b>Completar el cuadrado</b> lleva el denominador a esa forma.</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Discriminante \(16 - 52 = -36 &lt; 0\): no se factoriza en reales. Completando: \( s^2+4s+13 = (s+2)^2 + 9 \).</li>
+      <li>Escribir el numerador con \((s+2)\): \( 4s + 10 = 4(s+2) + 2 \).</li>
+      <li>\( F(s) = 4\cdot\frac{s+2}{(s+2)^2+9} + \frac23\cdot\frac{3}{(s+2)^2+9} \) (se multiplicó y dividió por 3 para tener \(b = 3\)).</li>
+      <li>Sin traslación serían \( 4\cos 3t \) y \( \frac23\operatorname{sen}3t \). La traslación con \(a = -2\) multiplica por \(e^{-2t}\).</li>
+    </ol>
+    <div class="ans">\[ \mathcal{L}^{-1}\{F(s)\} = e^{-2t}\Big(4\cos 3t + \frac23\operatorname{sen}3t\Big) \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Los polos \(-2\pm 3i\) lo dicen todo.</b> Parte real \(-2\): envolvente \(e^{-2t}\). Parte imaginaria 3: oscila a 3 rad/s, con período \(2\pi/3\approx 2.09\). Es un movimiento <b>subamortiguado</b>.</li>
+      <li><b>Qué sistema es.</b> \(F\) es la transformada de la solución de \(x'' + 4x' + 13x = 0\) con \(x(0) = 4\) y \(x'(0) = -6\): un resorte con roce que se suelta desde 4 y se empuja hacia el equilibrio. Comprobación: \(f(0) = 4\) y \(f'(0) = -2\cdot 4 + 3\cdot\frac23 = -6\). ✓</li>
+      <li><b>Cuánto dura.</b> La envolvente baja a \(e^{-2t}\): en \(t = 2\) ya es \(e^{-4}\approx 0.018\), menos del 2 % del inicio. En el panel se ve que la oscilación prácticamente desaparece antes de completar dos ciclos.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>En la sección 2 (plano s), ponga el polo en \(-2 + 3i\) y compare la forma. Luego acérquelo al eje imaginario. ¿Qué cambia?</li>
+      <li>¿Qué denominador haría que la oscilación no decaiga?</li>
+      <li>Calcule \(\mathcal{L}^{-1}\Big\{\frac{4s+10}{s^2+4s+3}\Big\}\). Ahora el denominador sí se factoriza: ¿sigue habiendo oscilación?</li>
+    </ol>
+  </div>
+
+  <!-- 3 -->
+  <div data-lp="3" hidden>
+    <h2>Problema 3 · Una ecuación que ya está en s</h2>
+    <p class="stmt">Encuentre \( y(t) = \mathcal{L}^{-1}\{Y(s)\} \) si \(Y(s)\) satisface \( sY(s) - 1 + \dfrac{Y(s)}{s} = \dfrac{1}{s} \).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>De dónde viene la ecuación.</b> \( sY - 1 = \mathcal{L}\{y'\} \) con \(y(0) = 1\); \( Y/s = \mathcal{L}\big\{\int_0^t y(\tau)\,d\tau\big\} \); y \( 1/s = \mathcal{L}\{1\} \). Es la transformada de la ecuación <b>integro-diferencial</b> \( y'(t) + \int_0^t y(\tau)\,d\tau = 1 \), \(y(0) = 1\).</li>
+      <li>En \(s\) es simplemente una ecuación lineal en la incógnita \(Y\). Después se invierte con la tabla.</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Multiplicar por \(s\) (con \(s&gt;0\)): \( s^2Y - s + Y = 1 \).</li>
+      <li>Despejar: \( (s^2+1)Y = s + 1 \Rightarrow Y = \frac{s+1}{s^2+1} = \frac{s}{s^2+1} + \frac{1}{s^2+1} \).</li>
+      <li>Invertir: \( y = \cos t + \operatorname{sen} t \).</li>
+      <li>Comprobación en t: \( y' = -\operatorname{sen}t + \cos t \) y \( \int_0^t y = \operatorname{sen}t - \cos t + 1 \). Sumando: \( 1 \). ✓ Además \( y(0) = 1 \). ✓</li>
+    </ol>
+    <div class="ans">\[ y(t) = \cos t + \operatorname{sen}t = \sqrt2\,\operatorname{sen}\!\Big(t + \frac{\pi}{4}\Big) \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Derivada e integral, ambas algebraicas.</b> En \(s\), derivar es multiplicar por \(s\) e integrar es dividir por \(s\). En el tiempo, en cambio, habría que derivar la ecuación para eliminar la integral: \( y'' + y = 0 \), con \( y(0) = 1 \) y \( y'(0) = 1 - 0 = 1 \).</li>
+      <li><b>Contexto: circuito LC.</b> La ley de Kirchhoff para una bobina y un condensador es \( L\,i' + \frac1C\int_0^t i = E \). Con \(L = 1\) H, \(C = 1\) F, \(E = 1\) V e \(i(0) = 1\) A, es exactamente esta ecuación. La corriente oscila para siempre con amplitud \(\sqrt2\): sin resistencia no hay pérdida de energía.</li>
+      <li><b>Polos \(\pm i\)</b> sobre el eje imaginario: oscilación pura de frecuencia 1. En el panel, los puntos de la integración numérica de la ecuación original caen sobre la curva.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Si el lado derecho fuera 0 en vez de \(1/s\) (sin fuente), ¿qué \(y(t)\) resulta?</li>
+      <li>Agregue una resistencia: \( sY - 1 + 2Y + Y/s = 1/s \). ¿Dónde quedan los polos? Compárelo con el problema A4.</li>
+      <li>¿En qué instante la corriente alcanza su máximo \(\sqrt 2\)?</li>
+    </ol>
+  </div>
+
+  <!-- 4a -->
+  <div data-lp="4a" hidden>
+    <h2>Problema 4a · \( y'' + y = \frac32\operatorname{sen}(2t) \)</h2>
+    <p class="stmt">Use la transformada de Laplace para resolver \( y'' + y = \tfrac32\operatorname{sen}(2t) \), \( y(0) = 0 \), \( y'(0) = 1 \).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Transformada de la segunda derivada:</b> \( \mathcal{L}\{y''\} = s^2Y - s\,y(0) - y'(0) \). Las condiciones iniciales entran aquí.</li>
+      <li><b>Fracciones con solo potencias pares.</b> Si en \(Y\) solo aparece \(s^2\), se puede tratar \(u = s^2\) como variable y usar cubrimiento en \(u\).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Transformar: \( s^2Y - s\cdot 0 - 1 + Y = \frac32\cdot\frac{2}{s^2+4} = \frac{3}{s^2+4} \).</li>
+      <li>Despejar: \( (s^2+1)Y = 1 + \frac{3}{s^2+4} \Rightarrow Y = \frac{1}{s^2+1} + \frac{3}{(s^2+1)(s^2+4)} \).</li>
+      <li>Con \(u = s^2\): \( \frac{3}{(u+1)(u+4)} = \frac{A}{u+1} + \frac{B}{u+4} \). En \(u = -1\): \(A = 3/3 = 1\). En \(u = -4\): \(B = 3/(-3) = -1\).</li>
+      <li>\( Y = \frac{2}{s^2+1} - \frac{1}{s^2+4} = 2\cdot\frac{1}{s^2+1} - \frac12\cdot\frac{2}{s^2+4} \).</li>
+      <li>Invertir: \( y = 2\operatorname{sen}t - \frac12\operatorname{sen}2t \).</li>
+      <li>Comprobación: \(y(0) = 0\) ✓; \(y' = 2\cos t - \cos 2t\), \(y'(0) = 1\) ✓; \(y'' = -2\operatorname{sen}t + 2\operatorname{sen}2t\), \(y''+y = \frac32\operatorname{sen}2t\) ✓.</li>
+    </ol>
+    <div class="ans">\[ y(t) = 2\operatorname{sen}t - \frac12\operatorname{sen}2t \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Dos frecuencias, dos pares de polos.</b> \(\pm i\) viene del sistema (\(s^2+1\): frecuencia natural 1) y \(\pm 2i\) viene de la fuerza (\(s^2+4\)). La respuesta mezcla ambas.</li>
+      <li><b>Laplace hace los dos pasos a la vez.</b> \(-\frac12\operatorname{sen}2t\) es la solución particular (con coeficientes indeterminados: \(A\operatorname{sen}2t\) da \(-3A = \frac32\), \(A = -\frac12\)) y \(2\operatorname{sen}t\) es la parte homogénea ya ajustada a las condiciones iniciales.</li>
+      <li><b>Contexto.</b> Un resorte sin roce (\(\omega_0 = 1\)) empujado a frecuencia 2. Sin roce, la oscilación libre nunca se apaga. En el panel, los puntos de RK4 sobre la EDO coinciden con la fórmula.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>¿Con qué \(y'(0)\) desaparece la parte libre y queda solo \(y = -\frac12\operatorname{sen}2t\)?</li>
+      <li>Si la fuerza fuera \(\operatorname{sen}t\) (misma frecuencia que el sistema), ¿qué factor aparece en el denominador? Explore esa situación en el problema A3 con ω = ω₀.</li>
+      <li>¿Cuál es el período de \(y(t)\)?</li>
+    </ol>
+  </div>
+
+  <!-- 4b -->
+  <div data-lp="4b" hidden>
+    <h2>Problema 4b · \( y'' + 3y' + 2y = t \)</h2>
+    <p class="stmt">Use la transformada de Laplace para resolver \( y'' + 3y' + 2y = t \), \( y(0) = 1 \), \( y'(0) = 0 \).</p>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li>\( \mathcal{L}\{y''\} = s^2Y - s\,y(0) - y'(0) \), \( \mathcal{L}\{y'\} = sY - y(0) \), \( \mathcal{L}\{t\} = 1/s^2 \).</li>
+      <li>Fracciones parciales con factores lineales simples \((s+1)\), \((s+2)\) y un factor repetido \(s^2\).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Transformar: \( [s^2Y - s] + 3[sY - 1] + 2Y = \frac{1}{s^2} \).</li>
+      <li>Despejar: \( (s^2+3s+2)Y = s + 3 + \frac{1}{s^2} \Rightarrow Y = \frac{s+3}{(s+1)(s+2)} + \frac{1}{s^2(s+1)(s+2)} \).</li>
+      <li>Primer sumando (cubrimiento): en \(s=-1\): \(\frac{2}{1} = 2\); en \(s=-2\): \(\frac{1}{-1} = -1\). Queda \( \frac{2}{s+1} - \frac{1}{s+2} \).</li>
+      <li>Segundo: \( \frac{1}{s^2(s+1)(s+2)} = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s+1} + \frac{D}{s+2} \). Cubrimiento: \(B = \frac{1}{1\cdot 2} = \frac12\), \(C = \frac{1}{(1)(1)} = 1\), \(D = \frac{1}{(4)(-1)} = -\frac14\). Como \(sY\to 0\) cuando \(s\to\infty\), \(A + C + D = 0 \Rightarrow A = -\frac34\).</li>
+      <li>Juntando: \( Y = -\frac34\cdot\frac1s + \frac12\cdot\frac{1}{s^2} + \frac{3}{s+1} - \frac54\cdot\frac{1}{s+2} \).</li>
+      <li>Invertir: \( y = -\frac34 + \frac t2 + 3e^{-t} - \frac54 e^{-2t} \).</li>
+      <li>Comprobación: \( y(0) = -\frac34 + 3 - \frac54 = 1 \) ✓; \( y' = \frac12 - 3e^{-t} + \frac52 e^{-2t} \), \(y'(0) = 0\) ✓.</li>
+    </ol>
+    <div class="ans">\[ y(t) = -\frac34 + \frac t2 + 3e^{-t} - \frac54 e^{-2t} \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Polos del sistema y polos de la entrada.</b> \(-1\) y \(-2\) son las raíces de \(s^2+3s+2\): un sistema <b>sobreamortiguado</b>. Sus términos son transitorios. El polo doble en 0 viene de la entrada \(t\) y produce la respuesta permanente \(\frac t2 - \frac34\).</li>
+      <li><b>Contexto.</b> Una masa (m = 1, c = 3, k = 2) tirada por una fuerza que crece linealmente. Al final la masa avanza a velocidad 1/2, siguiendo la fuerza con un retraso: \( \frac t2 - \frac34 = \frac12\big(t - \frac32\big) \) va 1.5 s atrasada respecto de \(t/2\).</li>
+      <li><b>Sin ajustar constantes.</b> Las condiciones iniciales entraron en el paso 1. En el panel se ve cómo los dos términos exponenciales corrigen el arranque y después solo queda la rampa.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Con \(y(0) = 0\), ¿qué coeficientes cambian y cuáles no? ¿Por qué la rampa final no depende de las condiciones iniciales?</li>
+      <li>Si el lado derecho fuera \(e^{-t}\), ¿qué polo se vuelve doble y qué término nuevo aparece?</li>
+      <li>Explique sin calcular por qué la pendiente final es 1/2 (pista: para t grande, \(y''\approx 0\)).</li>
+    </ol>
+  </div>
+
+  <!-- A1 -->
+  <div data-lp="A1" hidden>
+    <h2>Problema A1 · Mezcla en un estanque</h2>
+    <p class="stmt">Un estanque contiene 100 L de agua con 50 g de sal disuelta. Entra salmuera con 2 g/L de sal a 5 L/min; la mezcla se mantiene homogénea y sale a 5 L/min. Encuentre la cantidad de sal \(x(t)\) y su valor límite.</p>
+    <div class="datos"><span>V = 100 L</span><span>r = 5 L/min</span><span>c = 2 g/L</span><span>x₀ = 50 g</span></div>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Balance de masa:</b> \( x' = (\text{entra}) - (\text{sale}) = c\,r - \frac{r}{V}\,x \). Lo que sale tiene la concentración del estanque, \(x/V\). El volumen no cambia porque entra y sale lo mismo.</li>
+      <li>Es una EDO lineal de primer orden: \( \mathcal{L}\{x'\} = sX - x(0) \) la vuelve algebraica.</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Ecuación: \( x' = 2\cdot 5 - \frac{5}{100}x \), es decir \( x' + 0.05\,x = 10 \), con \(x(0) = 50\).</li>
+      <li>Transformar: \( sX - 50 + 0.05X = \frac{10}{s} \Rightarrow X = \frac{50}{s+0.05} + \frac{10}{s(s+0.05)} \).</li>
+      <li>Cubrimiento: \( \frac{10}{s(s+0.05)} = \frac{200}{s} - \frac{200}{s+0.05} \) (en \(s = 0\): \(10/0.05 = 200\); en \(s=-0.05\): \(10/(-0.05) = -200\)).</li>
+      <li>\( X = \frac{200}{s} - \frac{150}{s+0.05} \Rightarrow x(t) = 200 - 150\,e^{-0.05t} \).</li>
+    </ol>
+    <div class="ans">\[ x(t) = 200 - 150\,e^{-t/20}\ \text{g},\qquad \lim_{t\to\infty}x(t) = 200\ \text{g} \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>El polo en 0 es el equilibrio.</b> 200 g en 100 L son 2 g/L: el estanque termina con la misma concentración que la salmuera que entra. Es lo esperable: después de mucho tiempo, todo el líquido original fue reemplazado.</li>
+      <li><b>El polo en \(-r/V = -0.05\) es la rapidez.</b> La constante de tiempo es \(V/r = 20\) min. A los 60 min (3 constantes) se recorrió el 95 % del camino: \( x(60) = 200 - 150e^{-3}\approx 192.5 \) g.</li>
+      <li><b>Lectura de diseño.</b> Más caudal o menos volumen mueven el polo a la izquierda: el estanque se «renueva» más rápido. Pruébelo con los controles del panel.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Duplique el caudal r. ¿Dónde queda el polo? ¿Cuánto tarda ahora en llegar a 190 g? (Antes: \( \ln 15/0.05 \approx 54 \) min.)</li>
+      <li>¿Con qué \(x_0\) desaparece el término exponencial? ¿Qué significa físicamente?</li>
+      <li>Ponga c = 0 (entra agua pura). ¿Qué polo desaparece de X(s) y cómo es la curva?</li>
+    </ol>
+  </div>
+
+  <!-- A2 -->
+  <div data-lp="A2" hidden>
+    <h2>Problema A2 · Un fármaco en la sangre</h2>
+    <p class="stmt">Se toma una dosis oral de 500 mg. El fármaco pasa del estómago a la sangre con tasa \(k_1 = 1\ \text{h}^{-1}\) y se elimina de la sangre con tasa \(k_2 = 0.2\ \text{h}^{-1}\). Con \(x(t)\) la cantidad en el estómago e \(y(t)\) en la sangre: \( x' = -k_1x \), \( y' = k_1x - k_2y \), \( x(0) = 500 \), \( y(0) = 0 \). Encuentre \(y(t)\), el instante de máxima cantidad en la sangre y ese máximo.</p>
+    <div class="datos"><span>D = 500 mg</span><span>k₁ = 1 /h</span><span>k₂ = 0.2 /h</span></div>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Modelo de compartimentos:</b> cada compartimento pierde fármaco a una tasa proporcional a lo que tiene (cinética de primer orden). Lo que sale del estómago entra a la sangre.</li>
+      <li><b>Laplace en un sistema.</b> Cada ecuación se transforma por separado. Quedan dos ecuaciones algebraicas en \(X\) e \(Y\) que se resuelven por sustitución. (Los sistemas se estudian en la Unidad 4; aquí basta con sustituir.)</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Estómago: \( sX - 500 = -X \Rightarrow X = \frac{500}{s+1} \).</li>
+      <li>Sangre: \( sY - 0 = X - 0.2Y \Rightarrow (s+0.2)Y = \frac{500}{s+1} \Rightarrow Y = \frac{500}{(s+1)(s+0.2)} \).</li>
+      <li>Cubrimiento: en \(s=-1\): \( \frac{500}{-0.8} = -625 \); en \(s = -0.2\): \( \frac{500}{0.8} = 625 \).</li>
+      <li>\( y(t) = 625\,(e^{-0.2t} - e^{-t}) \).</li>
+      <li>Máximo: \( y' = 625(-0.2e^{-0.2t} + e^{-t}) = 0 \iff e^{-0.8t} = 0.2 \iff t^* = \frac{\ln 5}{0.8}\approx 2.01 \) h.</li>
+      <li>\( y(t^*) = 625\,(e^{-0.402} - e^{-2.012}) \approx 625\,(0.669 - 0.134)\approx 334 \) mg.</li>
+    </ol>
+    <div class="ans">\[ y(t) = 625\,\big(e^{-0.2t} - e^{-t}\big)\ \text{mg},\qquad t^*\approx 2.01\ \text{h},\quad y_{\max}\approx 334\ \text{mg} \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Dos polos reales negativos, dos procesos.</b> \(-k_1 = -1\) es la absorción (rápida) y \(-k_2 = -0.2\) la eliminación (lenta). La curva sube mientras domina la absorción y luego baja con el polo más lento.</li>
+      <li><b>El polo más cercano al eje imaginario manda a largo plazo.</b> Después de unas 4 horas, \(e^{-t}\) es despreciable y la cantidad decae como \(625e^{-0.2t}\): vida media \(\ln 2/0.2 \approx 3.5\) h. En el panel se ve cómo el modo rápido se apaga.</li>
+      <li>Nunca llega a la sangre la dosis completa al mismo tiempo: el máximo es solo 334 mg de 500, porque se elimina mientras se absorbe.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Ponga \(k_1 = k_2\) en el panel. Los dos polos se juntan en un polo doble. ¿Qué forma toma \(y(t)\)? (Aparece un factor \(t\).)</li>
+      <li>Un fármaco de absorción más rápida (\(k_1\) mayor): ¿el máximo llega antes o después? ¿Es mayor o menor?</li>
+      <li>Si se quiere que la cantidad en sangre no baje de 100 mg durante 8 h, ¿qué dosis hace falta?</li>
+    </ol>
+  </div>
+
+  <!-- A3 -->
+  <div data-lp="A3" hidden>
+    <h2>Problema A3 · Pulsaciones en un resorte</h2>
+    <p class="stmt">Una masa de 1 kg cuelga de un resorte con k = 9 N/m, sin roce. Parte del reposo en el equilibrio y se le aplica la fuerza \(F(t) = 5\cos 2t\) N. Encuentre \(x(t)\).</p>
+    <div class="datos"><span>ω₀ = 3 rad/s</span><span>ω = 2 rad/s</span><span>F₀ = 5</span><span>x(0) = x′(0) = 0</span></div>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li>Modelo: \( x'' + \omega_0^2 x = F_0\cos\omega t \) con \( \omega_0 = \sqrt{k/m} = 3 \).</li>
+      <li>\( \mathcal{L}\{\cos bt\} = \frac{s}{s^2+b^2} \) y fracciones parciales en \(u = s^2\) (el factor \(s\) del numerador se deja afuera).</li>
+      <li>Identidad: \( \cos A - \cos B = -2\operatorname{sen}\frac{A+B}{2}\operatorname{sen}\frac{A-B}{2} \).</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Transformar con \(x(0) = x'(0) = 0\): \( s^2X + 9X = \frac{5s}{s^2+4} \Rightarrow X = \frac{5s}{(s^2+4)(s^2+9)} \).</li>
+      <li>Con \(u = s^2\): \( \frac{5}{(u+4)(u+9)} = \frac{1}{u+4} - \frac{1}{u+9} \) (en \(u=-4\): \(5/5 = 1\); en \(u=-9\): \(5/(-5) = -1\)).</li>
+      <li>\( X = \frac{s}{s^2+4} - \frac{s}{s^2+9} \Rightarrow x(t) = \cos 2t - \cos 3t \).</li>
+      <li>Forma producto: \( x(t) = 2\operatorname{sen}\frac{t}{2}\,\operatorname{sen}\frac{5t}{2} \).</li>
+    </ol>
+    <div class="ans">\[ x(t) = \cos 2t - \cos 3t = 2\operatorname{sen}\frac t2\,\operatorname{sen}\frac{5t}{2}\ \text{m} \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Dos pares de polos imaginarios cercanos.</b> \(\pm 2i\) (la fuerza) y \(\pm 3i\) (el resorte). Sus términos de igual amplitud se suman y se restan alternadamente: una oscilación rápida \(\operatorname{sen}\frac{5t}{2}\) dentro de una envolvente lenta \(2\operatorname{sen}\frac t2\). Son <b>pulsaciones</b>, como al afinar dos cuerdas casi iguales.</li>
+      <li>La amplitud máxima es 2 m y los silencios ocurren cada \(2\pi\approx 6.3\) s. Es el mismo fenómeno del problema 13 de Sistemas masa–resorte, ahora obtenido con Laplace.</li>
+      <li><b>Hacia la resonancia.</b> En general \( x = \frac{F_0}{\omega_0^2-\omega^2}(\cos\omega t - \cos\omega_0 t) \). Al acercar ω a ω₀ los dos pares de polos se acercan, la amplitud crece y la envolvente se hace más lenta. Si \(\omega = \omega_0\), los polos se funden en un par <b>doble</b> y aparece \( \frac{F_0}{2\omega_0}\,t\operatorname{sen}\omega_0 t \): resonancia.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Lleve ω a 2.8 en el panel. ¿Cuánto vale ahora la amplitud máxima? ¿Cada cuánto hay un silencio?</li>
+      <li>Ponga ω = ω₀ = 3. ¿Qué muestra el mapa de polos? ¿Cómo crece la amplitud?</li>
+      <li>Si además \(x'(0) = 1\), ¿qué término nuevo aparece en X(s) y en x(t)?</li>
+    </ol>
+  </div>
+
+  <!-- A4 -->
+  <div data-lp="A4" hidden>
+    <h2>Problema A4 · Circuito RLC conectado a una batería</h2>
+    <p class="stmt">Un circuito en serie con L = 1 H, R = 2 Ω y C = 0.2 F se conecta en t = 0 a una batería de 10 V. El condensador parte descargado y no hay corriente. Por la ley de voltajes de Kirchhoff, \( L\,i' + R\,i + \frac1C\int_0^t i(\tau)\,d\tau = E_0 \). Encuentre \(i(t)\).</p>
+    <div class="datos"><span>L = 1 H</span><span>R = 2 Ω</span><span>C = 0.2 F</span><span>E₀ = 10 V</span><span>i(0) = 0</span></div>
+    <h4 class="solh">Fundamento</h4>
+    <ul>
+      <li><b>Kirchhoff:</b> la suma de las caídas de voltaje es igual a la fuente. En la bobina \(L\,i'\), en la resistencia \(R\,i\), en el condensador \(q/C\), con \(q = \int_0^t i\).</li>
+      <li><b>Laplace:</b> \( \mathcal{L}\{i'\} = sI - i(0) \), \( \mathcal{L}\{\int_0^t i\} = I/s \), \( \mathcal{L}\{E_0\} = E_0/s \). Como en el problema 3, derivada e integral se vuelven álgebra.</li>
+      <li><b>Impedancia:</b> el resultado es \( I(s) = \frac{E_0/s}{Z(s)} \) con \( Z(s) = Ls + R + \frac{1}{Cs} \): la «ley de Ohm» en el dominio s.</li>
+    </ul>
+    <h4 class="solh">Desarrollo</h4>
+    <ol>
+      <li>Transformar: \( L\,sI + R\,I + \frac{I}{Cs} = \frac{E_0}{s} \).</li>
+      <li>Multiplicar por \(s\): \( \big(Ls^2 + Rs + \tfrac1C\big)I = E_0 \Rightarrow I = \frac{E_0}{Ls^2 + Rs + 1/C} = \frac{10}{s^2 + 2s + 5} \).</li>
+      <li>Completar el cuadrado: \( s^2 + 2s + 5 = (s+1)^2 + 4 \). Entonces \( I = 5\cdot\frac{2}{(s+1)^2+4} \).</li>
+      <li>Primera traslación: \( i(t) = 5e^{-t}\operatorname{sen}2t \).</li>
+    </ol>
+    <div class="ans">\[ i(t) = 5\,e^{-t}\operatorname{sen}2t\ \text{A} \]</div>
+    <h4 class="solh">Interpretación</h4>
+    <ul>
+      <li><b>Polos \(-1\pm 2i\):</b> la corriente oscila (sube, se invierte, vuelve) mientras decae con \(e^{-t}\). El discriminante \(R^2 - 4L/C = 4 - 20 &lt; 0\) indica el régimen subamortiguado.</li>
+      <li><b>Por qué la corriente se apaga.</b> El condensador se carga hasta igualar a la batería; ahí bloquea la corriente continua. La carga final es \( q = C E_0 = 2 \) C. En el panel, i(t) termina en 0.</li>
+      <li><b>Uso en ingeniería.</b> Con la impedancia \(Z(s)\), un circuito se resuelve con álgebra, como en corriente continua, cambiando \(L\to Ls\) y \(C\to 1/(Cs)\). Es uno de los usos principales de la transformada en ingeniería eléctrica.</li>
+      <li>El máximo de corriente ocurre cuando \(i' = 0\): \( \tan 2t = 2 \Rightarrow t = \frac12\arctan 2\approx 0.55 \) s, con \( i\approx 2.57 \) A.</li>
+    </ul>
+    <h4 class="solh">Variaciones para analizar</h4>
+    <ol class="vars">
+      <li>Suba R hasta \(2\sqrt{L/C}\approx 4.47\ \Omega\). ¿Qué pasa con los polos? ¿Sigue oscilando la corriente?</li>
+      <li>Ponga R = 0. Compare con el problema 3: ¿dónde están los polos ahora?</li>
+      <li>Si se duplica C, ¿la oscilación es más rápida o más lenta? ¿Por qué?</li>
+    </ol>
+  </div>
+</article>
+
+<div class="edo-side lpsidewrap">
+<section class="panel lpside" aria-label="De s a t">
+  <div class="cardhead"><h2>De s a t</h2><span class="pill reg" id="lpregime"></span></div>
+  <div class="formula lpF" id="lpFtex"></div>
+  <div class="lpctl lpctl2" id="lppar" hidden></div>
+  <div class="lpsplit">
+    <div class="cvplane"><h3>Polos en el plano s</h3><div class="canvas-box"><canvas class="chart" id="lpsp"></canvas></div></div>
+    <div class="cvplane"><h3>F(s) para s real</h3><div class="canvas-box"><canvas class="chart" id="lpsf"></canvas><div class="tip" hidden></div></div></div>
+  </div>
+  <h3>Fracciones parciales → términos en t</h3>
+  <div id="lppf" class="lppf"></div>
+  <div class="btns"><button type="button" id="lpbuild">▶ Construir la suma término a término</button></div>
+  <div class="canvas-box"><canvas class="chart" id="lpst"></canvas><div class="tip" hidden></div></div>
+  <div class="legend" id="lpleg"></div>
+</section>
+</div>
+</div>
+</div>
+</div>
+
 </section>
 
 
@@ -1193,7 +1916,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
 <script>
 /* ---------- pestañas por curso (ruta en el #) ---------- */
 (function(){
-  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','edo-resortes':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='edo-resortes';
+  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='edo-resortes';
   function show(h){
     if(!ROUTES[h]||!document.getElementById(ROUTES[h]))h=DEF; const id=ROUTES[h];
     document.querySelectorAll('.course').forEach(s=>s.hidden=s.id!==id);
@@ -1203,7 +1926,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
       document.querySelectorAll('#tab-calculo .topics a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
       const ctc=document.getElementById('ctab-calculo');if(ctc)ctc.setAttribute('href','#'+h);
     }
-    window.dispatchEvent(new CustomEvent('coursetab',{detail:id}));
+    if(id==='tab-edo'){
+      document.querySelectorAll('#tab-edo .etopic').forEach(d=>d.hidden=d.dataset.route!==h);
+      document.querySelectorAll('#tab-edo .topics a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+      const cte=document.getElementById('ctab-edo');if(cte)cte.setAttribute('href','#'+h);
+    }
+    window.dispatchEvent(new CustomEvent('coursetab',{detail:(id==='tab-edo'&&h!=='edo-resortes')?'tab-edo-'+h.slice(4):id}));
+    if(id==='tab-edo')window.dispatchEvent(new CustomEvent('edotopic',{detail:h}));
     if(id==='tab-calculo')window.dispatchEvent(new CustomEvent('calctopic',{detail:h}));
   }
   document.querySelectorAll('.coursetabs a, .topics a').forEach(a=>a.addEventListener('click',()=>show(a.getAttribute('href').slice(1))));
@@ -2184,6 +2913,513 @@ function dpShow(on){DP.active=on;$('#sdof').hidden=on;$('#dpwrap').hidden=!on;if
 $('#oh').textContent=fx(E.h,4);
 loadProb('p1');
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(retheme);
+})();
+</script>
+<script>
+/* ===== Transformada de Laplace (IN1526C) ===== */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const MCOL=['--accent','--num','--im','--m4','--m5','--m6'];
+const mcol=i=>tok(MCOL[i%MCOL.length]);
+
+/* ---------- números complejos y polinomios ---------- */
+const C=(re,im)=>[re,im||0];
+const cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]], csub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cdiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
+const cabs=a=>Math.hypot(a[0],a[1]);
+const cpow=(a,n)=>{let r=C(1);for(let i=0;i<n;i++)r=cmul(r,a);return r;};
+const fact=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r;};
+const binom=(n,k)=>fact(n)/(fact(k)*fact(n-k));
+// polinomios con coeficientes complejos, orden ascendente
+const pmul=(p,q)=>{const r=Array(p.length+q.length-1).fill(0).map(()=>C(0));p.forEach((a,i)=>q.forEach((b,j)=>{r[i+j]=cadd(r[i+j],cmul(a,b));}));return r;};
+const padd=(p,q)=>{const n=Math.max(p.length,q.length),r=[];for(let i=0;i<n;i++)r.push(cadd(p[i]||C(0),q[i]||C(0)));return r;};
+const pval=(p,z)=>{let r=C(0);for(let i=p.length-1;i>=0;i--)r=cadd(cmul(r,z),p[i]);return r;};
+const preal=a=>a.map(x=>C(x));
+/* raíces: lista [{re,im,m}] */
+function rootsPoly(R){let p=[C(1)];R.forEach(r=>{for(let k=0;k<r.m;k++)p=pmul(p,[C(-r.re,-r.im),C(1)]);});return p;}
+function sameRoot(a,b){return Math.abs(a.re-b.re)<1e-9&&Math.abs(a.im-b.im)<1e-9;}
+function normRoots(R){const out=[];R.forEach(r=>{const q=out.find(x=>sameRoot(x,r));if(q)q.m+=r.m;else out.push({re:r.re,im:r.im,m:r.m||1});});return out;}
+const rr=(re,m)=>({re,im:0,m:m||1});
+const pair=(a,b,m)=>[{re:a,im:b,m:m||1},{re:a,im:-b,m:m||1}];
+function quadRoots(a,b,c){ // a s^2 + b s + c
+  const d=b*b-4*a*c;
+  if(Math.abs(d)<1e-10)return [rr(-b/(2*a),2)];
+  if(d>0){const q=Math.sqrt(d);return [rr((-b+q)/(2*a)),rr((-b-q)/(2*a))];}
+  return pair(-b/(2*a),Math.sqrt(-d)/(2*a));
+}
+/* suma de fracciones: terms [{num:[asc reales], roots:[...]}] → {num (complejo asc), roots} */
+function ratSum(terms){
+  let R=[];terms.forEach(t=>normRoots(t.roots).forEach(r=>{const q=R.find(x=>sameRoot(x,r));if(q)q.m=Math.max(q.m,r.m);else R.push({...r});}));
+  let N=[C(0)];
+  terms.forEach(t=>{const tr=normRoots(t.roots);const rest=R.map(r=>{const q=tr.find(x=>sameRoot(x,r));return {...r,m:r.m-(q?q.m:0)};}).filter(r=>r.m>0);
+    N=padd(N,pmul(preal(t.num),rootsPoly(rest)));});
+  return {num:N.map(z=>C(Math.abs(z[0])<1e-12?0:z[0],0)),roots:R};
+}
+/* residuos: para cada polo p de multiplicidad m, coeficientes A_j de 1/(s-p)^j */
+function partial(F){
+  const R=F.roots, N=F.num, out=[];
+  R.forEach((p,ip)=>{
+    const P=C(p.re,p.im), m=p.m;
+    // Taylor de N en p hasta orden m-1
+    let g=[];for(let k=0;k<m;k++){let c=C(0);for(let j=k;j<N.length;j++)c=cadd(c,cmul(C(binom(j,k)),cmul(N[j],cpow(P,j-k))));g.push(c);}
+    R.forEach((q,iq)=>{if(iq===ip)return;const d=csub(P,C(q.re,q.im));
+      let ser=[];for(let k=0;k<m;k++){const v=cdiv(C(k%2?-1:1),cpow(d,k+1));ser.push(v);}
+      for(let r=0;r<q.m;r++){const ng=[];for(let k=0;k<m;k++){let c=C(0);for(let j=0;j<=k;j++)c=cadd(c,cmul(g[j],ser[k-j]));ng.push(c);}g=ng;}
+    });
+    const A=[];for(let j=1;j<=m;j++)A.push(g[m-j]); // A[j-1] coef de 1/(s-p)^j
+    out.push({p:P,m,A});
+  });
+  return out;
+}
+/* modos reales: se agrupan pares conjugados */
+function modes(F){
+  const parts=partial(F),M=[];
+  parts.forEach(pt=>{
+    const [a,b]=pt.p;
+    if(b<-1e-9)return;
+    if(Math.abs(b)<1e-9){M.push({kind:'real',a,m:pt.m,A:pt.A.map(z=>z[0])});}
+    else M.push({kind:'pair',a,b,m:pt.m,B:pt.A.map(z=>2*z[0]),Cc:pt.A.map(z=>-2*z[1])});
+  });
+  M.sort((x,y)=>(y.a-x.a)||((x.b||0)-(y.b||0)));
+  return M;
+}
+function modeVal(md,t){
+  let s=0;
+  for(let j=1;j<=md.m;j++){const w=Math.pow(t,j-1)/fact(j-1);
+    if(md.kind==='real')s+=md.A[j-1]*w;
+    else s+=w*(md.B[j-1]*Math.cos(md.b*t)+md.Cc[j-1]*Math.sin(md.b*t));}
+  return s*Math.exp(md.a*t);
+}
+function Feval(F,z){let d=C(1);F.roots.forEach(r=>{d=cmul(d,cpow(csub(z,C(r.re,r.im)),r.m));});return cdiv(pval(F.num,z),d);}
+/* ceros del numerador (Durand–Kerner) */
+function zerosOf(num){
+  let n=num.length-1;while(n>0&&cabs(num[n])<1e-12)n--;if(n<1)return [];
+  const lead=num[n],p=num.slice(0,n+1).map(c=>cdiv(c,lead));
+  let z=[];for(let i=0;i<n;i++)z.push(cpow(C(0.4,0.9),i));
+  for(let it=0;it<300;it++){z=z.map((zi,i)=>{let d=C(1);z.forEach((zj,j)=>{if(j!==i)d=cmul(d,csub(zi,zj));});return csub(zi,cdiv(pval(p,zi),d));});}
+  return z.map(c=>[Math.abs(c[0])<1e-7?0:c[0],Math.abs(c[1])<1e-7?0:c[1]]);
+}
+
+/* ---------- formato ---------- */
+function frac(x){
+  if(!isFinite(x))return '—';
+  if(Math.abs(x)<1e-10)return '0';
+  const sg=x<0?'−':'',a=Math.abs(x);
+  for(let d=1;d<=24;d++){const n=Math.round(a*d);if(n>0&&Math.abs(a*d-n)<1e-7*d)return sg+(d===1?String(n):n+'/'+d);}
+  return sg+(+a.toPrecision(4)).toString();
+}
+const num=x=>{if(Math.abs(x)<1e-10)return '0';return (x<0?'−':'')+(+Math.abs(x).toPrecision(4)).toString();};
+const sGap=a=>Math.abs(a)<1e-10?'s':(a>0?'s − '+num(a):'s + '+num(-a));
+function eTerm(a){if(Math.abs(a)<1e-10)return '';const k=num(a);return 'e<sup>'+(k==='1'?'':k==='−1'?'−':k)+'t</sup>';}
+function coefStr(c,body,first){ // c·body con signo
+  if(Math.abs(c)<1e-10)return '';
+  const f=frac(Math.abs(c)),sg=c<0?' − ':(first?'':' + ');
+  const lead=first&&c<0?'−':sg;
+  if(!body)return lead+f;
+  return lead+(f==='1'?'':f+'·')+body;
+}
+const tPow=k=>k===0?'':k===1?'t':'t<sup>'+k+'</sup>';
+function modeHTML(md){
+  // término en s y término en t
+  let sH=[],tH=[];
+  if(md.kind==='real'){
+    for(let j=1;j<=md.m;j++){const A=md.A[j-1];if(Math.abs(A)<1e-10)continue;
+      const den=(Math.abs(md.a)<1e-10?'s':'('+sGap(md.a)+')')+(j>1?'<sup>'+j+'</sup>':'');
+      sH.push({c:A,b:'<span class="fr"><i>'+frac(Math.abs(A))+'</i><i>'+den+'</i></span>',own:true});
+      const body=[tPow(j-1),eTerm(md.a)].filter(Boolean).join('·');
+      tH.push({c:A/fact(j-1),b:body});}
+  } else {
+    const q='(s'+(Math.abs(md.a)<1e-10?'':(md.a>0?' − '+num(md.a):' + '+num(-md.a)))+')'; const qq=Math.abs(md.a)<1e-10?'s':q, q2=q;
+    for(let j=1;j<=md.m;j++){const B=md.B[j-1],Cc=md.Cc[j-1];if(Math.abs(B)<1e-10&&Math.abs(Cc)<1e-10)continue;
+      const den=(Math.abs(md.a)<1e-10?'s<sup>2</sup>':q+'<sup>2</sup>')+' + '+num(md.b*md.b);
+      if(j===1){
+        const numer=[Math.abs(B)>1e-10?(frac(B)==='1'?'':frac(B)==='−1'?'−':frac(B)+'·')+qq:'',Math.abs(Cc)>1e-10?(Math.abs(B)>1e-10?(Cc<0?' − ':' + '):(Cc<0?'−':''))+frac(Math.abs(Cc*md.b)):''].join('');
+        sH.push({c:1,b:'<span class="fr"><i>'+numer+'</i><i>'+den+'</i></span>',raw:true});
+      } else { // par repetido: 2·Re(A_j (s − p̄)^j) / ((s−α)²+β²)^j
+        const A=C(B/2,-Cc/2),q=pmul([cmul(A,C(1))],rootsPoly([{re:md.a,im:-md.b,m:j}])).map(z=>2*z[0]);
+        const den2=(Math.abs(md.a)<1e-10?'(s<sup>2</sup>':'('+q2+'<sup>2</sup>')+' + '+num(md.b*md.b)+')<sup>'+j+'</sup>';
+        sH.push({c:1,b:'<span class="fr"><i>'+polyStr(q)+'</i><i>'+den2+'</i></span>',raw:true});
+      }
+      const tp=tPow(j-1),w=1/fact(j-1),ex=eTerm(md.a),bs=num(md.b)==='1'?'':num(md.b);
+      const inner=[Math.abs(B)>1e-10?coefStr(B*w,'cos '+bs+'t',true):'',Math.abs(Cc)>1e-10?coefStr(Cc*w,'sen '+bs+'t',Math.abs(B)<1e-10):''].join('');
+      const both=Math.abs(B)>1e-10&&Math.abs(Cc)>1e-10;
+      tH.push({c:1,b:[tp,ex].filter(Boolean).join('·')+(tp||ex?'·':'')+(tp||ex?'('+inner+')':inner),raw:true});}
+  }
+  if(!sH.length)return {s:'0 <span class="hint">(un cero del numerador cancela este polo)</span>',t:'0'};
+  const join=arr=>arr.map((x,i)=>x.raw?(i?' + ':'')+x.b:coefStr(x.c,x.b===''?'':x.b,i===0)).join('')||'0';
+  const sJoin=sH.map((x,i)=>x.raw?(i?' + ':'')+x.b:(i?(x.c<0?' − ':' + '):(x.c<0?'−':''))+(x.own||frac(Math.abs(x.c))==='1'?'':frac(Math.abs(x.c))+'·')+x.b).join('');
+  return {s:sJoin||'0',t:join(tH.map(x=>x.raw?x:{c:x.c,b:x.b}))};
+}
+function polyStr(c){ // coeficientes reales ascendentes en s
+  const parts=[];for(let k=c.length-1;k>=0;k--){const v=c[k];if(Math.abs(v)<1e-9)continue;const f=frac(Math.abs(v)),pw=k===0?'':k===1?'s':'s<sup>'+k+'</sup>';
+    const body=k===0?f:(f==='1'?'':f)+pw;parts.push((parts.length?(v<0?' − ':' + '):(v<0?'−':''))+body);}
+  return parts.join('')||'0';
+}
+function poleLabel(md){
+  if(md.kind==='real')return 's = '+num(md.a)+(md.m>1?' (×'+md.m+')':'');
+  return 's = '+(Math.abs(md.a)<1e-10?'':num(md.a)+' ')+'± '+(num(md.b)==='1'?'':num(md.b))+'i'+(md.m>1?' (×'+md.m+')':'');
+}
+
+/* ---------- gráficos ---------- */
+function niceTicks(lo,hi,count){const span=hi-lo;if(!(span>0))return [lo];const step0=span/count,mag=Math.pow(10,Math.floor(Math.log10(step0))),r=step0/mag;
+  const step=(r<1.5?1:r<3?2:r<7?5:10)*mag,out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+step*1e-9;v+=step)out.push(Math.abs(v)<step*1e-9?0:v);return out;}
+const tickFmt=(v,step)=>{const d=Math.max(0,-Math.floor(Math.log10(step||1)+1e-9));return Math.abs(v)>=1e5||(v!==0&&Math.abs(v)<1e-4)?v.toExponential(1):v.toFixed(Math.min(6,d));};
+function setup(cv,H){const W=cv.parentElement.clientWidth;if(W<40)return null;const dpr=window.devicePixelRatio||1;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.height=H+'px';const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);return {g,W,H};}
+function plot(cv,o){
+  const S=setup(cv,o.h||260);if(!S)return;const {g,W,H}=S;
+  const pad={l:o.padL||54,r:12,t:12,b:30};
+  let [x0,x1]=o.xr,y0,y1;
+  if(o.yr){[y0,y1]=o.yr;}else{y0=Infinity;y1=-Infinity;o.series.forEach(s=>{if(s.norange)return;s.pts.forEach(p=>{if(isFinite(p[1])){y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}});});
+    if(!isFinite(y0)){y0=-1;y1=1;}y0=Math.min(y0,0);y1=Math.max(y1,0);if(!(y1>y0)){y0-=1;y1+=1;}const m=(y1-y0)*0.08;y0-=m;y1+=m;}
+  const X=x=>pad.l+(x-x0)/(x1-x0)*(W-pad.l-pad.r),Y=y=>pad.t+(y1-y)/(y1-y0)*(H-pad.t-pad.b);
+  cv._c={o,X,Y,x0,x1,y0,y1,pad,W,H};
+  const muted=tok('--muted'),line=tok('--line'),ink=tok('--ink'),panel=tok('--panel');
+  g.font='11.5px "IBM Plex Mono", monospace';g.lineWidth=1;
+  (o.bands||[]).forEach(b=>{g.fillStyle=b.color;g.fillRect(X(Math.max(b.x0,x0)),pad.t,X(Math.min(b.x1,x1))-X(Math.max(b.x0,x0)),H-pad.t-pad.b);});
+  const ty=niceTicks(y0,y1,Math.max(3,Math.floor((H-pad.t-pad.b)/46))),sty=ty.length>1?ty[1]-ty[0]:1;
+  g.textAlign='right';g.textBaseline='middle';
+  ty.forEach(v=>{const p=Math.round(Y(v))+.5;g.strokeStyle=line;g.beginPath();g.moveTo(pad.l,p);g.lineTo(W-pad.r,p);g.stroke();g.fillStyle=muted;g.fillText(tickFmt(v,sty),pad.l-6,p);});
+  const tx=niceTicks(x0,x1,Math.max(3,Math.floor((W-pad.l-pad.r)/64))),stx=tx.length>1?tx[1]-tx[0]:1;
+  g.textAlign='center';g.textBaseline='top';
+  tx.forEach(v=>{const p=X(v);g.strokeStyle=line;g.beginPath();g.moveTo(p,H-pad.b);g.lineTo(p,H-pad.b+4);g.stroke();g.fillStyle=muted;g.fillText(tickFmt(v,stx),p,H-pad.b+7);});
+  if(y0<0&&y1>0){g.strokeStyle=muted;g.globalAlpha=.6;g.beginPath();g.moveTo(pad.l,Math.round(Y(0))+.5);g.lineTo(W-pad.r,Math.round(Y(0))+.5);g.stroke();g.globalAlpha=1;}
+  if(x0<0&&x1>0){g.strokeStyle=muted;g.globalAlpha=.6;g.beginPath();g.moveTo(Math.round(X(0))+.5,pad.t);g.lineTo(Math.round(X(0))+.5,H-pad.b);g.stroke();g.globalAlpha=1;}
+  g.fillStyle=muted;g.textAlign='right';g.textBaseline='bottom';g.fillText(o.xlab||'',W-pad.r,H-pad.b-3);
+  g.textAlign='left';g.textBaseline='top';g.fillText(o.ylab||'',pad.l+6,pad.t);
+  g.save();g.beginPath();g.rect(pad.l,pad.t-1,W-pad.l-pad.r,H-pad.t-pad.b+2);g.clip();
+  o.series.forEach(s=>{
+    if(s.fill){g.fillStyle=s.fill;g.beginPath();let started=false,lastX=0;s.pts.forEach(p=>{if(!isFinite(p[1]))return;const px=X(p[0]),py=Y(Math.max(y0-1e3*(y1-y0),Math.min(y1+1e3*(y1-y0),p[1])));if(!started){g.moveTo(px,Y(0));started=true;}g.lineTo(px,py);lastX=px;});if(started){g.lineTo(lastX,Y(0));g.closePath();g.fill();}}
+    g.strokeStyle=s.color;g.lineWidth=s.width||2;g.setLineDash(s.dash||[]);g.globalAlpha=s.alpha==null?1:s.alpha;
+    if(!s.dotsOnly&&s.width!==0){g.beginPath();let pen=false;s.pts.forEach(p=>{if(!isFinite(p[1])){pen=false;return;}const yy=Math.max(y0-10*(y1-y0),Math.min(y1+10*(y1-y0),p[1]));const px=X(p[0]),py=Y(yy);if(pen)g.lineTo(px,py);else{g.moveTo(px,py);pen=true;}});g.stroke();}
+    g.setLineDash([]);
+    if(s.dots){g.fillStyle=s.color;s.pts.forEach(p=>{if(isFinite(p[1])){g.beginPath();g.arc(X(p[0]),Y(p[1]),s.r||2.6,0,7);g.fill();}});}
+    g.globalAlpha=1;
+  });
+  (o.vlines||[]).forEach(v=>{g.strokeStyle=v.color||ink;g.setLineDash(v.dash||[]);g.lineWidth=v.width||1.2;g.beginPath();g.moveTo(Math.round(X(v.x))+.5,pad.t);g.lineTo(Math.round(X(v.x))+.5,H-pad.b);g.stroke();g.setLineDash([]);
+    if(v.label){g.fillStyle=v.color||ink;g.textAlign='left';g.textBaseline='top';g.fillText(v.label,X(v.x)+4,pad.t+14);}});
+  (o.points||[]).forEach(p=>{if(!isFinite(p.y))return;const yy=Math.max(y0,Math.min(y1,p.y));g.beginPath();g.arc(X(p.x),Y(yy),p.r||5,0,7);g.fillStyle=p.color;g.fill();g.strokeStyle=panel;g.lineWidth=2;g.stroke();});
+  if(cv._hx!=null){const hx=cv._hx;g.strokeStyle=muted;g.lineWidth=1;g.beginPath();g.moveTo(Math.round(X(hx))+.5,pad.t);g.lineTo(Math.round(X(hx))+.5,H-pad.b);g.stroke();
+    o.series.forEach(s=>{if(!s.label)return;const y=interp(s.pts,hx);if(isFinite(y)){g.beginPath();g.arc(X(hx),Y(y),3.5,0,7);g.fillStyle=s.color;g.fill();}});}
+  g.restore();
+}
+function interp(pts,x){let lo=0,hi=pts.length-1;if(!pts.length||x<pts[0][0]||x>pts[hi][0])return NaN;
+  while(hi-lo>1){const mid=(lo+hi)>>1;if(pts[mid][0]<=x)lo=mid;else hi=mid;}const a=pts[lo],b=pts[hi];if(b[0]===a[0])return a[1];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}
+function hover(cv,redraw,xname){
+  const tip=cv.parentElement.querySelector('.tip');if(!tip)return;
+  cv.addEventListener('pointermove',ev=>{const Cc=cv._c;if(!Cc)return;const r=cv.getBoundingClientRect(),mx=ev.clientX-r.left;
+    const x=Cc.x0+(mx-Cc.pad.l)/(Cc.W-Cc.pad.l-Cc.pad.r)*(Cc.x1-Cc.x0);
+    if(x<Cc.x0||x>Cc.x1){cv._hx=null;tip.hidden=true;redraw();return;}
+    cv._hx=x;redraw();let h='<b>'+xname+' = '+x.toFixed(3)+'</b>';
+    Cc.o.series.forEach(s=>{if(s.label){const y=interp(s.pts,x);if(isFinite(y))h+='<br>'+s.label+': '+(+y.toPrecision(5));}});
+    tip.innerHTML=h;tip.hidden=false;const tw=tip.offsetWidth;let lx=mx+12;if(lx+tw>Cc.W)lx=mx-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=(Cc.pad.t+4)+'px';});
+  cv.addEventListener('pointerleave',()=>{cv._hx=null;tip.hidden=true;redraw();});
+}
+const alpha=(c,a)=>{if(c.startsWith('#')&&c.length===7){const n=parseInt(c.slice(1),16);return 'rgba('+(n>>16)+','+((n>>8)&255)+','+(n&255)+','+a+')';}return c;};
+const isOn=()=>{const el=$('#tab-edo .etopic[data-route="edo-laplace"]');return el&&!el.hidden&&!$('#tab-edo').hidden;};
+
+/* =========================================================
+   1 · Cómo se construye F(s)
+   ========================================================= */
+const FUN={
+  one:{n:'f(t) = 1',f:(t)=>1,F:s=>1/s,sc:()=>0,uses:'',Ft:'1/s'},
+  t:{n:'f(t) = t',f:t=>t,F:s=>1/(s*s),sc:()=>0,uses:'',Ft:'1/s²'},
+  t2:{n:'f(t) = t²',f:t=>t*t,F:s=>2/(s*s*s),sc:()=>0,uses:'',Ft:'2/s³'},
+  exp:{n:'f(t) = e^(at)',f:(t,a)=>Math.exp(a*t),F:(s,a)=>1/(s-a),sc:a=>a,uses:'a',Ft:'1/(s − a)'},
+  sen:{n:'f(t) = sen(bt)',f:(t,a,b)=>Math.sin(b*t),F:(s,a,b)=>b/(s*s+b*b),sc:()=>0,uses:'b',Ft:'b/(s² + b²)'},
+  cos:{n:'f(t) = cos(bt)',f:(t,a,b)=>Math.cos(b*t),F:(s,a,b)=>s/(s*s+b*b),sc:()=>0,uses:'b',Ft:'s/(s² + b²)'},
+  senh:{n:'f(t) = senh(bt)',f:(t,a,b)=>Math.sinh(b*t),F:(s,a,b)=>b/(s*s-b*b),sc:(a,b)=>Math.abs(b),uses:'b',Ft:'b/(s² − b²)'},
+  dexp:{n:'f(t) = e^(at)·cos(bt)',f:(t,a,b)=>Math.exp(a*t)*Math.cos(b*t),F:(s,a,b)=>(s-a)/((s-a)*(s-a)+b*b),sc:a=>a,uses:'ab',Ft:'(s − a)/((s − a)² + b²)'}
+};
+const W1={f:'exp',a:0.5,b:2,s:1.5,T:10,anim:null};
+const sel=$('#lpf');Object.entries(FUN).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v.n;sel.appendChild(o);});sel.value=W1.f;
+function simpson(fn,a,b,n){if(b<=a)return 0;n=n%2?n+1:n;const h=(b-a)/n;let s=fn(a)+fn(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*fn(a+i*h);return s*h/3;}
+function w1Sync(){
+  const F=FUN[W1.f];$('#lpaw').hidden=!F.uses.includes('a');$('#lpbw').hidden=!F.uses.includes('b');
+  $('#olpa').textContent=W1.a.toFixed(1);$('#olpb').textContent=W1.b.toFixed(1);$('#olps').textContent=W1.s.toFixed(2);$('#olpT').textContent=W1.T.toFixed(1);
+}
+function w1Draw(){
+  const F=FUN[W1.f],a=W1.a,b=W1.b,s=W1.s,T=W1.T,sc=F.sc(a,b),TM=10,N=500;
+  const acc=tok('--accent'),numc=tok('--num'),muted=tok('--muted');
+  const fp=[],wp=[],pp=[],area=[];
+  for(let i=0;i<=N;i++){const t=TM*i/N,fv=F.f(t,a,b),w=Math.exp(-s*t),pv=fv*w;fp.push([t,fv]);wp.push([t,w]);pp.push([t,pv]);if(t<=T+1e-9)area.push([t,pv]);}
+  // rango: según el producto, f solo hasta cierto margen
+  let pm=0;pp.forEach(p=>{if(isFinite(p[1]))pm=Math.max(pm,Math.abs(p[1]));});
+  let lim=Math.max(2,pm*2);let lo=0,hi=0;pp.forEach(p=>{if(isFinite(p[1])){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1]);}});
+  fp.concat(wp).forEach(p=>{if(isFinite(p[1])){lo=Math.min(lo,Math.max(-lim,p[1]));hi=Math.max(hi,Math.min(lim,p[1]));}});
+  const m=(hi-lo)*0.08;
+  plot($('#lpc1'),{h:280,xr:[0,TM],yr:[lo-m,hi+m],xlab:'t',
+    series:[{pts:fp,color:muted,width:1.6,label:'f(t)'},{pts:wp,color:muted,width:1.4,dash:[5,4],label:'e^(−st)'},
+            {pts:area,color:acc,width:0,fill:alpha(acc,.18)},{pts:pp,color:acc,width:2.4,label:'e^(−st) f(t)'}],
+    vlines:T<TM?[{x:T,color:numc,dash:[4,3],label:'T'}]:[]});
+  const I=simpson(t=>F.f(t,a,b)*Math.exp(-s*t),0,T,800);
+  // F(s)
+  const s0=-2,s1=6,fs=[];for(let i=0;i<=600;i++){const x=s0+(s1-s0)*i/600;fs.push([x,x>sc+1e-6?F.F(x,a,b):NaN]);}
+  let ref=F.F(Math.min(s1,sc+0.35),a,b),cap=Math.max(1.5,Math.abs(ref)*1.15,s>sc?Math.abs(F.F(s,a,b))*1.05:0);
+  let flo=0;fs.forEach(p=>{if(isFinite(p[1]))flo=Math.min(flo,Math.max(-cap,p[1]));});
+  const Fv=s>sc+1e-9?F.F(s,a,b):NaN;
+  plot($('#lpc2'),{h:280,xr:[s0,s1],yr:[flo-0.08*cap,cap],xlab:'s',bands:[{x0:s0,x1:sc,color:alpha(tok('--accent'),.10)}],
+    series:[{pts:fs,color:acc,width:2.4,label:'F(s)'}],
+    vlines:[{x:sc,color:muted,dash:[5,4],label:'σc = '+num(sc)},{x:s,color:numc,width:1}],
+    points:[{x:s,y:Math.max(-cap,Math.min(cap,I)),color:numc,r:7}].concat(isFinite(Fv)?[{x:s,y:Fv,color:acc,r:3.5}]:[])});
+  let msg;
+  if(s>sc+1e-9){const err=Math.abs(I-Fv);msg='s = '+s.toFixed(2)+' &gt; σc = '+num(sc)+'  ·  área de 0 a T: <b>'+(+I.toPrecision(6))+'</b>  ·  F(s) = '+F.Ft+' = <b>'+(+Fv.toPrecision(6))+'</b>'+(err>1e-3*Math.max(1,Math.abs(Fv))?'  ·  falta la cola de T a ∞: suba T':'  ·  coinciden: la cola ya es despreciable');}
+  else msg='s = '+s.toFixed(2)+' ≤ σc = '+num(sc)+'  ·  área de 0 a T: <b>'+(+I.toPrecision(5))+'</b>  ·  al aumentar T el área '+(['sen','cos','dexp'].includes(W1.f)&&Math.abs(s-sc)<0.011?'oscila sin estabilizarse':'crece sin límite')+': <b>la integral diverge</b> y F(s) no existe aquí';
+  $('#lpread').innerHTML=msg;
+}
+function w1All(){w1Sync();w1Draw();}
+sel.addEventListener('change',()=>{W1.f=sel.value;w1All();});
+[['#lpa','a'],['#lpb','b'],['#lps','s'],['#lpT','T']].forEach(([id,k])=>{$(id).value=W1[k];$(id).addEventListener('input',e=>{W1[k]=+e.target.value;if(k==='s')stopSweep();w1All();});});
+function stopSweep(){if(W1.anim){cancelAnimationFrame(W1.anim);W1.anim=null;$('#lpsweep').textContent='▶ Barrer s';}}
+$('#lpsweep').addEventListener('click',()=>{
+  if(W1.anim){stopSweep();return;}
+  const F=FUN[W1.f],sc=F.sc(W1.a,W1.b),from=Math.min(6,sc+4),to=Math.max(-2,sc-0.6),dur=5000,st=performance.now();
+  $('#lpsweep').textContent='■ Detener';
+  const step=now=>{const u=Math.min(1,(now-st)/dur);W1.s=from+(to-from)*u;$('#lps').value=W1.s;w1All();if(u<1&&isOn())W1.anim=requestAnimationFrame(step);else stopSweep();};
+  W1.anim=requestAnimationFrame(step);
+});
+hover($('#lpc1'),w1Draw,'t');hover($('#lpc2'),w1Draw,'s');
+
+/* =========================================================
+   2 · Plano s: polo arrastrable + superficie |F|
+   ========================================================= */
+const PS={sig:-0.6,om:2.5,drag:false};
+const PB={s0:-4,s1:3,w0:-5,w1:5};
+const pIsReal=()=>Math.abs(PS.om)<1e-9;
+function pF(z){ // F(s)
+  if(pIsReal())return cdiv(C(1),csub(z,C(PS.sig)));
+  const d=cmul(csub(z,C(PS.sig,PS.om)),csub(z,C(PS.sig,-PS.om)));return cdiv(C(PS.om),d);
+}
+function pmapDraw(){
+  const cv=$('#lppm'),S=setup(cv,300);if(!S)return;const {g,W,H}=S;const pad=18;
+  const X=x=>pad+(x-PB.s0)/(PB.s1-PB.s0)*(W-2*pad),Y=y=>pad+(PB.w1-y)/(PB.w1-PB.w0)*(H-2*pad);
+  cv._m={X,Y,W,H,pad};
+  const muted=tok('--muted'),line=tok('--line'),ink=tok('--ink'),acc=tok('--accent'),numc=tok('--num');
+  // regiones
+  g.fillStyle=alpha(acc,.10);g.fillRect(X(PS.sig),pad,X(PB.s1)-X(PS.sig),H-2*pad);
+  g.fillStyle=alpha(numc,.06);g.fillRect(X(0),pad,X(PB.s1)-X(0),H-2*pad);
+  g.strokeStyle=line;g.lineWidth=1;for(let x=Math.ceil(PB.s0);x<=PB.s1;x++){g.beginPath();g.moveTo(X(x)+.5,pad);g.lineTo(X(x)+.5,H-pad);g.stroke();}
+  for(let y=Math.ceil(PB.w0);y<=PB.w1;y++){g.beginPath();g.moveTo(pad,Y(y)+.5);g.lineTo(W-pad,Y(y)+.5);g.stroke();}
+  g.strokeStyle=ink;g.lineWidth=1.3;g.beginPath();g.moveTo(pad,Y(0));g.lineTo(W-pad,Y(0));g.moveTo(X(0),pad);g.lineTo(X(0),H-pad);g.stroke();
+  g.font='11.5px "IBM Plex Mono", monospace';g.fillStyle=muted;g.textAlign='right';g.textBaseline='bottom';g.fillText('Re s = σ',W-pad-2,Y(0)-3);
+  g.textAlign='left';g.textBaseline='top';g.fillText('Im s = ω',X(0)+5,pad+2);
+  g.textAlign='center';g.textBaseline='top';[-3,-2,-1,1,2].forEach(x=>g.fillText(String(x),X(x),Y(0)+3));
+  g.textAlign='left';g.textBaseline='bottom';g.fillStyle=muted;g.fillText('estable',pad+4,H-pad-2);g.textAlign='right';g.fillText('inestable',W-pad-4,H-pad-2);
+  g.strokeStyle=acc;g.setLineDash([5,4]);g.beginPath();g.moveTo(X(PS.sig)+.5,pad);g.lineTo(X(PS.sig)+.5,H-pad);g.stroke();g.setLineDash([]);
+  const cross=(x,y)=>{const px=X(x),py=Y(y),r=7;g.strokeStyle=numc;g.lineWidth=3;g.beginPath();g.moveTo(px-r,py-r);g.lineTo(px+r,py+r);g.moveTo(px+r,py-r);g.lineTo(px-r,py+r);g.stroke();};
+  cross(PS.sig,PS.om);if(!pIsReal())cross(PS.sig,-PS.om);
+}
+function ptDraw(){
+  const T=10,N=600,pts=[],eu=[],el=[];const re=pIsReal();
+  for(let i=0;i<=N;i++){const t=T*i/N,e=Math.exp(PS.sig*t);pts.push([t,re?e:e*Math.sin(PS.om*t)]);eu.push([t,e]);el.push([t,-e]);}
+  const muted=tok('--muted');
+  plot($('#lppt'),{h:230,xr:[0,T],xlab:'t',series:[{pts:eu,color:muted,width:1.2,dash:[5,4],norange:!re?false:true},{pts:el,color:muted,width:1.2,dash:[5,4],norange:re},{pts,color:tok('--accent'),width:2.4,label:'f(t)'}]});
+  const sg=PS.sig,txt=re?
+    ('Polo real s = '+num(sg)+'  →  F(s) = 1/('+sGap(sg)+')  →  f(t) = '+(Math.abs(sg)<1e-9?'1':'e<sup>'+num(sg)+'t</sup>')+'  ·  '+(sg<-1e-9?'decae: constante de tiempo '+num(-1/sg):sg>1e-9?'crece sin límite':'se queda constante')):
+    ('Par s = '+num(sg)+' ± '+num(PS.om)+'i  →  F(s) = '+num(PS.om)+'/((' +sGap(sg)+')² + '+num(PS.om*PS.om)+')  →  f(t) = '+(Math.abs(sg)<1e-9?'':'e<sup>'+num(sg)+'t</sup>·')+'sen('+num(PS.om)+'t)  ·  período 2π/ω = '+num(2*Math.PI/PS.om)+'  ·  '+(sg<-1e-9?'la amplitud decae':sg>1e-9?'la amplitud crece':'amplitud constante'));
+  $('#lppread').innerHTML=txt+'  ·  la integral converge para Re s &gt; '+num(sg)+' (franja azul).';
+}
+/* 3D */
+const D3={box:$('#lp3d'),ok:false};
+const NX=90,NY=110;
+function h3(z){const m=cabs(pF(z));if(!isFinite(m))return 3.4;return Math.min(3.4,1.15*Math.log(1+1.6*m));}
+function mkLabel(text,color){const c=document.createElement('canvas');c.width=128;c.height=48;const g=c.getContext('2d');g.font='600 26px IBM Plex Sans, sans-serif';g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(text,64,24);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(1.2,0.45,1);return sp;}
+function init3(){
+  if(D3.ok||typeof THREE==='undefined')return;const W=D3.box.clientWidth;if(W<40)return;
+  const H=D3.box.clientHeight||380;
+  const r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));r.setSize(W,H);D3.box.appendChild(r.domElement);
+  const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,0.1,200);cam.position.set(7.5,6.2,8.5);
+  const ctl=new THREE.OrbitControls(cam,r.domElement);ctl.target.set(-0.5,0.8,0);ctl.update();ctl.addEventListener('change',render3);
+  sc.add(new THREE.AmbientLight(0xffffff,0.62));const dl=new THREE.DirectionalLight(0xffffff,0.55);dl.position.set(4,9,6);sc.add(dl);
+  const geo=new THREE.BufferGeometry(),pos=new Float32Array((NX+1)*(NY+1)*3),col=new Float32Array((NX+1)*(NY+1)*3),idx=[];
+  for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+1,c=a+NX+1,d=c+1;idx.push(a,c,b,b,c,d);}
+  geo.setIndex(idx);geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  const mat=new THREE.MeshPhongMaterial({vertexColors:true,side:THREE.DoubleSide,shininess:30});
+  const mesh=new THREE.Mesh(geo,mat);sc.add(mesh);
+  const wire=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({wireframe:true,transparent:true,opacity:.10,color:0x000000}));sc.add(wire);
+  const roc=new THREE.Mesh(new THREE.PlaneGeometry(PB.w1-PB.w0,3.6),new THREE.MeshBasicMaterial({transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}));roc.rotation.y=Math.PI/2;roc.position.y=1.8;sc.add(roc);
+  const axG=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(PB.s0,0,0),new THREE.Vector3(PB.s1+0.4,0,0),new THREE.Vector3(0,0,-PB.w0),new THREE.Vector3(0,0,-PB.w1-0.4)]);
+  const axes=new THREE.LineSegments(axG,new THREE.LineBasicMaterial({}));sc.add(axes);
+  const lRe=mkLabel('Re s',tok('--ink')),lIm=mkLabel('Im s',tok('--ink'));lRe.position.set(PB.s1+0.9,0.15,0);lIm.position.set(0,0.15,-PB.w1-0.9);sc.add(lRe,lIm);
+  const pl=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({}));sc.add(pl);
+  Object.assign(D3,{ok:true,r,sc,cam,ctl,geo,mat,mesh,wire,roc,axes,pl,lRe,lIm});
+  new ResizeObserver(()=>{const w=D3.box.clientWidth,h=D3.box.clientHeight;if(w<40)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();render3();}).observe(D3.box);
+  theme3();upd3();
+}
+function hexC(s){try{return new THREE.Color(s);}catch(e){return new THREE.Color('#888');}}
+function theme3(){if(!D3.ok)return;D3.sc.background=hexC(tok('--panel'));D3.axes.material.color=hexC(tok('--ink'));D3.roc.material.color=hexC(tok('--accent'));D3.pl.material.color=hexC(tok('--num'));
+  const dark=(tok('--bg')||'').toLowerCase()==='#0f1318';D3.wire.material.color=new THREE.Color(dark?0xffffff:0x000000);D3.wire.material.opacity=dark?.07:.10;
+  [D3.lRe,D3.lIm].forEach(l=>{const c=l.material.map.image,g=c.getContext('2d');g.clearRect(0,0,128,48);g.font='600 26px IBM Plex Sans, sans-serif';g.fillStyle=tok('--ink');g.textAlign='center';g.textBaseline='middle';g.fillText(l===D3.lRe?'Re s':'Im s',64,24);l.material.map.needsUpdate=true;});
+  upd3();}
+function upd3(){
+  if(!D3.ok)return;const pos=D3.geo.attributes.position.array,col=D3.geo.attributes.color.array;
+  const c0=hexC(tok('--accent-weak')),c1=hexC(tok('--accent')),c2=hexC(tok('--num'));const tmp=new THREE.Color();
+  let k=0;for(let j=0;j<=NY;j++){const w=PB.w0+(PB.w1-PB.w0)*j/NY;for(let i=0;i<=NX;i++){const s=PB.s0+(PB.s1-PB.s0)*i/NX,h=h3(C(s,w));
+    pos[k]=s;pos[k+1]=h;pos[k+2]=-w;const u=h/3.4;if(u<0.5)tmp.copy(c0).lerp(c1,u/0.5);else tmp.copy(c1).lerp(c2,(u-0.5)/0.5);col[k]=tmp.r;col[k+1]=tmp.g;col[k+2]=tmp.b;k+=3;}}
+  D3.geo.attributes.position.needsUpdate=true;D3.geo.attributes.color.needsUpdate=true;D3.geo.computeVertexNormals();
+  D3.roc.position.x=PS.sig;D3.roc.position.z=0;
+  const pts=[new THREE.Vector3(PS.sig,0,-PS.om),new THREE.Vector3(PS.sig,3.6,-PS.om)];if(!pIsReal())pts.push(new THREE.Vector3(PS.sig,0,PS.om),new THREE.Vector3(PS.sig,3.6,PS.om));
+  D3.pl.geometry.dispose();D3.pl.geometry=new THREE.BufferGeometry().setFromPoints(pts);
+  render3();
+}
+function render3(){if(D3.ok)D3.r.render(D3.sc,D3.cam);}
+function planeAll(){pmapDraw();ptDraw();upd3();}
+(function(){const cv=$('#lppm');
+  const toS=ev=>{const m=cv._m;if(!m)return null;const r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top;
+    return [PB.s0+(x-m.pad)/(m.W-2*m.pad)*(PB.s1-PB.s0),PB.w1-(y-m.pad)/(m.H-2*m.pad)*(PB.w1-PB.w0)];};
+  const setP=(s,w)=>{PS.sig=Math.max(-3.6,Math.min(2.4,Math.round(s*20)/20));let om=Math.min(4.6,Math.abs(Math.round(w*20)/20));if(om<0.2)om=0;PS.om=om;planeAll();};
+  cv.addEventListener('pointerdown',ev=>{const p=toS(ev);if(!p)return;PS.drag=true;cv.setPointerCapture(ev.pointerId);setP(p[0],p[1]);});
+  cv.addEventListener('pointermove',ev=>{if(!PS.drag)return;const p=toS(ev);if(p)setP(p[0],p[1]);});
+  cv.addEventListener('pointerup',()=>{PS.drag=false;});cv.addEventListener('pointercancel',()=>{PS.drag=false;});
+  cv.style.cursor='crosshair';
+  $$('#lppre button').forEach(b=>b.addEventListener('click',()=>{const [s,w]=b.dataset.p.split(',').map(Number);PS.sig=s;PS.om=w;planeAll();}));
+})();
+hover($('#lppt'),ptDraw,'t');
+
+/* =========================================================
+   3 · Problemas: F(s), polos, fracciones parciales, suma
+   ========================================================= */
+function rk4(f,Y0,T,n){const h=T/n,out=[[0,Y0.slice()]];let Y=Y0.slice(),t=0;
+  for(let i=0;i<n;i++){const k1=f(t,Y),k2=f(t+h/2,Y.map((y,j)=>y+h/2*k1[j])),k3=f(t+h/2,Y.map((y,j)=>y+h/2*k2[j])),k4=f(t+h,Y.map((y,j)=>y+h*k3[j]));
+    Y=Y.map((y,j)=>y+h/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));t+=h;out.push([t,Y.slice()]);}return out;}
+const PR={
+ '1a':{T:2,tex:'F(s) = \\frac{1}{s-2} - \\frac{2}{s} + \\frac{1}{s+2} = \\frac{8}{s(s^2-4)}',build:()=>ratSum([{num:[1],roots:[rr(2)]},{num:[-2],roots:[rr(0)]},{num:[1],roots:[rr(-2)]}])},
+ '1b':{T:5,tex:'F(s) = \\frac{2}{s^3} + \\frac{1}{s+5} + \\frac{2}{s^2+4} + \\frac{5}{s}',build:()=>ratSum([{num:[2],roots:[rr(0,3)]},{num:[1],roots:[rr(-5)]},{num:[2],roots:pair(0,2)},{num:[5],roots:[rr(0)]}])},
+ '1c':{T:1.5,tex:'F(s) = \\frac{3}{s^2-9}',build:()=>({num:preal([3]),roots:[rr(3),rr(-3)]})},
+ '2a':{T:8,tex:'F(s) = \\frac{8}{s(s+1)(s+2)}',build:()=>({num:preal([8]),roots:[rr(0),rr(-1),rr(-2)]})},
+ '2b':{T:6,tex:'F(s) = \\frac{12}{s^2(s+3)}',build:()=>({num:preal([12]),roots:[rr(0,2),rr(-3)]})},
+ '2c':{T:10,tex:'F(s) = \\frac{3s+5}{s(s^2+4)}',build:()=>({num:preal([5,3]),roots:[rr(0)].concat(pair(0,2))})},
+ '5':{T:4,tex:'F(s) = \\frac{4s+10}{(s+2)^2+9}',build:()=>({num:preal([10,4]),roots:pair(-2,3)})},
+ '3':{T:15,tex:'Y(s) = \\frac{s+1}{s^2+1}',build:()=>({num:preal([1,1]),roots:pair(0,1)}),
+   ode:()=>({f:(t,Y)=>[1-Y[1],Y[0]],Y0:[1,0],out:Y=>Y[0]})},
+ '4a':{T:20,tex:'Y(s) = \\frac{s^2+7}{(s^2+1)(s^2+4)}',build:()=>ratSum([{num:[2],roots:pair(0,1)},{num:[-1],roots:pair(0,2)}]),
+   ode:()=>({f:(t,Y)=>[Y[1],-Y[0]+1.5*Math.sin(2*t)],Y0:[0,1],out:Y=>Y[0]})},
+ '4b':{T:10,tex:'Y(s) = \\frac{s^3+3s^2+1}{s^2(s+1)(s+2)}',build:()=>({num:preal([1,0,3,1]),roots:[rr(0,2),rr(-1),rr(-2)]}),
+   ode:()=>({f:(t,Y)=>[Y[1],t-3*Y[1]-2*Y[0]],Y0:[1,0],out:Y=>Y[0]})},
+ 'A1':{tex:'X(s) = \\frac{x_0\\,s + c\\,r}{s\\,(s + r/V)}',ylab:'x(t) [g]',xlab:'t [min]',
+   par:[['V','V (L)',20,300,5,100],['r','r (L/min)',0.5,20,0.5,5],['c','c (g/L)',0,5,0.1,2],['x0','x₀ (g)',0,400,5,50]],
+   T:p=>Math.min(300,Math.max(10,6*p.V/p.r)),
+   build:p=>{const k=p.r/p.V;return {num:preal([p.c*p.r,p.x0]),roots:normRoots([rr(0),rr(-k)])};},
+   ode:p=>({f:(t,Y)=>[p.c*p.r-p.r/p.V*Y[0]],Y0:[p.x0],out:Y=>Y[0]})},
+ 'A2':{tex:'Y(s) = \\frac{k_1 D}{(s+k_1)(s+k_2)}',ylab:'y(t) [mg]',xlab:'t [h]',
+   par:[['D','D (mg)',100,1000,10,500],['k1','k₁ (1/h)',0.1,3,0.05,1],['k2','k₂ (1/h)',0.05,1.5,0.05,0.2]],
+   T:()=>24,build:p=>({num:preal([p.k1*p.D]),roots:normRoots([rr(-p.k1),rr(-p.k2)])}),
+   ode:p=>({f:(t,Y)=>[-p.k1*Y[0],p.k1*Y[0]-p.k2*Y[1]],Y0:[p.D,0],out:Y=>Y[1]})},
+ 'A3':{tex:'X(s) = \\frac{F_0\\,s}{(s^2+\\omega^2)(s^2+\\omega_0^2)}',ylab:'x(t) [m]',xlab:'t [s]',
+   par:[['w0','ω₀ (rad/s)',1,5,0.1,3],['w','ω (rad/s)',0.5,5,0.1,2],['F0','F₀',1,10,0.5,5]],
+   T:()=>40,build:p=>({num:preal([0,p.F0]),roots:normRoots(pair(0,p.w).concat(pair(0,p.w0)))}),
+   ode:p=>({f:(t,Y)=>[Y[1],p.F0*Math.cos(p.w*t)-p.w0*p.w0*Y[0]],Y0:[0,0],out:Y=>Y[0]})},
+ 'A4':{tex:'I(s) = \\frac{E_0}{Ls^2 + Rs + 1/C}',ylab:'i(t) [A]',xlab:'t [s]',
+   par:[['R','R (Ω)',0,10,0.1,2],['L','L (H)',0.2,3,0.1,1],['C','C (F)',0.05,1,0.01,0.2],['E0','E₀ (V)',1,20,0.5,10]],
+   T:()=>8,build:p=>({num:preal([p.E0/p.L]),roots:quadRoots(1,p.R/p.L,1/(p.L*p.C))}),
+   ode:p=>({f:(t,Y)=>[Y[1],(p.E0-p.R*Y[1]-Y[0]/p.C)/p.L],Y0:[0,0],out:Y=>Y[1]})}
+};
+const LP={id:'1a',p:null,F:null,M:null,on:null,build:null};
+function defaults(id){const o={};(PR[id].par||[]).forEach(q=>o[q[0]]=q[5]);return o;}
+function isMod(){const d=defaults(LP.id);return Object.keys(d).some(k=>Math.abs(d[k]-LP.p[k])>1e-12);}
+function lpLoad(id){
+  LP.id=id;LP.p=defaults(id);stopBuild();
+  $$('#lpbar button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lp===id));
+  $$('#lpworked > div[data-lp]').forEach(d=>d.hidden=d.dataset.lp!==id);
+  const P=PR[id],box=$('#lppar');box.innerHTML='';box.hidden=!P.par;
+  (P.par||[]).forEach(([k,lab,mn,mx,st,v])=>{const d=document.createElement('div');d.className='slider';
+    d.innerHTML='<label for="lpq'+k+'">'+lab+'</label><input type="range" id="lpq'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+v+'"><output id="olpq'+k+'"></output>';
+    box.appendChild(d);d.querySelector('input').addEventListener('input',e=>{LP.p[k]=+e.target.value;d.querySelector('output').textContent=num(LP.p[k]);lpCompute();});
+    d.querySelector('output').textContent=num(v);});
+  const tx=$('#lpFtex');tx.textContent='\\['+P.tex+'\\]';
+  if(window.MathJax&&MathJax.typesetPromise){if(MathJax.typesetClear)MathJax.typesetClear([tx]);MathJax.typesetPromise([tx]).catch(()=>{});}
+  lpCompute();
+}
+function lpCompute(){
+  const P=PR[LP.id];LP.F=P.build(LP.p);LP.M=modes(LP.F);LP.on=LP.M.map(()=>true);
+  $('#lpmod').hidden=!(P.par&&isMod());
+  lpTable();lpDraw();
+}
+function regime(M){
+  M=M.filter(m=>(m.A||m.B.concat(m.Cc)).some(v=>Math.abs(v)>1e-10));if(!M.length)return 'nula';
+  const mx=Math.max(...M.map(m=>m.a));
+  const osc=M.some(m=>m.kind==='pair');
+  if(mx>1e-9)return 'crece (polo con Re s > 0)';
+  if(Math.abs(mx)<1e-9){const rep=M.some(m=>Math.abs(m.a)<1e-9&&m.m>1);return rep?(osc&&M.some(m=>m.kind==='pair'&&Math.abs(m.a)<1e-9&&m.m>1)?'resonancia: amplitud crece':'polo múltiple en Re s = 0: crece como potencia de t'):(osc?'oscilación que no decae':'tiende a una constante');}
+  return osc?'oscila y decae':'decae sin oscilar';
+}
+function lpTable(){
+  const box=$('#lppf');let h='<table class="pft"><tr><th></th><th>Polo</th><th>Fracción en s</th><th>Término en t</th></tr>';
+  LP.M.forEach((md,i)=>{const H=modeHTML(md);
+    h+='<tr><td><input type="checkbox" data-i="'+i+'" checked aria-label="Incluir término '+(i+1)+'"></td><td style="white-space:nowrap"><i class="sw" style="background:'+mcol(i)+'"></i>'+poleLabel(md)+'</td><td>'+H.s+'</td><td>'+H.t+'</td></tr>';});
+  h+='</table>';box.innerHTML=h;
+  box.querySelectorAll('input[type=checkbox]').forEach(c=>c.addEventListener('change',()=>{LP.on[+c.dataset.i]=c.checked;stopBuild();lpDraw();}));
+  $('#lpregime').textContent=regime(LP.M);
+}
+function lpT(){const P=PR[LP.id];return typeof P.T==='function'?P.T(LP.p):P.T;}
+function lpDraw(){
+  if(!LP.M)return;const P=PR[LP.id],T=lpT(),N=600,M=LP.M;
+  // polos
+  const cv=$('#lpsp'),S=setup(cv,210);
+  if(S){const {g,W,H}=S,pad=16;
+    const zs=zerosOf(LP.F.num);let sx0=-1,sx1=1,wy=1;
+    M.forEach(m=>{sx0=Math.min(sx0,m.a);sx1=Math.max(sx1,m.a);wy=Math.max(wy,m.b||0);});zs.forEach(z=>{if(Math.abs(z[0])<20){sx0=Math.min(sx0,z[0]);sx1=Math.max(sx1,z[0]);wy=Math.max(wy,Math.abs(z[1]));}});
+    sx0-=0.8;sx1+=0.8;wy=wy*1.35+0.3;
+    const X=x=>pad+(x-sx0)/(sx1-sx0)*(W-2*pad),Y=y=>H/2-y/wy*(H/2-pad);
+    const muted=tok('--muted'),ink=tok('--ink'),acc=tok('--accent');
+    const sc=Math.max(...M.map(m=>m.a));g.fillStyle=alpha(acc,.10);g.fillRect(X(sc),pad,W-pad-X(sc),H-2*pad);
+    g.strokeStyle=ink;g.lineWidth=1.2;g.beginPath();g.moveTo(pad,Y(0)+.5);g.lineTo(W-pad,Y(0)+.5);g.moveTo(X(0)+.5,pad);g.lineTo(X(0)+.5,H-pad);g.stroke();
+    g.font='11px "IBM Plex Mono", monospace';g.fillStyle=muted;g.textAlign='right';g.textBaseline='bottom';g.fillText('Re s',W-pad,Y(0)-2);g.textAlign='left';g.textBaseline='top';g.fillText('Im s',X(0)+4,pad);
+    const tks=niceTicks(sx0,sx1,5);g.textAlign='center';g.textBaseline='top';tks.forEach(v=>{if(Math.abs(v)<1e-9)return;g.fillText(tickFmt(v,tks[1]-tks[0]),X(v),Y(0)+3);});
+    g.strokeStyle=acc;g.setLineDash([4,3]);g.beginPath();g.moveTo(X(sc)+.5,pad);g.lineTo(X(sc)+.5,H-pad);g.stroke();g.setLineDash([]);
+    zs.forEach(z=>{g.strokeStyle=ink;g.lineWidth=1.6;g.beginPath();g.arc(X(z[0]),Y(z[1]),5,0,7);g.stroke();});
+    M.forEach((m,i)=>{const c=mcol(i),ys=m.kind==='pair'?[m.b,-m.b]:[0];ys.forEach(y=>{const px=X(m.a),py=Y(y),r=6;g.strokeStyle=c;g.lineWidth=3;g.globalAlpha=LP.on[i]?1:.3;
+      g.beginPath();g.moveTo(px-r,py-r);g.lineTo(px+r,py+r);g.moveTo(px+r,py-r);g.lineTo(px-r,py+r);g.stroke();g.globalAlpha=1;
+      if(m.m>1){g.fillStyle=c;g.textAlign='left';g.textBaseline='bottom';g.fillText('×'+m.m,px+7,py-3);}});});
+  }
+  // F(s) real
+  const sc=Math.max(...M.map(m=>m.a)),s0=sc+0.02,s1=sc+Math.max(4,Math.abs(sc)+4),fs=[];
+  for(let i=0;i<=400;i++){const x=s0+(s1-s0)*i/400;fs.push([x,Feval(LP.F,C(x))[0]]);}
+  let ref=0;fs.forEach(p=>{if(p[0]>=sc+0.08*(s1-sc)&&isFinite(p[1]))ref=Math.max(ref,Math.abs(p[1]));});const cap=Math.max(1e-9,ref*1.25);let lo=0,hi=0;fs.forEach(p=>{lo=Math.min(lo,Math.max(-cap,p[1]));hi=Math.max(hi,Math.min(cap,p[1]));});
+  plot($('#lpsf'),{h:210,xr:[sc-0.5,s1],yr:[lo-(hi-lo)*.06,hi+(hi-lo)*.06],xlab:'s',padL:46,bands:[{x0:sc-0.5,x1:sc,color:alpha(tok('--accent'),.10)}],
+    series:[{pts:fs,color:tok('--accent'),width:2.2,label:'F(s)'}],vlines:[{x:sc,color:tok('--muted'),dash:[4,3]}]});
+  // suma de modos
+  const ser=[],sum=[];const nOn=LP.on.filter(Boolean).length,lim=LP.build;
+  for(let i=0;i<=N;i++){const t=T*i/N;let s=0;M.forEach((m,k)=>{const show=lim==null?LP.on[k]:k<lim;if(show)s+=modeVal(m,t);});sum.push([t,s]);}
+  M.forEach((m,k)=>{const show=lim==null?LP.on[k]:k<lim;if(!show)return;const pts=[];for(let i=0;i<=N;i++){const t=T*i/N;pts.push([t,modeVal(m,t)]);}ser.push({pts,color:mcol(k),width:1.4,alpha:.85,dash:[5,3],label:'término '+(k+1),norange:true});});
+  const all=[...ser,{pts:sum,color:tok('--ink'),width:2.6,label:'suma'}];
+  let leg='<span><i class="sw" style="background:var(--ink)"></i>suma de los términos activos'+(lim!=null?' ('+lim+' de '+M.length+')':(nOn<M.length?' ('+nOn+' de '+M.length+')':' = solución'))+'</span><span><i class="sw env"></i>cada término, con el color de su polo</span>';
+  if(PR[LP.id].ode){const O=PR[LP.id].ode(LP.p),R=rk4(O.f,O.Y0,T,2000),dots=[];R.forEach((r,i)=>{if(i%50===0)dots.push([r[0],O.out(r[1])]);});
+    all.push({pts:dots,color:tok('--num'),dotsOnly:true,dots:true,r:3.2,label:'RK4 sobre la EDO'});leg+='<span><i class="sw num"></i>integración numérica (RK4) de la ecuación original</span>';}
+  // rango: según la suma (más los puntos)
+  let ylo=0,yhi=0;sum.forEach(p=>{if(isFinite(p[1])){ylo=Math.min(ylo,p[1]);yhi=Math.max(yhi,p[1]);}});
+  const sp0=(yhi-ylo)||1,bl=ylo-0.6*sp0,bh=yhi+0.6*sp0;
+  ser.forEach(s=>s.pts.forEach(p=>{if(isFinite(p[1])){ylo=Math.min(ylo,Math.max(bl,p[1]));yhi=Math.max(yhi,Math.min(bh,p[1]));}}));
+  const mg=(yhi-ylo||1)*0.07;
+  plot($('#lpst'),{h:280,xr:[0,T],yr:[ylo-mg,yhi+mg],xlab:PR[LP.id].xlab||'t',ylab:PR[LP.id].ylab||'',series:all});
+  $('#lpleg').innerHTML=leg;
+}
+let BT=null;
+function stopBuild(){if(BT){clearInterval(BT);BT=null;}LP.build=null;$('#lpbuild').textContent='▶ Construir la suma término a término';}
+$('#lpbuild').addEventListener('click',()=>{
+  if(BT){stopBuild();lpDraw();return;}
+  LP.on=LP.M.map(()=>true);$$('#lppf input[type=checkbox]').forEach(c=>c.checked=true);
+  LP.build=1;$('#lpbuild').textContent='■ Detener';lpDraw();
+  BT=setInterval(()=>{if(LP.build>=LP.M.length){clearInterval(BT);BT=null;LP.build=null;$('#lpbuild').textContent='▶ Construir la suma término a término';lpDraw();return;}LP.build++;lpDraw();},1100);
+});
+$$('#lpbar button').forEach(b=>b.addEventListener('click',()=>lpLoad(b.dataset.lp)));
+$('#lprestore').addEventListener('click',()=>lpLoad(LP.id));
+hover($('#lpst'),lpDraw,'t');hover($('#lpsf'),lpDraw,'s');
+
+/* ---------- ciclo de vida ---------- */
+function all(){if(!isOn())return;w1All();pmapDraw();ptDraw();init3();theme3();lpDraw();}
+const ro=new ResizeObserver(()=>{if(!isOn())return;w1Draw();pmapDraw();ptDraw();lpDraw();if(!D3.ok)init3();});
+['#lpc1','#lpc2','#lppm','#lppt','#lpsp','#lpsf','#lpst'].forEach(s=>ro.observe($(s).parentElement));
+ro.observe(D3.box);
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);}catch(e){}
+new MutationObserver(all).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.addEventListener('edotopic',ev=>{if(ev.detail==='edo-laplace')requestAnimationFrame(all);else{stopSweep();stopBuild();}});
+window.addEventListener('coursetab',ev=>{if(ev.detail!=='tab-edo'){stopSweep();stopBuild();}});
+w1Sync();lpLoad('1a');requestAnimationFrame(all);
 })();
 </script>
 </body>

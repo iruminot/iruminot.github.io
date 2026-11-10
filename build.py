@@ -178,7 +178,7 @@ def clasificar_script(s):
         return None
     if "Cálculo II (IN1523C)" in s:
         return "calc2"
-    if "#probbar" in s:
+    if "#probbar" in s or "Transformada de Laplace (IN1526C)" in s:
         return "edo"
     if "fmworked" in s:
         return "fm2"

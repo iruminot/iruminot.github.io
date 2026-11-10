@@ -343,6 +343,57 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .feplanes{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1.3fr);gap:16px;align-items:start}
 @media (max-width:860px){.feplanes{grid-template-columns:minmax(0,1fr)}}
 #femesh,#fepm{cursor:crosshair}
+[hidden]{display:none!important}
+/* ---------- EDO: Transformada de Laplace ---------- */
+:root{--m4:#7c4dbd;--m5:#9a6b00;--m6:#c2336b}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--m4:#b796ef;--m5:#e0b44a;--m6:#f07aa6} }
+:root[data-theme="dark"]{--m4:#b796ef;--m5:#e0b44a;--m6:#f07aa6}
+.lpidea{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 28px;align-items:start}
+@media (max-width:900px){.lpidea{grid-template-columns:minmax(0,1fr)}}
+.lpidea p{margin:0 0 8px;max-width:68ch}
+.lplist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;max-width:62ch}
+.lpflow{display:block;width:100%;max-width:440px;height:auto}
+.lpflow .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.lpflow .bx.hl{fill:var(--accent-weak);stroke:var(--accent)}
+.lpflow text{fill:var(--ink);font:13px var(--body)}
+.lpflow .b{font-weight:600;font-size:14px}
+.lpflow .s{fill:var(--muted);font-size:12px}
+.lpflow .cap{fill:var(--muted);font:500 11px var(--body);letter-spacing:.08em;text-transform:uppercase}
+.lpflow .op{font:italic 600 18px var(--display);fill:var(--accent)}
+.lpflow .arr{stroke:var(--accent);stroke-width:2;fill:none}
+.lpflow .dash{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4;fill:none}
+.lpflow .ah{fill:var(--accent)}
+.lptables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.lptab td{white-space:nowrap}
+.lpw{display:flex;flex-direction:column;gap:12px}
+.lpp{margin:0;max-width:80ch}
+.lpctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px 22px;align-items:end}
+.lpctl .slider{grid-template-columns:2.2em 1fr 6ch}
+.lpctl .slider label{font:14px var(--mono);color:var(--ink)}
+.lpctl2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:560px){.lpctl2{grid-template-columns:minmax(0,1fr)}}
+.lpctl2 .slider{grid-template-columns:6.4em 1fr 5ch}
+.lpctl2 .slider label{font-size:13px}
+.lpplane{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:18px;align-items:start}
+@media (max-width:900px){.lpplane{grid-template-columns:minmax(0,1fr)}}
+#lppm{touch-action:none}
+.lpsidewrap{position:static}
+.lpside{display:flex;flex-direction:column;gap:10px}
+.lpside h2{margin:0}
+.lpw h3,.lpside h3{text-transform:none;letter-spacing:.01em;font-size:13.5px}
+.lpsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media (max-width:560px){.lpsplit{grid-template-columns:minmax(0,1fr)}}
+.lpF{font-size:14px}
+.lppf{overflow-x:auto}
+.pft{font:13px var(--body)}
+.pft td,.pft th{text-align:left;vertical-align:middle;padding:5px 8px}
+.pft th{position:static;background:none}
+.pft td:nth-child(3),.pft td:nth-child(4){font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 1px}
+.fr i{font-style:normal;padding:0 2px}
+.fr i:first-child{border-bottom:1px solid currentColor}
+.etopic[data-route="edo-laplace"] mjx-container:not([display=true]){display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.lpside input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px}
 </style>
 
 
@@ -718,7 +769,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
 <script>
 /* ---------- pestañas por curso (ruta en el #) ---------- */
 (function(){
-  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','edo-resortes':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calculo-riemann';
+  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calculo-riemann';
   function show(h){
     if(!ROUTES[h]||!document.getElementById(ROUTES[h]))h=DEF; const id=ROUTES[h];
     document.querySelectorAll('.course').forEach(s=>s.hidden=s.id!==id);
@@ -728,7 +779,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
       document.querySelectorAll('#tab-calculo .topics a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
       const ctc=document.getElementById('ctab-calculo');if(ctc)ctc.setAttribute('href','#'+h);
     }
-    window.dispatchEvent(new CustomEvent('coursetab',{detail:id}));
+    if(id==='tab-edo'){
+      document.querySelectorAll('#tab-edo .etopic').forEach(d=>d.hidden=d.dataset.route!==h);
+      document.querySelectorAll('#tab-edo .topics a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+      const cte=document.getElementById('ctab-edo');if(cte)cte.setAttribute('href','#'+h);
+    }
+    window.dispatchEvent(new CustomEvent('coursetab',{detail:(id==='tab-edo'&&h!=='edo-resortes')?'tab-edo-'+h.slice(4):id}));
+    if(id==='tab-edo')window.dispatchEvent(new CustomEvent('edotopic',{detail:h}));
     if(id==='tab-calculo')window.dispatchEvent(new CustomEvent('calctopic',{detail:h}));
   }
   document.querySelectorAll('.coursetabs a, .topics a').forEach(a=>a.addEventListener('click',()=>show(a.getAttribute('href').slice(1))));
