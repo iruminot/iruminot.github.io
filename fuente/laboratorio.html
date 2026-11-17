@@ -343,6 +343,11 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .appsc .cw path{fill:none;stroke:var(--accent);stroke-width:1.6}
 .appsc .ng{stroke:var(--num);stroke-width:2.4}
 .appsc .nh{fill:var(--num);stroke:none}
+.appsc .m4l{stroke:var(--m4);stroke-width:2}
+.lftext .ldcols{grid-template-columns:minmax(0,1fr)}
+.sfsec{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
+.sfsec mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+#dvc{cursor:grab}
 .ldef{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
 .ldcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 16px}
 .ldcols>div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
@@ -500,6 +505,7 @@ html.pres .presbar{display:flex}
   <a href="#calculo-esfericas">5. Cilíndricas y esféricas</a>
   <a href="#calculo-fem">6. Elementos finitos</a>
   <a href="#calculo-linea">7. Integrales de línea y Green</a>
+  <a href="#calculo-superficie">8. Superficies, Gauss y Stokes</a>
 </nav>
 <div class="ctopic" id="topic-riemann" data-route="calculo-riemann">
 <header>
@@ -1046,6 +1052,155 @@ html.pres .presbar{display:flex}
     <div class="canvas-box"><canvas id="lna" class="chart"></canvas></div>
     <dl class="kv" id="lnkv"></dl>
   </section>
+</div>
+</div>
+
+<div class="ctopic" id="topic-superficie" data-route="calculo-superficie" hidden>
+<header>
+  <div>
+    <div class="eyebrow">Cálculo en varias variables · IN1524C · Cálculo vectorial</div>
+    <h1>Integrales de superficie, divergencia y teoremas de Gauss y Stokes</h1>
+  </div>
+  <p class="lede">Una integral de superficie suma sobre una superficie del espacio, igual que la integral de línea suma sobre una curva: el valor de un campo escalar por cada trocito de área \(dS\), o el flujo de un campo vectorial que atraviesa la superficie. La divergencia mide cuánto «brota» un campo en cada punto, y el rotor cuánto gira. Gauss y Stokes dicen que sumar esos efectos en el interior es lo mismo que mirar solo el borde.</p>
+</header>
+<div class="edo">
+
+  <section class="panel sfsec" aria-label="Superficies paramétricas e integral de superficie">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>1. Superficie paramétrica y el elemento de área \(dS\)</h2>
+        <p>Una superficie se describe con dos parámetros: \(r(u,v)=(x(u,v),\,y(u,v),\,z(u,v))\). Un rectangulito \(\Delta u\times\Delta v\) del plano de parámetros se convierte en un trocito curvo de superficie, que es casi un paralelogramo de lados \(r_u\,\Delta u\) y \(r_v\,\Delta v\). Su área es el largo del producto cruz:</p>
+        <p>\[ \Delta S\approx\|r_u\times r_v\|\,\Delta u\,\Delta v,\qquad N=r_u\times r_v\ \text{ es perpendicular a la superficie.} \]</p>
+        <div class="ldcols">
+          <div><h3>Integral de un campo escalar</h3><p>\[ \iint_S f\,dS=\iint_D f(r(u,v))\,\|r_u\times r_v\|\,du\,dv \]</p><p>Cada trocito aporta <b>valor × área</b>. Con \(f=1\) da el área; con una densidad, la masa. No depende de hacia dónde apunta la normal.</p></div>
+          <div><h3>Integral de un campo vectorial: el flujo</h3><p>\[ \iint_S F\cdot dS=\iint_D F(r(u,v))\cdot(r_u\times r_v)\,du\,dv \]</p><p>Cada trocito aporta <b>cuánto de \(F\) lo atraviesa</b>: la componente normal \(F\cdot n\) por el área. Si \(F\) es la velocidad de un fluido, es el caudal (m³/s). Cambia de signo si se invierte la normal.</p></div>
+        </div>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="s1sur">Superficie</label><select id="s1sur"></select></div>
+          <div class="seg2" id="s1mode" role="group" aria-label="Qué se integra"><button type="button" data-m="area" aria-pressed="true">Área: ∬ dS</button><button type="button" data-m="scal" aria-pressed="false">Escalar: ∬ f dS</button><button type="button" data-m="flux" aria-pressed="false">Flujo: ∬ F·dS</button></div>
+          <div class="field" id="s1fbox" hidden><label for="s1fld">Campo F</label><select id="s1fld"></select></div>
+          <div class="slider"><label for="s1n">celdas n</label><input type="range" id="s1n" min="3" max="24" value="8"><output id="s1nv">8</output></div>
+          <div class="slider"><label for="s1i">celda en u</label><input type="range" id="s1i" min="1" max="8" value="3"><output id="s1iv">3</output></div>
+          <div class="slider"><label for="s1j">celda en v</label><input type="range" id="s1j" min="1" max="8" value="3"><output id="s1jv">3</output></div>
+          <label class="check"><input type="checkbox" id="s1flip"> Invertir la normal (otra orientación)</label>
+        </div>
+        <dl class="kv" id="s1kv"></dl>
+        <div class="region-desc" id="s1read"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3 id="s1h">La superficie y una celda</h3><span class="hint">Arrastre para girar, rueda para acercar</span></div>
+        <div class="box3d" id="s1v"></div>
+        <div class="legend" id="s1leg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel sfsec" aria-label="Divergencia">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>2. La divergencia: cuánto brota un campo en cada punto</h2>
+        <p>\[ \operatorname{div}F=\nabla\cdot F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}. \]</p>
+        <p><b>Qué calcula.</b> El <b>flujo neto que sale por unidad de volumen</b> (en el plano, por unidad de área). Se rodea el punto \(p\) con una esfera (o un círculo) pequeña, se calcula cuánto sale menos cuánto entra, y se divide por el volumen:</p>
+        <p>\[ \operatorname{div}F(p)=\lim_{r\to0}\frac{1}{\text{vol}(B_r)}\unicode{x222F}_{\partial B_r}F\cdot n\,dS. \]</p>
+        <p>Si \(F\) es la velocidad de un fluido: \(\operatorname{div}F>0\) es una <b>fuente</b> (el fluido se expande o se inyecta), \(\operatorname{div}F<0\) es un <b>sumidero</b> (se comprime o se extrae), y \(\operatorname{div}F=0\) es un fluido <b>incompresible</b>: lo que entra sale. La figura usa la versión plana, \(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\), para poder dibujarla.</p>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="dvsel">Campo</label><select id="dvsel"></select></div>
+          <div class="slider"><label for="dvr">radio r</label><input type="range" id="dvr" min="4" max="120" value="80"><output id="dvrv"></output></div>
+        </div>
+        <dl class="kv" id="dvkv"></dl>
+        <div class="region-desc" id="dvread"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3>Flujo a través de un círculo que se achica</h3><span class="hint">Arrastre el punto p, achique r</span></div>
+        <div class="canvas-box"><canvas id="dvc" class="chart"></canvas></div>
+        <div class="view-head"><h3>Flujo / área en función de r</h3></div>
+        <div class="canvas-box"><canvas id="dvg" class="chart"></canvas></div>
+        <div class="legend"><span><span class="sw pos"></span>sale (F·n &gt; 0)</span><span><span class="sw neg"></span>entra (F·n &lt; 0)</span><span>fondo: signo de div F</span><span>– – div F(p): el límite</span></div>
+      </div>
+    </div>
+    <div class="regtab"><table class="regimes"><thead><tr><th></th><th>Divergencia \(\nabla\cdot F\)</th><th>Rotor \(\nabla\times F\)</th></tr></thead><tbody>
+      <tr><td>Qué mide</td><td>Expansión: flujo neto que sale por unidad de volumen</td><td>Giro: circulación por unidad de área</td></tr>
+      <tr><td>Resultado</td><td>Un número (escalar)</td><td>Un vector (en el plano, un número)</td></tr>
+      <tr><td>Instrumento imaginario</td><td>Un globito permeable: ¿se infla o se desinfla?</td><td>Una rueda de paletas: ¿gira?</td></tr>
+      <tr><td>Es cero para</td><td>Fluidos incompresibles, \(\nabla\times G\) (div rot = 0), campo magnético</td><td>Gradientes \(\nabla f\) (rot grad = 0), campo eléctrico estático</td></tr>
+      <tr><td>Teorema</td><td>Gauss: \(\unicode{x222F}_{\partial E}F\cdot dS=\iiint_E\nabla\cdot F\,dV\)</td><td>Stokes: \(\oint_{\partial S}F\cdot d\alpha=\iint_S(\nabla\times F)\cdot dS\)</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="panel sfsec" aria-label="Teorema de Gauss">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>3. Teorema de Gauss (de la divergencia)</h2>
+        <p>Si \(E\) es un sólido acotado por una superficie cerrada \(\partial E\) con normal hacia afuera, y \(F\) es \(C^1\) en \(E\):</p>
+        <p>\[ \underbrace{\unicode{x222F}_{\partial E}F\cdot n\,dS}_{\text{lo que sale por el borde}}=\underbrace{\iiint_E\nabla\cdot F\,dV}_{\text{lo que se produce adentro}}. \]</p>
+        <p><b>En palabras:</b> el flujo neto que sale de una caja es la suma de todas las fuentes que hay dentro. Si el fluido es incompresible y no hay fuentes, lo que entra por una cara sale por otra (flujo total 0).</p>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="gssel">Campo</label><select id="gssel"></select></div>
+          <div class="field"><label for="gssol">Sólido</label><select id="gssol"></select></div>
+        </div>
+        <dl class="kv" id="gskv"></dl>
+        <div class="region-desc" id="gsread"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3>Flujo por cada parte de la frontera</h3><span class="hint">Arrastre para girar, rueda para acercar</span></div>
+        <div class="box3d" id="gsv"></div>
+        <div class="legend"><span><span class="sw pos"></span>el campo sale (F·n &gt; 0)</span><span><span class="sw neg"></span>el campo entra (F·n &lt; 0)</span><span><span class="sw imc"></span>flechas de F sobre la frontera</span></div>
+      </div>
+    </div>
+    <div class="ldcols">
+      <div><h3>Por qué funciona: las caras interiores se cancelan</h3>
+        <svg class="appsc grsvg" viewBox="0 0 240 150" aria-hidden="true">
+          <path class="e" d="M30 40 L150 40 L200 15 L200 105 L150 130 L30 130 Z"/><path class="s" d="M150 40 V130 M150 40 L200 15"/><path class="s" d="M90 40 V130 M90 40 L140 15 M30 85 H150 L200 60"/><path class="s" d="M30 40 L80 15 L200 15"/>
+          <path class="f" d="M86 62 H70"/><path class="fh" d="M72 58 L64 62 L72 66Z"/><path class="ng" d="M94 66 H110"/><path class="nh" d="M108 62 L116 66 L108 70Z"/>
+          <text x="30" y="148" class="sm">cara compartida: lo que sale de uno entra al otro</text>
+          <path class="a" d="M150 100 H180"/><path class="ah" d="M180 95 L190 100 L180 105Z"/><text x="160" y="92" class="sm">sale</text>
+        </svg>
+        <p>Parta el sólido en cubitos. El flujo que sale de cada cubito es aproximadamente \(\nabla\cdot F\,\Delta V\) (la definición de divergencia). En una cara compartida, lo que sale de un cubito entra al vecino: se cancela. Al sumar todo, solo queda el flujo por la frontera exterior.</p></div>
+      <div><h3>Lecturas físicas</h3>
+        <ul class="aplist">
+          <li><b>Ley de Gauss eléctrica:</b> el flujo del campo eléctrico por una superficie cerrada es \(q_{\text{dentro}}/\varepsilon_0\), sin importar la forma (aplicación S4).</li>
+          <li><b>Calor:</b> en régimen estacionario, el calor que sale por la piel de un cuerpo es el que se genera adentro (S5).</li>
+          <li><b>Conservación de la masa:</b> en un fluido incompresible (\(\nabla\cdot v=0\)), el caudal que entra por la boca de una red es el que sale por la red (S3).</li>
+          <li><b>Magnetismo:</b> \(\nabla\cdot B=0\): no hay «cargas magnéticas», y el flujo magnético por toda superficie cerrada es 0.</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="panel sfsec" aria-label="Teorema de Stokes">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>4. Teorema de Stokes</h2>
+        <p>Si \(S\) es una superficie orientada con borde \(\partial S\) recorrido según la regla de la mano derecha (pulgar en la dirección de la normal, los dedos indican el sentido del borde):</p>
+        <p>\[ \underbrace{\oint_{\partial S}F\cdot d\alpha}_{\text{circulación por el borde}}=\underbrace{\iint_S(\nabla\times F)\cdot n\,dS}_{\text{flujo del rotor por la superficie}}. \]</p>
+        <p><b>En palabras:</b> la circulación por el borde es la suma de todos los pequeños giros que atraviesan la superficie. Green es el caso plano: si \(S\) está en el plano \(xy\), \((\nabla\times F)\cdot k=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\).</p>
+        <p><b>Una sorpresa:</b> el resultado depende solo del borde. Todas las superficies con el mismo borde (un disco, una cúpula, una bolsa) tienen el mismo flujo del rotor. Cambie la superficie en la figura.</p>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="stsel">Campo</label><select id="stsel"></select></div>
+          <div class="field"><label for="stsur">Superficie con borde en la circunferencia unitaria</label><select id="stsur"></select></div>
+        </div>
+        <dl class="kv" id="stkv"></dl>
+        <div class="region-desc" id="stread"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3>El borde, la superficie y el rotor que la atraviesa</h3><span class="hint">Arrastre para girar, rueda para acercar</span></div>
+        <div class="box3d" id="stv"></div>
+        <div class="legend"><span><span class="sw pos"></span>el rotor atraviesa en el sentido de la normal</span><span><span class="sw neg"></span>en contra</span><span><span class="sw" style="background:var(--m4)"></span>flechas de ∇×F</span><span><span class="sw imc"></span>F sobre el borde</span><span><span class="sw" style="background:var(--ink)"></span>borde y su sentido</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="probgroups" id="sfbar" role="group" aria-label="Aplicación"></div>
+  <div class="cx-top">
+    <article class="panel worked" id="sfworked" aria-live="polite"></article>
+    <section class="panel view" aria-label="Figura de la aplicación">
+      <div class="view-head"><h2>La superficie y el campo</h2><span class="hint">Arrastre para girar, rueda para acercar</span></div>
+      <div class="cvctl" id="sfactl" hidden></div>
+      <div class="box3d" id="sfav"></div>
+      <div class="legend" id="sfaleg"></div>
+      <dl class="kv" id="sfakv"></dl>
+      <div class="region-desc" id="sfaread"></div>
+    </section>
+  </div>
 </div>
 </div>
 
@@ -2959,7 +3114,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
 <script>
 /* ---------- pestañas por curso (ruta en el #) ---------- */
 (function(){
-  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','calculo-linea':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calculo-riemann';
+  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','calculo-linea':'tab-calculo','calculo-superficie':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calculo-riemann';
   function show(h){
     if(!ROUTES[h]||!document.getElementById(ROUTES[h]))h=DEF; const id=ROUTES[h];
     document.querySelectorAll('.course').forEach(s=>s.hidden=s.id!==id);
@@ -7256,6 +7411,316 @@ function lnSelect(id){const it=lnBy(id);if(!it)return;lnStop();LN.it=it;LN.pi=0;
     $('#lnpath').addEventListener('change',e=>{LN.pi=+e.target.value;lnForm();lnView();});}else{c.hidden=true;c.innerHTML='';}
   lnForm();lnView();}
 
+/* =====================================================================
+   TEMA 8 · Integrales de superficie, divergencia, Gauss y Stokes
+   ===================================================================== */
+const cr3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dt3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nm3=a=>Math.hypot(a[0],a[1],a[2]);
+function sfN(pa,u,v){const h=1e-5,a=pa.r(u+h,v),b=pa.r(u-h,v),c=pa.r(u,v+h),d=pa.r(u,v-h),ru=[0,1,2].map(k=>(a[k]-b[k])/(2*h)),rv=[0,1,2].map(k=>(c[k]-d[k])/(2*h)),s=pa.flip||1;return {ru,rv,N:cr3(ru,rv).map(x=>x*s)};}
+function sfInt(pa,g,n){n=n||48;const [u0,u1]=pa.u,[v0,v1]=pa.v;return simpson(u=>simpson(v=>g(pa.r(u,v),sfN(pa,u,v).N),v0,v1,n),u0,u1,n);}
+const sfUV=(pa,s,t)=>[pa.u[0]+(pa.u[1]-pa.u[0])*s,pa.v[0]+(pa.v[1]-pa.v[0])*t];
+function sfMesh(pa,colFn,ns,op){const pos=[],cols=[],idx=[];
+  for(let j=0;j<=ns;j++)for(let i=0;i<=ns;i++){const [u,v]=sfUV(pa,i/ns,j/ns),p=pa.r(u,v);pos.push(p[0],p[1],p[2]);const c=colFn(p,sfN(pa,u,v).N);cols.push(c.r,c.g,c.b);}
+  for(let j=0;j<ns;j++)for(let i=0;i<ns;i++){const a=j*(ns+1)+i,b=a+1,c=a+ns+1,d=c+1;idx.push(a,b,d,a,d,c);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.setIndex(idx);geo.computeVertexNormals();
+  return new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:op<1,opacity:op,depthWrite:op>=1}));}
+function sfLines(gr,pa,k,col,op){for(let i=0;i<=k;i++){const a=[],b=[];for(let s=0;s<=60;s++){const p1=pa.r(...sfUV(pa,i/k,s/60)),p2=pa.r(...sfUV(pa,s/60,i/k));a.push(p1);b.push(p2);}gr.add(line3(a,col,op));gr.add(line3(b,col,op));}}
+function sfBB(patches,extra){let b=[1e9,-1e9,1e9,-1e9,1e9,-1e9];const g=p=>{b=[Math.min(b[0],p[0]),Math.max(b[1],p[0]),Math.min(b[2],p[1]),Math.max(b[3],p[1]),Math.min(b[4],p[2]),Math.max(b[5],p[2])];};
+  patches.forEach(pa=>{for(let i=0;i<=12;i++)for(let j=0;j<=12;j++)g(pa.r(...sfUV(pa,i/12,j/12)));});(extra||[]).forEach(g);return b;}
+const sfSpan=b=>Math.max(b[1]-b[0],b[3]-b[2],b[5]-b[4]);
+function sfCols(){const c0=new THREE.Color(tok('--panel')),ca=new THREE.Color(tok('--accent')),cn=new THREE.Color(tok('--num'));
+  return {seq:t=>c0.clone().lerp(ca,0.18+0.82*clamp(t,0,1)),div:(v,mx)=>c0.clone().lerp(v>=0?ca:cn,0.18+0.82*clamp(abs(v)/(mx||1),0,1)),flat:()=>c0.clone().lerp(ca,0.45)};}
+function sfArrowsOn(gr,pa,Fn,m,sc,col,L){for(let i=0;i<m;i++)for(let j=0;j<m;j++){const [u,v]=sfUV(pa,(i+0.5)/m,(j+0.5)/m),p=pa.r(u,v),F=Fn(p);if(F.every(isFinite))lnArrow3(gr,p,F.map(x=>x*sc),col,L);}}
+function sfMaxOn(patches,g){let m=0;patches.forEach(pa=>{for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const [u,v]=sfUV(pa,(i+0.5)/11,(j+0.5)/11),p=pa.r(u,v),x=g(p,sfN(pa,u,v).N);if(isFinite(x))m=Math.max(m,abs(x));}});return m;}
+const unitN=N=>{const l=nm3(N);return l>1e-12?N.map(x=>x/l):[0,0,0];};
+/* superficies frecuentes */
+const SFSPH=(R,c,ph1,flip)=>({r:(f,t)=>[(c?c[0]:0)+R*sin(f)*cos(t),(c?c[1]:0)+R*sin(f)*sin(t),(c?c[2]:0)+R*cos(f)],u:[0,ph1==null?PI:ph1],v:[0,2*PI],flip:flip||1});
+const SFPOL=(zf,R,flip)=>({r:(r,t)=>[r*cos(t),r*sin(t),zf(r)],u:[0,R||1],v:[0,2*PI],flip:flip||1});
+const SFCUBE=(a)=>[{n:'cara x = +a',r:(u,v)=>[a,u,v],u:[-a,a],v:[-a,a],flip:1},{n:'cara x = −a',r:(u,v)=>[-a,u,v],u:[-a,a],v:[-a,a],flip:-1},{n:'cara y = +a',r:(u,v)=>[v,a,u],u:[-a,a],v:[-a,a],flip:1},{n:'cara y = −a',r:(u,v)=>[v,-a,u],u:[-a,a],v:[-a,a],flip:-1},{n:'cara z = +a',r:(u,v)=>[u,v,a],u:[-a,a],v:[-a,a],flip:1},{n:'cara z = −a',r:(u,v)=>[u,v,-a],u:[-a,a],v:[-a,a],flip:-1}];
+const SFCYL=(R,h)=>[{n:'pared lateral',r:(u,v)=>[R*cos(u),R*sin(u),v],u:[0,2*PI],v:[-h,h],flip:1},{n:'tapa superior',r:(r,t)=>[r*cos(t),r*sin(t),h],u:[0,R],v:[0,2*PI],flip:1},{n:'tapa inferior',r:(r,t)=>[r*cos(t),r*sin(t),-h],u:[0,R],v:[0,2*PI],flip:-1}];
+
+/* ---------- 1. superficie, dS, escalar vs flujo ---------- */
+const S1_SUR=[
+ {n:'Esfera de radio 1',pa:SFSPH(1),area:4*PI,uv:'(φ, θ)'},
+ {n:'Hemisferio superior',pa:SFSPH(1,null,PI/2),area:2*PI,uv:'(φ, θ)'},
+ {n:'Cilindro r = 1, 0 ≤ z ≤ 2',pa:{r:(u,v)=>[cos(u),sin(u),v],u:[0,2*PI],v:[0,2]},area:4*PI,uv:'(θ, z)'},
+ {n:'Paraboloide z = x² + y², z ≤ 1',pa:SFPOL(r=>r*r,1),area:PI/6*(5*sq(5)-1),uv:'(r, θ)'},
+ {n:'Cono z = √(x² + y²), z ≤ 1',pa:SFPOL(r=>r,1),area:sq(2)*PI,uv:'(r, θ)'},
+ {n:'Helicoide (una rampa en espiral)',pa:{r:(u,v)=>[u*cos(v),u*sin(v),0.25*v],u:[0,1],v:[0,2*PI]},area:null,uv:'(s, θ)'}];
+const S1_F=[{n:'Corriente hacia arriba F = (0, 0, 1)',F:p=>[0,0,1]},{n:'Radial F = (x, y, z)',F:p=>[p[0],p[1],p[2]]},{n:'Viento horizontal F = (1, 0, 0)',F:p=>[1,0,0]}];
+const S1_f=p=>2+p[2];
+const S1={s:0,m:'area',fi:0,n:8,i:3,j:3,flip:false,V:null};
+function s1Pa(){const s=S1_SUR[S1.s];return Object.assign({},s.pa,{flip:(s.pa.flip||1)*(S1.flip?-1:1)});}
+function s1G(){const F=S1_F[S1.fi].F;return S1.m==='area'?(p,N)=>nm3(N):S1.m==='scal'?(p,N)=>S1_f(p)*nm3(N):(p,N)=>dt3(F(p),N);}
+function s1Draw(){
+  if(!HAS3)return;if(!S1.V)S1.V=make3D($('#s1v'));const V=S1.V;V.clear();const pa=s1Pa(),C=sfCols(),F=S1_F[S1.fi].F,n=S1.n;
+  const bb=sfBB([pa]),L=sfSpan(bb);
+  let colFn;if(S1.m==='area')colFn=()=>C.flat();else if(S1.m==='scal'){let lo=1e9,hi=-1e9;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const v=S1_f(pa.r(...sfUV(pa,i/10,j/10)));lo=Math.min(lo,v);hi=Math.max(hi,v);}colFn=p=>C.seq((S1_f(p)-lo)/((hi-lo)||1));}
+  else colFn=(p,N)=>C.div(dt3(F(p),unitN(N)),1.2);
+  V.root.add(sfMesh(pa,colFn,48,0.82));sfLines(V.root,pa,n,new THREE.Color(tok('--ink')),0.25);
+  // celda destacada
+  const du=(pa.u[1]-pa.u[0])/n,dv=(pa.v[1]-pa.v[0])/n,u0=pa.u[0]+(S1.i-1)*du,v0=pa.v[0]+(S1.j-1)*dv,um=u0+du/2,vm=v0+dv/2;
+  const cell={r:pa.r,u:[u0,u0+du],v:[v0,v0+dv]};V.root.add(sfMesh(cell,()=>new THREE.Color(tok('--edge')),6,0.95));
+  const p0=pa.r(u0,v0),{ru,rv,N}=sfN(pa,u0,v0),ink=new THREE.Color(tok('--ink')),m4=new THREE.Color(tok('--m4')),ed=new THREE.Color(tok('--edge')),im=new THREE.Color(tok('--im'));
+  lnArrow3(V.root,p0,ru.map(x=>x*du),ink,L);lnArrow3(V.root,p0,rv.map(x=>x*dv),m4,L);
+  const pm=pa.r(um,vm),Nm=sfN(pa,um,vm).N,nu=unitN(Nm);lnArrow3(V.root,pm,nu.map(x=>x*0.3*L),ed,L);
+  if(S1.m==='flux'){sfArrowsOn(V.root,pa,F,7,0.12*L,new THREE.Color(tok('--muted')),L);const Fm=F(pm);lnArrow3(V.root,pm,Fm.map(x=>x*0.25*L),im,L);
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++){const [u,v]=sfUV(pa,(i+0.5)/5,(j+0.5)/5),q=pa.r(u,v),w=unitN(sfN(pa,u,v).N);lnArrow3(V.root,q,w.map(x=>x*0.12*L),ed,L);}}
+  axes3(V,bb,['x','y','z']);frame3(V,bb,new THREE.Vector3(1.5,-1.8,1.1),2.9);
+  // números
+  const g=s1G(),cellVal=g(pm,Nm)*du*dv;let sum=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const u=pa.u[0]+(i+0.5)*du,v=pa.v[0]+(j+0.5)*dv;sum+=g(pa.r(u,v),sfN(pa,u,v).N)*du*dv;}
+  const fine=sfInt(pa,g,64),sur=S1_SUR[S1.s],dS=nm3(Nm)*du*dv;
+  $('#s1kv').innerHTML='<dt>Celda ('+S1.i+', '+S1.j+'): área ΔS ≈ ‖r_u × r_v‖ Δu Δv</dt><dd>'+numF(dS)+'</dd>'+
+   (S1.m==='scal'?'<dt>f en la celda × ΔS</dt><dd>'+numF(S1_f(pm))+' · '+numF(dS)+' = '+numF(cellVal)+'</dd>':S1.m==='flux'?'<dt>F·n en la celda × ΔS (aporte al flujo)</dt><dd>'+numF(dt3(F(pm),nu))+' · '+numF(dS)+' = '+numF(cellVal)+'</dd>':'')+
+   '<dt>Suma con '+n+' × '+n+' celdas</dt><dd>'+numF(sum)+'</dd><dt>Integral (límite)</dt><dd>'+numF(fine)+'</dd>'+(S1.m==='area'&&sur.area?'<dt>Área exacta</dt><dd>'+numF(sur.area)+'</dd>':'');
+  $('#s1h').textContent=sur.n+': parámetros '+sur.uv+' y la celda destacada';
+  $('#s1leg').innerHTML='<span><span class="sw edge"></span>celda destacada y su normal n</span><span><span class="sw" style="background:var(--ink)"></span>r_u Δu</span><span><span class="sw" style="background:var(--m4)"></span>r_v Δv</span>'+(S1.m==='scal'?'<span><span class="sw pos"></span>color: valor de f = 2 + z (más intenso = mayor)</span>':S1.m==='flux'?'<span><span class="sw pos"></span>F atraviesa en el sentido de n</span><span><span class="sw neg"></span>en contra</span><span><span class="sw imc"></span>F en la celda</span><span><span class="sw" style="background:var(--muted)"></span>flechas de F</span>':'');
+  $('#s1read').innerHTML=S1.m==='area'?'Cada celda del plano de parámetros se dobla y estira sobre la superficie: su área real es ‖r_u × r_v‖ Δu Δv (el paralelogramo de las flechas negra y morada). Mueva la celda: en la esfera, las celdas cerca de los polos son mucho más chicas. Al aumentar n, la suma de áreas se acerca al área de la superficie.'+(S1.flip?' Invertir la normal no cambia el área: ‖N‖ no tiene signo.':''):
+   S1.m==='scal'?'Cada celda aporta f·ΔS, con f = 2 + z (por ejemplo, una densidad en kg/m²): la suma es la masa de una lámina con esa forma. '+(S1.flip?'Con la normal invertida el resultado es el mismo: la integral escalar no depende de la orientación.':'Active «Invertir la normal»: el resultado no cambia.'):
+   'Cada celda aporta F·n ΔS: solo cuenta la parte de F que atraviesa la superficie. Las zonas azules son las que F cruza en el sentido de la normal (naranja: en contra). '+(S1.flip?'<b>Normal invertida:</b> los colores se intercambian y el flujo cambia de signo.':'Active «Invertir la normal»: el flujo cambia de signo.')+(S1.fi===0?' Con la corriente vertical (0,0,1), el flujo es el área de la sombra de la superficie en el plano xy, con signo.':'');
+}
+function s1Setup(){
+  $('#s1sur').innerHTML=S1_SUR.map((s,i)=>'<option value="'+i+'">'+s.n+'</option>').join('');$('#s1fld').innerHTML=S1_F.map((s,i)=>'<option value="'+i+'">'+s.n+'</option>').join('');
+  $('#s1sur').addEventListener('change',e=>{S1.s=+e.target.value;s1Draw();});$('#s1fld').addEventListener('change',e=>{S1.fi=+e.target.value;s1Draw();});
+  $('#s1mode').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{S1.m=b.dataset.m;$('#s1mode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#s1fbox').hidden=S1.m!=='flux';s1Draw();}));
+  const syn=()=>{['i','j'].forEach(k=>{const s=$('#s1'+k);s.max=S1.n;if(S1[k]>S1.n)S1[k]=S1.n;s.value=S1[k];$('#s1'+k+'v').textContent=S1[k];});$('#s1nv').textContent=S1.n;};
+  $('#s1n').addEventListener('input',e=>{S1.n=+e.target.value;syn();s1Draw();});['i','j'].forEach(k=>$('#s1'+k).addEventListener('input',e=>{S1[k]=+e.target.value;syn();s1Draw();}));
+  $('#s1flip').addEventListener('change',e=>{S1.flip=e.target.checked;s1Draw();});syn();s1Draw();}
+
+/* ---------- 2. divergencia (versión plana) ---------- */
+const DV_F=[
+ {id:'gau',n:'Fuente concentrada: F = (x, y) e^(−(x²+y²)/2)',F:(x,y)=>{const e=ex(-(x*x+y*y)/2);return [x*e,y*e];},div:(x,y)=>{const q=x*x+y*y;return ex(-q/2)*(2-q);}},
+ {id:'fue',n:'Fuente uniforme: F = (x, y)',F:(x,y)=>[x,y],div:()=>2},
+ {id:'sum',n:'Sumidero: F = (−x, −y)',F:(x,y)=>[-x,-y],div:()=>-2},
+ {id:'cmp',n:'Gas que se frena: F = (2 − x²/2, 0)',F:(x,y)=>[2-x*x/2,0],div:(x)=>-x},
+ {id:'rem',n:'Remolino: F = (−y, x)',F:(x,y)=>[-y,x],div:()=>0},
+ {id:'car',n:'Carga en el origen: F = (x, y)/(x² + y²)',F:(x,y)=>{const q=x*x+y*y;return [x/q,y/q];},div:()=>0,sing:true}];
+const DV={f:DV_F[0],p:[0.8,0.6],r:0.8,drag:false,P:null};
+function dvFlux(p,r){const N=360,f=DV.f;let s=0;for(let i=0;i<N;i++){const th=2*PI*(i+0.5)/N,F=f.F(p[0]+r*cos(th),p[1]+r*sin(th));s+=(F[0]*cos(th)+F[1]*sin(th))*r*(2*PI/N);}return s;}
+function dvDraw(){
+  const cv=$('#dvc'),P=plane(cv,[-3,3,-2.2,2.2],{equal:true,minH:260,maxH:380});if(!P)return;DV.P=P;const g=P.g,f=DV.f,[px,py]=DV.p,r=DV.r;
+  P.axes('x','y');P.clip();
+  const st=6;let mx=0;const cells=[];for(let X=P.pad.l;X<P.W-P.pad.r;X+=st)for(let Y=P.pad.t;Y<P.H-P.pad.b;Y+=st){const v=f.div(P.ix(X+st/2),P.iy(Y+st/2));mx=Math.max(mx,abs(v));cells.push([X,Y,v]);}
+  if(mx>1e-9)cells.forEach(([X,Y,v])=>{if(abs(v)<1e-9)return;g.fillStyle=rgba(v>0?tok('--accent'):tok('--num'),0.04+0.2*abs(v)/mx);g.fillRect(X,Y,st,st);});
+  lnField(P,{F:(x,y)=>f.F(x,y),dom:f.sing?(x,y)=>x*x+y*y>0.06:null});
+  if(f.sing){g.beginPath();g.arc(P.X(0),P.Y(0),5,0,7);g.fillStyle=tok('--ink');g.fill();P.label('carga',0.1,-0.2,'l',tok('--muted'));}
+  const N=160;for(let i=0;i<N;i++){const a=2*PI*i/N,b=2*PI*(i+1)/N,m=(a+b)/2,F=f.F(px+r*cos(m),py+r*sin(m)),w=F[0]*cos(m)+F[1]*sin(m);g.strokeStyle=abs(w)<1e-9?tok('--muted'):w>0?tok('--accent'):tok('--num');g.lineWidth=3.2;g.beginPath();g.moveTo(P.X(px+r*cos(a)),P.Y(py+r*sin(a)));g.lineTo(P.X(px+r*cos(b)),P.Y(py+r*sin(b)));g.stroke();}
+  [0,PI/2,PI,3*PI/2].forEach(a=>{const X=P.X(px+r*cos(a)),Y=P.Y(py+r*sin(a));lnArrow(g,X,Y,X+cos(a)*14,Y-sin(a)*14,tok('--ink'),1.6,7);});
+  g.beginPath();g.arc(P.X(px),P.Y(py),5,0,7);g.fillStyle=tok('--edge');g.fill();P.label('p',px+0.1,py+0.15,'l',tok('--edge'));g.restore();
+  const cg=$('#dvg'),dv=f.sing&&Math.hypot(px,py)<0.15?NaN:f.div(px,py),rs=[],qs=[];for(let i=0;i<=60;i++){const rr=0.04+1.16*i/60;rs.push(rr);const d=Math.hypot(px,py);qs.push(f.sing&&abs(d-rr)<0.03?NaN:dvFlux(DV.p,rr)/(PI*rr*rr));}
+  const fin=qs.filter(isFinite);let lo=Math.min(0,...fin,isFinite(dv)?dv:0),hi=Math.max(0,...fin,isFinite(dv)?dv:0);if(hi-lo<1)hi=lo+1;lo=Math.max(lo,-8);hi=Math.min(hi,8);const m=(hi-lo)*0.1;
+  const G=plane(cg,[0,1.22,lo-m,hi+m],{hh:200,padL:50});if(!G)return;const gg=G.g;G.axes('r','flujo/(πr²)');G.clip();
+  if(isFinite(dv)){gg.save();gg.setLineDash([5,4]);gg.strokeStyle=tok('--ink');gg.lineWidth=1.3;gg.beginPath();gg.moveTo(G.X(0),G.Y(dv));gg.lineTo(G.X(1.22),G.Y(dv));gg.stroke();gg.restore();G.label('div F(p) = '+numF(dv),0.6,dv+(hi-lo)*0.07,'c');}
+  gg.strokeStyle=tok('--accent');gg.lineWidth=2;gg.beginPath();let on=false;rs.forEach((rr,i)=>{if(!isFinite(qs[i])){on=false;return;}const q=clamp(qs[i],lo-m,hi+m);on?gg.lineTo(G.X(rr),G.Y(q)):gg.moveTo(G.X(rr),G.Y(q));on=true;});gg.stroke();
+  const fl=dvFlux(DV.p,r),qc=fl/(PI*r*r);gg.strokeStyle=tok('--edge');gg.setLineDash([3,3]);gg.beginPath();gg.moveTo(G.X(r),G.pad.t);gg.lineTo(G.X(r),G.H-G.pad.b);gg.stroke();gg.setLineDash([]);if(qc>=lo-m&&qc<=hi+m){gg.beginPath();gg.arc(G.X(r),G.Y(qc),5,0,7);gg.fillStyle=tok('--edge');gg.fill();}gg.restore();
+  $('#dvrv').textContent=r.toFixed(2);const inside=f.sing&&Math.hypot(px,py)<r;
+  $('#dvkv').innerHTML='<dt>Flujo que sale del círculo ∮ F·n ds</dt><dd>'+numF(fl)+'</dd><dt>Área πr²</dt><dd>'+numF(PI*r*r)+'</dd><dt>Flujo / área</dt><dd>'+numF(qc)+'</dd><dt>div F(p) = ∂P/∂x + ∂Q/∂y</dt><dd>'+(isFinite(dv)?numF(dv):'no definida')+'</dd>';
+  $('#dvread').innerHTML=inside?'El círculo encierra la carga: sale un flujo de 2π aunque la divergencia sea 0 en cada punto del círculo. Toda la «fuente» está concentrada en el origen (es lo que dice la ley de Gauss). Achique r hasta dejarla fuera: el flujo cae a 0.':
+   f.id==='gau'?'Cerca del centro el campo brota (azul): div > 0. Lejos (|p| > 1.41) el flujo se frena y se acumula: div < 0, aunque las flechas sigan apuntando hacia afuera. Al achicar r, el cociente se acerca a div F(p) = e^(−|p|²/2)·(2 − |p|²).':
+   f.id==='cmp'?'Todas las flechas van a la derecha, pero se acortan cuando x > 0: entra más de lo que sale, y el gas se comprime (div = −x < 0). Para x < 0, las flechas se alargan al avanzar y el gas se expande (div > 0).':
+   f.id==='rem'?'El remolino gira, pero no brota: por cada tramo por donde entra, hay otro por donde sale lo mismo. div = 0 en todas partes (fluido incompresible).':
+   f.id==='car'?'Fuera de la carga, div = 0: cada círculo que no rodea el origen tiene flujo 0. Mueva o agrande el círculo hasta encerrar la carga.':
+   'La divergencia es constante ('+numF(dv)+'): el cociente vale lo mismo para cualquier r, y el flujo crece con el área.';
+}
+function dvSetup(){const s=$('#dvsel');s.innerHTML=DV_F.map((f,i)=>'<option value="'+i+'">'+f.n+'</option>').join('');s.addEventListener('change',e=>{DV.f=DV_F[+e.target.value];dvDraw();});
+  $('#dvr').addEventListener('input',e=>{DV.r=e.target.value/100;dvDraw();});
+  const cv=$('#dvc'),pos=ev=>{const r=cv.getBoundingClientRect();return [DV.P.ix(ev.clientX-r.left),DV.P.iy(ev.clientY-r.top)];};
+  cv.addEventListener('pointerdown',ev=>{if(!DV.P)return;DV.drag=true;DV.p=pos(ev);cv.setPointerCapture(ev.pointerId);dvDraw();});
+  cv.addEventListener('pointermove',ev=>{if(!DV.drag)return;const [x,y]=pos(ev);DV.p=[clamp(x,-2.8,2.8),clamp(y,-2,2)];dvDraw();});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{DV.drag=false;}));dvDraw();}
+
+/* ---------- 3. Gauss ---------- */
+const GS_F=[
+ {n:'Fuente uniforme F = (x, y, z)',F:p=>[p[0],p[1],p[2]],div:()=>3,txt:'div F = 3 en todas partes: cada cm³ produce lo mismo. El flujo que sale es 3 × volumen.'},
+ {n:'Fuente concentrada F = (x, y, z) e^(−|r|²)',F:p=>{const e=ex(-dt3(p,p));return p.map(x=>x*e);},div:p=>{const q=dt3(p,p);return ex(-q)*(3-2*q);},txt:'La fuente está cerca del centro (div > 0 si |r|² < 1.5); más lejos div < 0. El flujo total es la suma con signo.'},
+ {n:'Remolino F = (−y, x, 0)',F:p=>[-y3(p),p[0],0],div:()=>0,txt:'div F = 0: lo que entra por un lado sale por otro. El flujo neto es 0 aunque algunas caras tengan flujo.'},
+ {n:'Carga puntual en el origen E = r/|r|³',F:p=>{const q=nm3(p)**3;return p.map(x=>x/q);},div:()=>0,sing:true,txt:'div E = 0 fuera del origen, pero la carga está dentro: Gauss no se aplica tal cual. El flujo es 4π (q/ε₀ en unidades físicas) para cualquier superficie que encierre la carga.'}];
+function y3(p){return p[1];}
+const GS_S=[{n:'Cubo [−1, 1]³',pats:SFCUBE(1),vol:g=>simpson(x=>simpson(y=>simpson(z=>g([x,y,z]),-1,1,16),-1,1,16),-1,1,16),V:8},
+ {n:'Esfera de radio 1',pats:[Object.assign({n:'esfera'},SFSPH(1))],vol:g=>simpson(r=>simpson(f=>simpson(t=>g([r*sin(f)*cos(t),r*sin(f)*sin(t),r*cos(f)])*r*r*sin(f),0,2*PI,16),0,PI,16),0,1,16),V:4*PI/3},
+ {n:'Cilindro r = 1, −1 ≤ z ≤ 1',pats:SFCYL(1,1),vol:g=>simpson(r=>simpson(t=>simpson(z=>g([r*cos(t),r*sin(t),z])*r,-1,1,12),0,2*PI,16),0,1,16),V:2*PI}];
+const GS={f:0,s:0,V:null};
+function gsDraw(){
+  if(!HAS3)return;if(!GS.V)GS.V=make3D($('#gsv'));const V=GS.V;V.clear();const fd=GS_F[GS.f],so=GS_S[GS.s],C=sfCols(),pats=so.pats;
+  const bb=sfBB(pats),L=sfSpan(bb),mx=sfMaxOn(pats,(p,N)=>dt3(fd.F(p),unitN(N)))||1;
+  pats.forEach(pa=>{V.root.add(sfMesh(pa,(p,N)=>C.div(dt3(fd.F(p),unitN(N)),mx),30,0.6));sfLines(V.root,pa,6,new THREE.Color(tok('--ink')),0.18);});
+  let fm=0;pats.forEach(pa=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){const F=fd.F(pa.r(...sfUV(pa,(i+0.5)/4,(j+0.5)/4)));if(F.every(isFinite))fm=Math.max(fm,nm3(F));}});
+  pats.forEach(pa=>sfArrowsOn(V.root,pa,fd.F,4,0.22*L/(fm||1),new THREE.Color(tok('--im')),L));
+  if(fd.sing){const s=new THREE.Mesh(new THREE.SphereGeometry(L*0.03,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(tok('--edge'))}));V.root.add(s);}
+  axes3(V,bb.map((v,i)=>v*1.25),['x','y','z']);frame3(V,bb.map(v=>v*1.2),new THREE.Vector3(1.6,-1.7,1.1),3.0);
+  const fl=pats.map(pa=>sfInt(pa,(p,N)=>dt3(fd.F(p),N),40)),tot=fl.reduce((a,b)=>a+b,0),vi=fd.sing?NaN:so.vol(p=>fd.div(p));
+  $('#gskv').innerHTML=pats.map((pa,i)=>'<dt>Flujo por '+(pa.n||'la superficie')+'</dt><dd>'+numF(fl[i])+'</dd>').join('')+'<dt><b>Flujo total que sale</b></dt><dd><b>'+numF(tot)+'</b></dd><dt><b>∭ div F dV</b></dt><dd><b>'+(fd.sing?'no aplica':numF(vi))+'</b></dd>';
+  $('#gsread').innerHTML=fd.txt+(fd.sing?' Compare: con cubo, esfera o cilindro el total es 4π ≈ 12.566.':' Los dos números en negrita coinciden: eso es el teorema de Gauss.');
+}
+function gsSetup(){$('#gssel').innerHTML=GS_F.map((f,i)=>'<option value="'+i+'">'+f.n+'</option>').join('');$('#gssol').innerHTML=GS_S.map((f,i)=>'<option value="'+i+'">'+f.n+'</option>').join('');
+  $('#gssel').addEventListener('change',e=>{GS.f=+e.target.value;gsDraw();});$('#gssol').addEventListener('change',e=>{GS.s=+e.target.value;gsDraw();});gsDraw();}
+
+/* ---------- 4. Stokes ---------- */
+const ST_F=[
+ {n:'Remolino F = (−y, x, 0)',F:p=>[-p[1],p[0],0],curl:()=>[0,0,2],ex:2*PI},
+ {n:'Campo de Ampère B = (z, x, y)',F:p=>[p[2],p[0],p[1]],curl:()=>[1,1,1],ex:PI},
+ {n:'Remolino inclinado F = (−y, x, x)',F:p=>[-p[1],p[0],p[0]],curl:()=>[0,-1,2],ex:2*PI}];
+const ST_S=[{n:'Disco plano (z = 0)',pa:SFPOL(()=>0,1)},{n:'Hemisferio (cúpula)',pa:SFSPH(1,null,PI/2)},{n:'Paraboloide z = 1 − x² − y²',pa:SFPOL(r=>1-r*r,1)},{n:'Bolsa hacia abajo z = √(x²+y²) − 1',pa:SFPOL(r=>r-1,1)},{n:'Sombrero alto z = 2(1 − x² − y²)',pa:SFPOL(r=>2*(1-r*r),1)}];
+const ST={f:0,s:1,V:null};
+function stCirc(F){const N=720;let s=0;for(let i=0;i<N;i++){const t=2*PI*(i+0.5)/N,p=[cos(t),sin(t),0],d=[-sin(t),cos(t),0];s+=dt3(F(p),d)*2*PI/N;}return s;}
+function stDraw(){
+  if(!HAS3)return;if(!ST.V)ST.V=make3D($('#stv'));const V=ST.V;V.clear();const fd=ST_F[ST.f],pa=ST_S[ST.s].pa,C=sfCols();
+  const bb=sfBB(ST_S.map(s=>s.pa)),L=sfSpan(bb),cm=nm3(fd.curl([0,0,0]))||1;
+  V.root.add(sfMesh(pa,(p,N)=>C.div(dt3(fd.curl(p),unitN(N)),cm),40,0.7));sfLines(V.root,pa,8,new THREE.Color(tok('--ink')),0.18);
+  ST_S.forEach((s,i)=>{if(i!==ST.s)sfLines(V.root,s.pa,4,new THREE.Color(tok('--muted')),0.12);});
+  sfArrowsOn(V.root,pa,fd.curl,4,0.13*L/cm,new THREE.Color(tok('--m4')),L);
+  const ring=[];for(let i=0;i<=200;i++){const t=2*PI*i/200;ring.push([cos(t),sin(t),0]);}const ink=new THREE.Color(tok('--ink'));V.root.add(line3(ring,ink,1));
+  for(let k=0;k<12;k++){const t=2*PI*k/12,p=[cos(t),sin(t),0],F=fd.F(p);lnArrow3(V.root,p,F.map(x=>x*0.3/(nm3(F)>1.2?nm3(F)/1.2:1)),new THREE.Color(tok('--im')),1.2);}
+  
+  axes3(V,bb,['x','y','z']);frame3(V,bb,new THREE.Vector3(1.5,-1.9,1.0),2.8);
+  const ci=stCirc(fd.F),fl=ST_S.map(s=>sfInt(s.pa,(p,N)=>dt3(fd.curl(p),N),48));
+  $('#stkv').innerHTML='<dt><b>Circulación por el borde ∮ F·dα</b></dt><dd><b>'+numF(ci)+'</b></dd>'+ST_S.map((s,i)=>'<dt>'+(i===ST.s?'<b>':'')+'∬ (∇×F)·dS: '+s.n+(i===ST.s?'</b>':'')+'</dt><dd>'+(i===ST.s?'<b>':'')+numF(fl[i])+(i===ST.s?'</b>':'')+'</dd>').join('');
+  $('#stread').innerHTML='∇×F = ('+fd.curl([0,0,0]).map(numF).join(', ')+'). El borde es la circunferencia unitaria recorrida en sentido antihorario visto desde arriba, y todas las superficies tienen la normal «hacia arriba / hacia afuera» que le corresponde (mano derecha). Las cinco dan el mismo flujo del rotor, igual a la circulación del borde: lo que pasa adentro de la superficie se cancela, como los cuadraditos de Green.'+(ST.s===3?' En la bolsa, la normal apunta hacia adentro y arriba, pero sigue siendo la que corresponde al borde.':'');
+}
+function stSetup(){$('#stsel').innerHTML=ST_F.map((f,i)=>'<option value="'+i+'">'+f.n+'</option>').join('');$('#stsur').innerHTML=ST_S.map((f,i)=>'<option value="'+i+'"'+(i===1?' selected':'')+'>'+f.n+'</option>').join('');
+  $('#stsel').addEventListener('change',e=>{ST.f=+e.target.value;stDraw();});$('#stsur').addEventListener('change',e=>{ST.s=+e.target.value;stDraw();});stDraw();}
+/* ---------- 5. Aplicaciones físicas ---------- */
+const SFSC={
+ cup:`<path class="g" d="M10 120 H210"/><path class="e" d="M40 120 C40 40 180 40 180 120Z"/><path class="s" d="M60 120 C62 70 158 70 160 120 M110 50 V120"/><rect class="k" x="150" y="76" width="16" height="10"/><path class="s" d="M166 81 l14 -10"/><text x="182" y="66" class="sm">pintura</text><text x="72" y="134" class="sm">base: radio 2 m · alto 4 m</text>`,
+ cas:`<path class="g" d="M10 120 H210"/><path class="s" style="stroke-width:3" d="M50 120 A60 60 0 0 1 170 120"/><path class="s" style="stroke-width:7" d="M70 80 A60 60 0 0 1 150 80"/><text x="110" y="52" text-anchor="middle" class="sm">más denso arriba: δ = 1 + z</text><text x="110" y="134" text-anchor="middle" class="sm">casco esférico de radio 2 m</text>`,
+ red:`<rect class="k" x="20" y="40" width="180" height="60"/><path class="s" d="M20 40 H200 M20 100 H200"/><path class="a" d="M100 40 C150 45 150 95 100 100"/><path class="w" d="M100 40 V100"/><path class="f" d="M30 58 H60 M30 70 H70 M30 82 H60"/><path class="fh" d="M70 65 L78 70 L70 75Z"/><text x="20" y="30" class="sm">tubería vista de lado: agua más rápida al centro</text><text x="70" y="118" class="sm">boca (disco)</text><text x="150" y="118" class="sm">red</text>`,
+ gau:`<circle class="k" cx="80" cy="70" r="5"/><text x="74" y="74" class="sm">+</text><circle class="w" cx="80" cy="70" r="28"/><rect class="a" x="38" y="28" width="84" height="84" style="fill:none"/><path class="f" d="M80 70 L80 18 M80 70 L132 70 M80 70 L44 106"/><circle class="a" cx="180" cy="70" r="20" style="fill:none"/><text x="160" y="104" class="sm">no encierra la carga: 0</text><text x="30" y="134" class="sm">encierran la carga: flujo q/ε₀</text>`,
+ cal:`<circle class="e" cx="80" cy="70" r="40"/><text x="80" y="74" text-anchor="middle" class="sm">genera calor</text><path class="f" d="M120 70 H150 M108 42 L130 22 M108 98 L130 118 M52 42 L30 22"/><path class="fh" d="M150 65 L160 70 L150 75Z"/><text x="150" y="58" class="sm">calor sale</text><text x="150" y="88" class="sm">q = −k∇T</text>`,
+ est:`<path class="g" d="M10 120 H210"/><path class="e" d="M40 120 A70 50 0 0 1 180 120"/><ellipse class="w" cx="110" cy="120" rx="70" ry="10"/><path class="ah" d="M104 130 l10 -4 l0 8z"/><path class="f" d="M30 40 C70 20 150 20 190 40"/><path class="fh" d="M188 34 L196 42 L186 45Z"/><text x="70" y="16" class="sm">el aire gira sobre el estadio</text><text x="60" y="140" class="sm">borde: la cancha · cúpula: el techo</text>`,
+ amp:`<path class="m4l" d="M60 130 L160 10"/><path class="m4l" d="M80 130 L180 10"/><path class="m4l" d="M40 130 L140 10"/><text x="150" y="30" class="sm">corriente J</text><ellipse class="a" cx="110" cy="80" rx="60" ry="18" style="fill:none"/><path class="ah" d="M104 98 l10 -4 l0 8z"/><text x="20" y="80" class="sm">lazo</text><text x="120" y="122" class="sm">∮ B·dℓ = μ₀ I</text>`
+};
+const SF_ITEMS=[
+{id:'sf-cup',grp:'Integral de superficie escalar',btn:'S1',sm:'Pintar una cúpula',mode:'area',cam:[1.5,-1.9,1.0],
+ vars:[{n:'Cúpula z = 4 − x² − y²',pats:[SFPOL(r=>4-r*r,2)],exact:PI/6*(17*sq(17)-1)}],
+ title:'Aplicación S1 · ¿Cuánta pintura necesita una cúpula?',
+ stmt:R`<p>El techo de un invernadero tiene la forma del paraboloide \(z=4-x^2-y^2\), \(z\ge0\) (en metros). Una mano de pintura rinde \(0.2\) litros por m².</p><p>a) Calcule el área del techo.<br>b) ¿Cuántos litros de pintura se necesitan?</p>`,
+ extra:appBox(SFSC.cup,'Hay que comprar pintura para un techo curvo. La pintura se gasta por metro cuadrado de superficie real, no de la sombra en el suelo.','ninguno: se integra \\(f=1\\), solo el área.','el paraboloide, parametrizado con \\((r,\\theta)\\) sobre el disco de radio 2.','las celdas cerca del borde son más largas (el techo es más empinado allí): ‖r_r × r_θ‖ crece con \\(r\\). La sombra mide \\(4\\pi\\approx12.6\\) m², pero el techo, casi tres veces más.'),
+ checks:[{label:'a) Área (m²)',val:PI/6*(17*sq(17)-1)},{label:'b) Pintura (L)',val:0.2*PI/6*(17*sq(17)-1)}],
+ sol:R`<p><b>Paso 1: parametrizar.</b> \(r(\rho,\theta)=(\rho\cos\theta,\ \rho\operatorname{sen}\theta,\ 4-\rho^2)\), con \(0\le\rho\le2\) (donde \(z\ge0\)) y \(0\le\theta\le2\pi\).</p>
+ <p><b>Paso 2: elemento de área.</b> \(r_\rho=(\cos\theta,\operatorname{sen}\theta,-2\rho)\), \(r_\theta=(-\rho\operatorname{sen}\theta,\rho\cos\theta,0)\),</p>
+ \[ r_\rho\times r_\theta=(2\rho^2\cos\theta,\ 2\rho^2\operatorname{sen}\theta,\ \rho),\qquad \|r_\rho\times r_\theta\|=\rho\sqrt{1+4\rho^2}. \]
+ <p><b>Paso 3: integrar.</b> Con \(w=1+4\rho^2\):</p>
+ \[ A=\int_0^{2\pi}\!\!\int_0^2\rho\sqrt{1+4\rho^2}\,d\rho\,d\theta=2\pi\cdot\frac1{12}\Big[(1+4\rho^2)^{3/2}\Big]_0^2=\frac{\pi}{6}\left(17\sqrt{17}-1\right). \]
+ <p class="ans"><b>Resultados:</b> a) \(A\approx36.18\ \text{m}^2\); b) \(0.2\cdot36.18\approx7.24\) litros.</p>`},
+{id:'sf-cas',grp:'Integral de superficie escalar',btn:'S2',sm:'Masa de un casco',mode:'scal',f:p=>1+p[2],cam:[1.5,-1.9,0.9],
+ vars:[{n:'Casco semiesférico de radio 2',pats:[SFSPH(2,null,PI/2)],exact:16*PI}],
+ title:'Aplicación S2 · La masa de un casco esférico con densidad variable',
+ stmt:R`<p>Un casco delgado tiene la forma del hemisferio \(x^2+y^2+z^2=4\), \(z\ge0\) (en metros). Su densidad superficial aumenta con la altura: \(\delta(x,y,z)=1+z\) kg/m².</p><p>a) Calcule la masa del casco.<br>b) Calcule su área y su densidad media.</p>`,
+ extra:appBox(SFSC.cas,'Una lámina curva (un domo, un casco, un radomo) no es homogénea: arriba es más pesada.','escalar: la densidad \\(\\delta=1+z\\) en kg por m² de superficie.','el hemisferio de radio 2, en coordenadas esféricas \\((\\varphi,\\theta)\\).','el color indica la densidad: más intensa arriba. Cada celda aporta δ·ΔS kilos; cerca del polo las celdas son pequeñas (factor \\(\\operatorname{sen}\\varphi\\)).'),
+ checks:[{label:'a) Masa (kg)',val:16*PI},{label:'b) Área (m²)',val:8*PI},{label:'b) Densidad media (kg/m²)',val:2}],
+ sol:R`<p><b>Paso 1: parametrizar.</b> \(r(\varphi,\theta)=(2\operatorname{sen}\varphi\cos\theta,\ 2\operatorname{sen}\varphi\operatorname{sen}\theta,\ 2\cos\varphi)\), \(0\le\varphi\le\frac\pi2\), \(0\le\theta\le2\pi\). Para una esfera de radio \(R\), \(\|r_\varphi\times r_\theta\|=R^2\operatorname{sen}\varphi=4\operatorname{sen}\varphi\).</p>
+ <p><b>Paso 2: masa.</b> \(\delta=1+2\cos\varphi\):</p>
+ \[ M=\int_0^{2\pi}\!\!\int_0^{\pi/2}(1+2\cos\varphi)\,4\operatorname{sen}\varphi\,d\varphi\,d\theta=8\pi\left[\int_0^{\pi/2}\operatorname{sen}\varphi\,d\varphi+2\int_0^{\pi/2}\cos\varphi\operatorname{sen}\varphi\,d\varphi\right]=8\pi(1+1)=16\pi. \]
+ <p><b>Paso 3: área y media.</b> \(A=\int_0^{2\pi}\!\int_0^{\pi/2}4\operatorname{sen}\varphi=8\pi\) (la mitad de \(4\pi R^2\)), y \(M/A=2\) kg/m².</p>
+ <p class="ans"><b>Resultados:</b> a) \(M=16\pi\approx50.3\ \text{kg}\); b) \(A=8\pi\approx25.1\ \text{m}^2\), densidad media \(2\ \text{kg/m}^2\).</p>`},
+{id:'sf-red',grp:'Flujo y teorema de Gauss',btn:'S3',sm:'Caudal por una red',mode:'flux',F:p=>[0,0,2*(1-p[0]*p[0]-p[1]*p[1])],cam:[1.7,-1.6,0.6],
+ vars:[{n:'Red parabólica z = 1 − x² − y²',pats:[SFPOL(r=>1-r*r,1)],exact:PI},{n:'Red cónica z = 1 − √(x² + y²)',pats:[SFPOL(r=>1-r,1)],exact:PI},{n:'La boca de la red (disco z = 0)',pats:[SFPOL(()=>0,1)],exact:PI}],
+ pipe:true,
+ title:'Aplicación S3 · ¿Cuánta agua pasa por una red de pesca?',
+ stmt:R`<p>Por una tubería de radio 1 m circula agua hacia arriba (eje \(z\)), más rápido en el centro: su velocidad es \(v(x,y,z)=\big(0,\ 0,\ 2(1-x^2-y^2)\big)\) m/s. Una red, sujeta al borde de la tubería en \(z=0\), se infla con la corriente hasta \(z=1-x^2-y^2\).</p><p>a) Calcule el caudal que atraviesa la red (normal hacia arriba).<br>b) Compare con el caudal por la boca de la red (el disco \(z=0\)) y con una red cónica. ¿Por qué coinciden?</p>`,
+ extra:appBox(SFSC.red,'El agua atraviesa una red curva. Interesa cuántos m³ por segundo pasan por ella: el caudal es el flujo de la velocidad.','el perfil de velocidad de una tubería (flujo de Poiseuille): 2 m/s en el centro, 0 en la pared.','la red (parabólica o cónica) o la boca plana. Cambie entre ellas con el selector.','el color indica cuánto atraviesa cada trozo: mucho al centro, nada en el borde. La red es más grande que la boca, pero el agua la cruza oblicuamente; al final pasa lo mismo: π m³/s.'),
+ checks:[{label:'a) Caudal por la red (m³/s)',val:PI},{label:'b) Caudal por la boca (m³/s)',val:PI}],
+ sol:R`<p><b>Paso 1: parametrizar la red.</b> \(r(\rho,\theta)=(\rho\cos\theta,\rho\operatorname{sen}\theta,1-\rho^2)\), con \(r_\rho\times r_\theta=(2\rho^2\cos\theta,\ 2\rho^2\operatorname{sen}\theta,\ \rho)\), que apunta hacia arriba (la orientación pedida).</p>
+ <p><b>Paso 2: el integrando.</b> \(v=(0,0,2(1-\rho^2))\), así que \(v\cdot(r_\rho\times r_\theta)=2(1-\rho^2)\,\rho\).</p>
+ \[ \Phi=\int_0^{2\pi}\!\!\int_0^1 2(1-\rho^2)\rho\,d\rho\,d\theta=2\pi\cdot2\left(\frac12-\frac14\right)=\pi\ \text{m}^3/\text{s}. \]
+ <p><b>Paso 3: la boca.</b> En el disco \(z=0\), \(N=(0,0,\rho)\) y el integrando es el mismo: \(\Phi=\pi\). En la red cónica, \(N=(\rho\cos\theta,\rho\operatorname{sen}\theta,\rho)\) y otra vez \(v\cdot N=2(1-\rho^2)\rho\).</p>
+ <p><b>Por qué coinciden (Gauss).</b> \(\nabla\cdot v=\frac{\partial}{\partial z}\,2(1-x^2-y^2)=0\): el agua es incompresible. La red y la boca encierran un sólido; por Gauss, el flujo que sale por la red menos el que entra por la boca es \(\iiint0\,dV=0\).</p>
+ <p class="ans"><b>Resultados:</b> \(\pi\approx3.14\ \text{m}^3/\text{s}\) por la red, por la boca y por la red cónica.</p>`},
+{id:'sf-gau',grp:'Flujo y teorema de Gauss',btn:'S4',sm:'Ley de Gauss eléctrica',mode:'flux',sing:true,F:p=>{const q=nm3(p)**3;return p.map(x=>x/q);},cam:[1.6,-1.7,1.0],
+ vars:[{n:'Esfera de radio 1 centrada en la carga',pats:[SFSPH(1)],exact:4*PI},{n:'Esfera de radio 2',pats:[SFSPH(2)],exact:4*PI},{n:'Cubo [−1, 1]³',pats:SFCUBE(1),exact:4*PI},{n:'Esfera que NO encierra la carga (centro (3, 0, 0))',pats:[SFSPH(1,[3,0,0])],exact:0}],
+ title:'Aplicación S4 · La ley de Gauss: el flujo eléctrico solo «ve» la carga encerrada',
+ stmt:R`<p>Una carga puntual \(q\) en el origen produce el campo \(E=\dfrac{q}{4\pi\varepsilon_0}\dfrac{\vec r}{|\vec r|^3}\). La figura usa \(\frac{q}{4\pi\varepsilon_0}=1\), es decir \(E=\vec r/|\vec r|^3\).</p><p>a) Calcule el flujo de \(E\) por la esfera de radio \(R\) centrada en el origen. ¿Depende de \(R\)?<br>b) ¿Cuánto vale por el cubo \([-1,1]^3\)? ¿Y por una esfera que no encierra la carga?<br>c) Con \(q=1\ \text{nC}\) y \(\varepsilon_0=8.854\times10^{-12}\), calcule \(q/\varepsilon_0\) (N·m²/C).</p>`,
+ extra:appBox(SFSC.gau,'Una carga eléctrica produce un campo que se debilita como \\(1/r^2\\). Se cuenta cuántas «líneas de campo» atraviesan distintas superficies cerradas.','\\(E\\), radial hacia afuera desde la carga.','una esfera, una esfera más grande, un cubo, o una esfera que deja la carga afuera.','en las superficies que encierran la carga todo es azul (sale) y el total es 4π. En la esfera desplazada hay una parte naranja (entra) y una azul (sale) que se cancelan.'),
+ checks:[{label:'a) Flujo por la esfera',val:4*PI},{label:'b) Esfera que no encierra la carga',val:0},{label:'c) q/ε₀ (N·m²/C)',val:1e-9/8.854e-12}],
+ sol:R`<p><b>a) Esfera de radio \(R\).</b> En la esfera, \(n=\vec r/R\) y \(|\vec r|=R\), así que \(E\cdot n=\frac{1}{R^2}\), constante. Entonces</p>
+ \[ \unicode{x222F} E\cdot n\,dS=\frac1{R^2}\cdot4\pi R^2=4\pi, \]
+ <p>para cualquier \(R\): el campo se debilita como \(1/R^2\) y el área crece como \(R^2\). En unidades físicas, \(4\pi\cdot\frac{q}{4\pi\varepsilon_0}=\frac{q}{\varepsilon_0}\).</p>
+ <p><b>b) Otras superficies.</b> \(\nabla\cdot E=0\) fuera del origen (como en el ejercicio 5b, en 3D). Entre el cubo y una esfera pequeña dentro de él no hay carga, y Gauss da que ambos flujos son iguales: \(4\pi\). Una esfera que no encierra la carga contiene solo puntos con \(\nabla\cdot E=0\): flujo 0.</p>
+ <p><b>c)</b> \(q/\varepsilon_0=10^{-9}/8.854\times10^{-12}\approx112.9\ \text{N·m}^2/\text{C}\).</p>
+ <p class="ans"><b>Resultados:</b> a) \(4\pi\), no depende de \(R\); b) cubo \(4\pi\), esfera sin carga \(0\); c) \(\approx112.9\ \text{N·m}^2/\text{C}\).</p>`},
+{id:'sf-cal',grp:'Flujo y teorema de Gauss',btn:'S5',sm:'Calor que sale de un cuerpo',mode:'flux',F:p=>p.map(x=>5*x),cam:[1.6,-1.7,1.0],
+ vars:[{n:'Esfera de radio 1',pats:[SFSPH(1)],exact:20*PI},{n:'Cubo [−1, 1]³',pats:SFCUBE(1),exact:120}],
+ title:'Aplicación S5 · El calor que escapa de un cuerpo que genera calor',
+ stmt:R`<p>En un bloque que genera calor (por ejemplo, una batería o un compost), la temperatura en régimen estacionario es \(T=100-5(x^2+y^2+z^2)\) °C, y la conductividad es \(k=0.5\) W/(m·°C). El flujo de calor es \(q=-k\nabla T\) (W/m²).</p><p>a) Calcule \(q\) y \(\nabla\cdot q\).<br>b) Calcule el calor que sale por segundo por la esfera de radio 1 y por la superficie del cubo \([-1,1]^3\).</p>`,
+ extra:appBox(SFSC.cal,'Un cuerpo genera calor adentro y lo pierde por su superficie. En régimen estacionario, todo lo que se genera debe salir.','\\(q=-k\\nabla T\\): el calor fluye de lo caliente (centro) a lo frío (afuera). Es radial y crece con la distancia.','una esfera o un cubo alrededor del centro.','toda la superficie es azul: el calor sale en todas partes. En el cubo, el flujo es mayor en las esquinas (más lejos del centro), pero lo que cuenta es el total.'),
+ checks:[{label:'a) div q (W/m³)',val:15},{label:'b) Esfera (W)',val:20*PI},{label:'b) Cubo (W)',val:120}],
+ sol:R`<p><b>a)</b> \(\nabla T=-10(x,y,z)\), así que \(q=-0.5\cdot(-10)(x,y,z)=5(x,y,z)\) W/m², y \(\nabla\cdot q=5+5+5=15\) W/m³.</p>
+ <p><b>b) Con Gauss.</b> El calor que sale es \(\unicode{x222F} q\cdot n\,dS=\iiint15\,dV=15\cdot\text{volumen}\):</p>
+ <ul><li>Esfera: \(15\cdot\frac43\pi=20\pi\approx62.8\) W.</li><li>Cubo: \(15\cdot8=120\) W.</li></ul>
+ <p><b>Comprobación en la esfera.</b> \(q\cdot n=5\vec r\cdot\vec r=5\) en \(|\vec r|=1\), y \(5\cdot4\pi=20\pi\).</p>
+ <p class="ans"><b>Resultados:</b> a) \(q=5(x,y,z)\), \(\nabla\cdot q=15\ \text{W/m}^3\); b) \(20\pi\approx62.8\ \text{W}\) y \(120\ \text{W}\).</p>`},
+{id:'sf-est',grp:'Teorema de Stokes',btn:'S6',sm:'Viento sobre un estadio',mode:'stokes',F:p=>[-p[1],p[0],0],curl:()=>[0,0,2],cam:[1.5,-1.9,1.0],
+ vars:[{n:'Techo en cúpula (hemisferio)',pats:[SFSPH(1,null,PI/2)],exact:2*PI},{n:'Techo parabólico',pats:[SFPOL(r=>1-r*r,1)],exact:2*PI},{n:'La cancha (disco z = 0)',pats:[SFPOL(()=>0,1)],exact:2*PI}],
+ title:'Aplicación S6 · Vorticidad: el remolino de aire sobre un estadio',
+ stmt:R`<p>Sobre un estadio circular de radio 1 (en hectómetros), el aire gira con velocidad \(v=(-y,\ x,\ 0)\).</p><p>a) Calcule la circulación del aire por el borde de la cancha (la circunferencia \(x^2+y^2=1\), \(z=0\), antihoraria).<br>b) Calcule el flujo de la vorticidad \(\nabla\times v\) por el techo en cúpula. ¿Y por un techo parabólico?</p>`,
+ extra:appBox(SFSC.est,'El aire forma un remolino. La «vorticidad» \\(\\nabla\\times v\\) mide cuánto gira en cada punto; su flujo por una superficie es la circulación por su borde.','la velocidad del aire, girando alrededor del eje vertical. Su rotor es \\((0,0,2)\\).','tres superficies con el mismo borde (la cancha): la cúpula, el techo parabólico y la cancha misma.','las flechas moradas (vorticidad) son verticales. En la cúpula atraviesan oblicuamente cerca del borde y de frente arriba; en la cancha, siempre de frente. El total es el mismo: 2π.'),
+ checks:[{label:'a) Circulación',val:2*PI},{label:'b) Flujo de la vorticidad por la cúpula',val:2*PI}],
+ sol:R`<p><b>a) Circulación.</b> \(\alpha(t)=(\cos t,\operatorname{sen}t,0)\), \(v\cdot\alpha'=\operatorname{sen}^2t+\cos^2t=1\), así que \(\oint=2\pi\).</p>
+ <p><b>b) Vorticidad.</b> \(\nabla\times v=\left(0-0,\ 0-0,\ 1-(-1)\right)=(0,0,2)\). En la cúpula, \(N=r_\varphi\times r_\theta=\operatorname{sen}\varphi\,(\operatorname{sen}\varphi\cos\theta,\operatorname{sen}\varphi\operatorname{sen}\theta,\cos\varphi)\):</p>
+ \[ \iint(0,0,2)\cdot N\,d\varphi\,d\theta=\int_0^{2\pi}\!\!\int_0^{\pi/2}2\cos\varphi\operatorname{sen}\varphi\,d\varphi\,d\theta=2\pi. \]
+ <p>Stokes asegura que cualquier techo con el mismo borde da \(2\pi\): el parabólico y la cancha también.</p>
+ <p class="ans"><b>Resultados:</b> a) \(2\pi\); b) \(2\pi\) por la cúpula, por el techo parabólico y por la cancha.</p>`},
+{id:'sf-amp',grp:'Teorema de Stokes',btn:'S7',sm:'Ley de Ampère',mode:'stokes',F:p=>[p[2],p[0],p[1]],curl:()=>[1,1,1],cam:[1.5,-1.9,1.0],
+ vars:[{n:'Disco z = 0',pats:[SFPOL(()=>0,1)],exact:PI},{n:'Hemisferio',pats:[SFSPH(1,null,PI/2)],exact:PI},{n:'Paraboloide',pats:[SFPOL(r=>1-r*r,1)],exact:PI}],
+ title:'Aplicación S7 · Ley de Ampère: la corriente que atraviesa un lazo',
+ stmt:R`<p>Una corriente eléctrica de densidad uniforme \(J=(1,1,1)\) A/m² llena el espacio. Su campo magnético es \(B=\mu_0\,(z,\ x,\ y)\), que cumple \(\nabla\times B=\mu_0J\) y \(\nabla\cdot B=0\). (La figura omite \(\mu_0\).)</p><p>a) Calcule \(\oint B\cdot d\alpha\) en la circunferencia unitaria del plano \(xy\) (antihoraria).<br>b) Calcule la corriente \(I=\iint J\cdot dS\) que atraviesa el disco, y compruebe la ley de Ampère \(\oint B\cdot d\alpha=\mu_0I\).</p>`,
+ extra:appBox(SFSC.amp,'Una corriente eléctrica atraviesa un lazo de alambre. La ley de Ampère dice que la circulación del campo magnético alrededor del lazo mide la corriente que pasa por dentro.','\\(B=(z,x,y)\\) (sin \\(\\mu_0\\)); su rotor es la corriente, \\((1,1,1)\\).','el lazo (circunferencia unitaria) y tres superficies que lo tienen de borde.','las flechas moradas son la corriente \\(J\\), inclinada. Solo su componente vertical atraviesa el disco; en el hemisferio, también las componentes \\(x\\) e \\(y\\), pero se cancelan entre lados opuestos. Siempre pasa \\(I=\\pi\\).'),
+ checks:[{label:'a) Circulación (sin μ₀)',val:PI},{label:'b) Corriente I (A)',val:PI}],
+ sol:R`<p><b>a) Circulación.</b> En \(\alpha=(\cos t,\operatorname{sen}t,0)\): \(B/\mu_0=(0,\cos t,\operatorname{sen}t)\) y \(\alpha'=(-\operatorname{sen}t,\cos t,0)\), así que \(B\cdot\alpha'/\mu_0=\cos^2t\) y \(\oint=\mu_0\pi\).</p>
+ <p><b>b) Corriente.</b> En el disco, \(n=(0,0,1)\): \(J\cdot n=1\) e \(I=\iint1\,dA=\pi\) A. Así, \(\oint B\cdot d\alpha=\mu_0\pi=\mu_0I\).</p>
+ <p><b>Con Stokes.</b> \(\nabla\times(z,x,y)=(1,1,1)\), y el flujo de \((1,1,1)\) por cualquier superficie con ese borde es \(\pi\): en el hemisferio, las componentes \(x\) e \(y\) se cancelan por simetría y queda \(\iint n_z\,dS=\) área de la sombra \(=\pi\).</p>
+ <p class="ans"><b>Resultados:</b> a) \(\mu_0\pi\); b) \(I=\pi\ \text{A}\), y \(\oint B\cdot d\alpha=\mu_0I\).</p>`}
+];
+Object.assign(EXTRA,{
+'sf-cup':[[R`<b>Área de una superficie paramétrica:</b> \(A=\iint_D\|r_u\times r_v\|\,du\,dv\).`,R`<b>Gráfico \(z=g(x,y)\):</b> \(\|N\|=\sqrt{1+g_x^2+g_y^2}\); en polares aparece el factor \(\rho\).`],
+ [R`<b>Superficie real vs. sombra.</b> La sombra en el suelo mide \(4\pi\approx12.6\) m²; el techo, 36.2 m². El factor \(\sqrt{1+4\rho^2}\) mide cuánto se inclina el techo: en el borde (\(\rho=2\)) cada m² de sombra corresponde a \(\sqrt{17}\approx4.1\) m² de techo.`,R`<b>Para qué sirve.</b> Pintura, impermeabilizante, láminas de policarbonato, calor perdido por un techo: todo se calcula por m² de superficie real.`],
+ [R`¿Cuánta pintura se necesita si el techo solo llega a \(z\ge2\) (la parte de arriba)?`,R`¿Y si el techo fuera un cono de la misma altura y base?`,R`¿Cuántos m² de techo hay por cada m² de sombra en el centro? ¿Y en el borde?`]],
+'sf-cas':[[R`<b>Integral de superficie escalar:</b> masa \(=\iint_S\delta\,dS\).`,R`<b>Esfera de radio \(R\):</b> \(dS=R^2\operatorname{sen}\varphi\,d\varphi\,d\theta\).`],
+ [R`<b>Lectura.</b> La densidad va de 1 (base) a 3 (cima), pero la media es 2: justo la de la altura media. En un hemisferio, el área se reparte uniformemente en \(z\) (resultado de Arquímedes): cada franja de igual altura tiene igual área.`,R`<b>Escalar, sin orientación.</b> No importa hacia dónde apunte la normal: la masa es la misma.`],
+ [R`Calcule la altura \(\bar z\) del centro de masa: \(\frac1M\iint z\,\delta\,dS\).`,R`¿Cuál sería la masa con \(\delta=1+z^2\)?`,R`¿Cuánto pesa el casco completo (esfera entera) con \(\delta=1+|z|\)?`]],
+'sf-red':[[R`<b>Flujo (caudal):</b> \(\Phi=\iint_Sv\cdot n\,dS=\iint_Dv\cdot(r_u\times r_v)\,du\,dv\).`,R`<b>Orientación:</b> la normal se elige en el sentido de la corriente.`,R`<b>Teorema de Gauss</b> con \(\nabla\cdot v=0\) (fluido incompresible).`],
+ [R`<b>Conservación.</b> El agua no se crea ni se destruye: lo que entra por la boca sale por la red. Gauss lo dice en una línea porque \(\nabla\cdot v=0\).`,R`<b>Geometría.</b> La red es más grande que la boca, pero el agua la atraviesa en ángulo: la componente normal es menor. Las dos cosas se compensan exactamente.`,R`<b>Ingeniería.</b> Así se mide el caudal de un río: basta una sección transversal, de cualquier forma.`],
+ [R`Si la velocidad fuera uniforme, \(v=(0,0,2)\), ¿cuál sería el caudal?`,R`¿Qué pasa con el flujo si la normal de la red se elige hacia abajo?`,R`¿Cuál es la velocidad media del agua en la boca (caudal / área)?`]],
+'sf-gau':[[R`<b>Ley de Gauss:</b> \(\unicode{x222F}_SE\cdot dS=\frac{q_{\text{dentro}}}{\varepsilon_0}\).`,R`<b>Divergencia de un campo \(1/r^2\):</b> \(\nabla\cdot\frac{\vec r}{|\vec r|^3}=0\) para \(\vec r\ne0\).`,R`<b>Gauss con agujero:</b> la región entre dos superficies cerradas, una dentro de la otra.`],
+ [R`<b>Por qué no depende del tamaño.</b> El campo decae como \(1/R^2\) y el área crece como \(R^2\): se compensan. Es la razón física de que la fuerza eléctrica (y la gravitatoria) vaya como \(1/r^2\).`,R`<b>Por qué no depende de la forma.</b> Entre dos superficies que encierran la carga no hay fuentes (\(\nabla\cdot E=0\)), así que el flujo es el mismo. La carga es el único «grifo».`,R`<b>Comparación con el vórtice del plano.</b> Es la versión 3D de la región con agujero: el campo está definido en todas partes menos en la carga.`],
+ [R`¿Cuánto flujo pasa por un cubo de lado 10 centrado en la carga?`,R`¿Y por media esfera (sin tapa)? ¿Por qué ya no es \(4\pi\)?`,R`Con dos cargas \(q\) y \(-q\) dentro de la superficie, ¿cuál es el flujo total?`]],
+'sf-cal':[[R`<b>Ley de Fourier:</b> \(q=-k\nabla T\) (el calor va de lo caliente a lo frío).`,R`<b>Teorema de Gauss:</b> calor que sale \(=\iiint\nabla\cdot q\,dV\).`,R`<b>Régimen estacionario:</b> \(\nabla\cdot q\) es el calor generado por unidad de volumen.`],
+ [R`<b>Balance de energía.</b> Cada m³ produce 15 W; la esfera de 4.19 m³ produce 62.8 W, y exactamente eso escapa por su superficie.`,R`<b>No hace falta saber \(T\) en la superficie.</b> Con la producción interna (la divergencia) y el volumen basta.`,R`<b>Aplicaciones:</b> refrigerar baterías, diseñar disipadores, entender por qué los animales grandes conservan mejor el calor (el volumen crece como \(R^3\) y la superficie como \(R^2\)).`],
+ [R`¿Cuánto calor sale de una esfera de radio 2? ¿Por qué no es el doble que la de radio 1?`,R`Si \(k\) se duplica (mejor conductor) con la misma \(T\), ¿qué pasa con el calor que sale?`,R`¿Cuál es el flujo de calor por m² en la superficie de la esfera de radio 1?`]],
+'sf-est':[[R`<b>Teorema de Stokes:</b> \(\oint_{\partial S}v\cdot d\alpha=\iint_S(\nabla\times v)\cdot dS\).`,R`<b>Vorticidad:</b> \(\omega=\nabla\times v\); en una rotación rígida con velocidad angular \(\Omega\), \(\omega=2\Omega\).`,R`<b>Regla de la mano derecha:</b> borde antihorario visto desde arriba ↔ normal hacia arriba.`],
+ [R`<b>Independencia de la superficie.</b> La cúpula, el techo parabólico y la cancha dan \(2\pi\): el flujo del rotor solo depende del borde.`,R`<b>Por qué.</b> Dos superficies con el mismo borde encierran un sólido, y \(\nabla\cdot(\nabla\times v)=0\): por Gauss, el flujo del rotor que sale por una es el que entra por la otra.`,R`<b>Meteorología.</b> La circulación alrededor de un ciclón mide la vorticidad total que encierra.`],
+ [R`¿Cuál es la circulación si el estadio tiene radio 2?`,R`¿Qué pasa si el borde se recorre en sentido horario?`,R`Con \(v=(-y,x,z)\), ¿cambia la circulación? ¿Y el rotor?`]],
+'sf-amp':[[R`<b>Ley de Ampère:</b> \(\oint_{\partial S}B\cdot d\alpha=\mu_0\iint_SJ\cdot dS=\mu_0I\).`,R`<b>Stokes:</b> la forma integral de \(\nabla\times B=\mu_0J\).`,R`<b>Simetría:</b> en el hemisferio, \(\iint n_x\,dS=\iint n_y\,dS=0\).`],
+ [R`<b>La corriente que «cruza» el lazo.</b> No importa qué superficie se use para medirla, porque \(\nabla\cdot J=0\): la carga no se acumula, y lo que entra por una superficie sale por la otra.`,R`<b>Solo cuenta la componente normal.</b> En el disco, de \(J=(1,1,1)\) solo cuenta la componente vertical, 1. El área π da \(I=\pi\).`,R`<b>Así se miden corrientes</b> sin cortar el cable: las pinzas amperimétricas rodean el conductor y miden la circulación de \(B\).`],
+ [R`¿Cuál sería la corriente por un lazo en el plano \(xz\) (circunferencia unitaria)?`,R`Si el lazo se inclina, ¿para qué orientación pasa la mayor corriente?`,R`Compruebe que \(\nabla\cdot B=0\) para \(B=(z,x,y)\).`]]
+});
+const SFA={it:null,vi:0,V:null};
+const sfBy=id=>SF_ITEMS.find(x=>x.id===id);
+function sfaDraw(){
+  if(!HAS3)return;if(!SFA.V)SFA.V=make3D($('#sfav'));const V=SFA.V;V.clear();const it=SFA.it,va=it.vars[SFA.vi],pats=va.pats,C=sfCols();
+  const extra=it.mode==='stokes'?[[1.2,1.2,0],[-1.2,-1.2,0]]:[];if(it.pipe)extra.push([1,1,-0.6],[-1,-1,1.4]);const bb=sfBB(pats.concat(it.mode==='stokes'?[]:[]),extra),L=sfSpan(bb);
+  let colFn,op=0.8;
+  if(it.mode==='area')colFn=()=>C.flat();
+  else if(it.mode==='scal'){let lo=1e9,hi=-1e9;pats.forEach(pa=>{for(let i=0;i<=10;i++)for(let j=0;j<=10;j++){const v=it.f(pa.r(...sfUV(pa,i/10,j/10)));lo=Math.min(lo,v);hi=Math.max(hi,v);}});colFn=p=>C.seq((it.f(p)-lo)/((hi-lo)||1));}
+  else if(it.mode==='flux'){const mx=sfMaxOn(pats,(p,N)=>dt3(it.F(p),unitN(N)))||1;colFn=(p,N)=>C.div(dt3(it.F(p),unitN(N)),mx);op=pats.length>1?0.6:0.75;}
+  else{const mx=sfMaxOn(pats,(p,N)=>dt3(it.curl(p),unitN(N)))||1;colFn=(p,N)=>C.div(dt3(it.curl(p),unitN(N)),mx);}
+  pats.forEach(pa=>{V.root.add(sfMesh(pa,colFn,40,op));sfLines(V.root,pa,8,new THREE.Color(tok('--ink')),0.2);});
+  if(it.mode==='flux'){let fm=0;pats.forEach(pa=>{for(let i=0;i<5;i++)for(let j=0;j<5;j++){const F=it.F(pa.r(...sfUV(pa,(i+0.5)/5,(j+0.5)/5)));if(F.every(isFinite))fm=Math.max(fm,nm3(F));}});pats.forEach(pa=>sfArrowsOn(V.root,pa,it.F,pats.length>1?4:6,0.2*L/(fm||1),new THREE.Color(tok('--im')),L));
+    if(it.sing){V.root.add(Object.assign(new THREE.Mesh(new THREE.SphereGeometry(L*0.025,16,12),new THREE.MeshBasicMaterial({color:new THREE.Color(tok('--edge'))}))));}}
+  if(it.mode==='stokes'){sfArrowsOn(V.root,pats[0],it.curl,4,0.12*L/nm3(it.curl([0,0,0])),new THREE.Color(tok('--m4')),L);const ring=[];for(let i=0;i<=200;i++){const t=2*PI*i/200;ring.push([cos(t),sin(t),0]);}V.root.add(line3(ring,new THREE.Color(tok('--ink')),1));
+    for(let k=0;k<12;k++){const t=2*PI*k/12,p=[cos(t),sin(t),0];lnArrow3(V.root,p,it.F(p).map(x=>x*0.12*L),new THREE.Color(tok('--im')),L);}}
+  if(it.pipe){const mu=new THREE.Color(tok('--muted'));[-0.6,0,0.7,1.4].forEach(z=>{const c=[];for(let i=0;i<=80;i++){const t=2*PI*i/80;c.push([cos(t),sin(t),z]);}V.root.add(line3(c,mu,0.5));});for(let k=0;k<8;k++){const t=2*PI*k/8;V.root.add(line3([[cos(t),sin(t),-0.6],[cos(t),sin(t),1.4]],mu,0.35));}}
+  axes3(V,bb,['x','y','z']);frame3(V,bb,new THREE.Vector3(...(it.cam||[1.5,-1.8,1.0])),2.9);
+  const g=it.mode==='area'?(p,N)=>nm3(N):it.mode==='scal'?(p,N)=>it.f(p)*nm3(N):it.mode==='flux'?(p,N)=>dt3(it.F(p),N):(p,N)=>dt3(it.curl(p),N);
+  const num=pats.reduce((a,pa)=>a+sfInt(pa,g,48),0),lab={area:'Área ∬ dS',scal:'∬ f dS',flux:'Flujo ∬ F·dS',stokes:'Flujo del rotor ∬ (∇×F)·dS'}[it.mode];
+  $('#sfakv').innerHTML='<dt>'+lab+' (numérico)</dt><dd>'+numF(num)+'</dd><dt>Valor exacto</dt><dd>'+numF(va.exact)+'</dd>'+(it.mode==='stokes'?'<dt>Circulación por el borde ∮ F·dα</dt><dd>'+numF(stCircF(it.F))+'</dd>':'');
+  $('#sfaleg').innerHTML=it.mode==='area'?'<span><span class="sw pos" style="opacity:.5"></span>la superficie y su malla de parámetros</span>':it.mode==='scal'?'<span><span class="sw pos"></span>color: valor de f (más intenso = mayor)</span>':it.mode==='flux'?'<span><span class="sw pos"></span>F atraviesa en el sentido de la normal (sale)</span><span><span class="sw neg"></span>en contra (entra)</span><span><span class="sw imc"></span>flechas de F</span>'+(it.sing?'<span><span class="sw edge"></span>la carga</span>':'')+(it.pipe?'<span><span class="sw" style="background:var(--muted)"></span>la tubería</span>':''):'<span><span class="sw pos"></span>el rotor atraviesa en el sentido de la normal</span><span><span class="sw" style="background:var(--m4)"></span>∇×F</span><span><span class="sw imc"></span>F sobre el borde</span><span><span class="sw" style="background:var(--ink)"></span>borde</span>';
+  $('#sfaread').innerHTML='<b>'+va.n+'.</b> '+(it.vars.length>1?'Cambie de superficie con el selector y compare el valor.':'');
+}
+function stCircF(F){const N=720;let s=0;for(let i=0;i<N;i++){const t=2*PI*(i+0.5)/N;s+=dt3(F([cos(t),sin(t),0]),[-sin(t),cos(t),0])*2*PI/N;}return s;}
+function sfaSelect(id){const it=sfBy(id);if(!it)return;SFA.it=it;SFA.vi=0;markBar($('#sfbar'),id);renderWorked($('#sfworked'),it);
+  const c=$('#sfactl');if(it.vars.length>1){c.hidden=false;c.innerHTML='<div class="field"><label for="sfvar">Superficie</label><select id="sfvar">'+it.vars.map((v,i)=>'<option value="'+i+'">'+v.n+'</option>').join('')+'</select></div>';$('#sfvar').addEventListener('change',e=>{SFA.vi=+e.target.value;sfaDraw();});}else{c.hidden=true;c.innerHTML='';}
+  sfaDraw();}
+
 /* ---------- eventos e inicio ---------- */
 let BOOT={it:false,cv:false,tr:false};
 function boot(topic){
@@ -7264,6 +7729,7 @@ function boot(topic){
   if(topic==='calculo-fem'&&!BOOT.fe){BOOT.fe=true;feSetup();}
   if(topic==='calculo-esfericas'&&!BOOT.sp){BOOT.sp=true;buildBar($('#spbar'),SP_ITEMS,spSelect);spSelect(SP_ITEMS[0].id);}
   if(topic==='calculo-triples'&&!BOOT.tr){BOOT.tr=true;buildBar($('#trbar'),TR_ITEMS,trSelect);trSelect(TR_ITEMS[0].id);}
+  if(topic==='calculo-superficie'&&!BOOT.sf){BOOT.sf=true;s1Setup();dvSetup();gsSetup();stSetup();buildBar($('#sfbar'),SF_ITEMS,sfaSelect);sfaSelect(SF_ITEMS[0].id);typeset($('#topic-superficie'));}
   if(topic==='calculo-linea'&&!BOOT.ln){BOOT.ln=true;buildBar($('#lnbar'),LN_ITEMS,lnSelect);lnSelect(LN_ITEMS[0].id);lfSetup();ldSetup();ptSetup();rtSetup();typeset($('#topic-linea .ldef'));typeset($('#topic-linea .ptsec'));typeset($('#topic-linea .rtsec'));typeset($('#topic-linea .lnideas'));typeset($('#topic-linea .lfield'));typeset($('#topic-linea .lnregs'));typeset($('#topic-linea header'));}
 }
 window.addEventListener('calctopic',ev=>{const t=ev.detail;if(t!=='calculo-iteradas'&&IT.stop){IT.stop();IT.stop=null;$('#itplay').textContent='Barrer';}if(t!=='calculo-cambio')cvStopAll();if(t!=='calculo-esfericas')spStop();if(t!=='calculo-linea')lnStop();boot(t);if(t==='calculo-linea'&&BOOT.ln)lfStart();});
@@ -7299,12 +7765,12 @@ $('#cvtplay').addEventListener('click',()=>{if(CV.stopT){cvStopAll();return;}cvS
 $('#cvsplay').addEventListener('click',()=>{if(CV.stopS){cvStopAll();return;}cvStopAll();$('#cvsplay').textContent='Detener';
   CV.stopS=animate(4000,u=>{CV.sw=u;$('#cvs').value=Math.round(u*1000);cvDraw();},()=>{CV.stopS=null;$('#cvsplay').textContent='Barrer';});});
 [['uv','#cvuv'],['xy','#cvxy']].forEach(([w,s])=>{$(s).addEventListener('pointermove',ev=>cvHover(ev,w));$(s).addEventListener('pointerleave',cvLeave);$(s).addEventListener('pointerdown',ev=>cvHover(ev,w));});
-const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();if(LF.P)lfStatic();ldDraw();ptDraw();rtDraw();}});
-['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna','#lfc','#ldc','#ptc','#rtc'].forEach(s=>ro.observe($(s).parentElement));
+const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();if(LF.P)lfStatic();ldDraw();ptDraw();rtDraw();}if(BOOT.sf&&!$('#topic-superficie').hidden)dvDraw();});
+['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna','#lfc','#ldc','#ptc','#rtc','#dvc'].forEach(s=>ro.observe($(s).parentElement));
 $('#feconv').addEventListener('pointermove',feConvTip);$('#feconv').addEventListener('pointerleave',()=>{$('#fetip').hidden=true;});
 const mq=window.matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',retheme):mq.addListener(retheme));
 new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();if(LF.P)lfStatic();ldDraw();ptDraw();rtDraw();}}
+function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();if(LF.P)lfStatic();ldDraw();ptDraw();rtDraw();}if(BOOT.sf){s1Draw();dvDraw();gsDraw();stDraw();sfaDraw();}}
 const h=location.hash.slice(1);if(h.startsWith('calculo-'))boot(h);
 })();
 </script>

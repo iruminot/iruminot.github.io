@@ -352,6 +352,11 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .appsc .cw path{fill:none;stroke:var(--accent);stroke-width:1.6}
 .appsc .ng{stroke:var(--num);stroke-width:2.4}
 .appsc .nh{fill:var(--num);stroke:none}
+.appsc .m4l{stroke:var(--m4);stroke-width:2}
+.lftext .ldcols{grid-template-columns:minmax(0,1fr)}
+.sfsec{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
+.sfsec mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+#dvc{cursor:grab}
 .ldef{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
 .ldcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 16px}
 .ldcols>div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
@@ -529,7 +534,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
 <script>
 /* ---------- pestañas por curso (ruta en el #) ---------- */
 (function(){
-  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','calculo-linea':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calc2-sucesiones';
+  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','calculo-linea':'tab-calculo','calculo-superficie':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calc2-sucesiones';
   function show(h){
     if(!ROUTES[h]||!document.getElementById(ROUTES[h]))h=DEF; const id=ROUTES[h];
     document.querySelectorAll('.course').forEach(s=>s.hidden=s.id!==id);
