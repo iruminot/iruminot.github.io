@@ -333,22 +333,17 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .regtab{overflow-x:auto}
 .regtab td{vertical-align:top;font-size:14px}
 .regtab td:first-child{font-weight:600;white-space:nowrap}
-.appbox{display:grid;grid-template-columns:minmax(120px,0.8fr) minmax(0,1.6fr);gap:10px 16px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.appbox{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,1.35fr);gap:10px 16px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
 @media (max-width:560px){.appbox{grid-template-columns:minmax(0,1fr)}}
 .appbox p{margin:0 0 6px;font-size:14px}
 .aplist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14px}
-.appsc{width:100%;max-width:240px;height:auto}
+.appsc{width:100%;max-width:320px;height:auto}
 .appsc path,.appsc circle,.appsc rect,.appsc ellipse{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-.appsc .a{stroke:var(--accent);stroke-width:2.6}
-.appsc .s{stroke:var(--muted);stroke-width:2}
-.appsc .g{stroke:var(--muted)}
-.appsc .k{fill:var(--accent-weak)}
-.appsc .e{fill:var(--accent-weak);stroke:var(--accent)}
-.appsc .w{stroke:var(--accent);stroke-dasharray:6 4}
-.appsc .f{stroke:var(--im);stroke-width:2.4}
-.appsc .fh{fill:var(--im);stroke:none}
-.appsc .lp3{fill:var(--ink);stroke:none}
-.appsc text{fill:var(--ink);stroke:none;font:500 11px var(--body)}
+.appsc .a{stroke:var(--accent);stroke-width:2.6}.appsc .ah{fill:var(--accent);stroke:none}
+.appsc .s{stroke:var(--muted);stroke-width:2}.appsc .g{stroke:var(--muted)}.appsc .d{stroke:var(--muted);stroke-width:1}
+.appsc .k{fill:var(--accent-weak)}.appsc .e{fill:var(--accent-weak);stroke:var(--accent)}.appsc .e2{fill:rgba(31,138,90,.18);stroke:var(--im)}
+.appsc .w{stroke:var(--accent);stroke-dasharray:6 4}.appsc .f{stroke:var(--im);stroke-width:2.4}.appsc .fh{fill:var(--im);stroke:none}
+.appsc .lp3{fill:var(--ink);stroke:none}.appsc text{fill:var(--ink);stroke:none;font:500 11px var(--body)}.appsc text.sm{font-size:9.5px;fill:var(--muted)}
 .ldef{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
 .ldcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 16px}
 .ldcols>div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
@@ -943,7 +938,6 @@ html.pres .presbar{display:flex}
     <section class="panel view" aria-label="La curva y el campo">
       <div class="view-head"><h2>La curva y el campo</h2><span class="hint" id="lnhint"></span></div>
       <div class="cvctl" id="lnctl" hidden></div>
-      <div class="seg2" id="lnvt" role="group" aria-label="Vista" hidden><button type="button" data-v="0" aria-pressed="true">Plano: campo y región</button><button type="button" data-v="1" aria-pressed="false">3D: el rotacional como superficie</button></div>
       <div class="canvas-box" id="lnbox2"><canvas id="lnc" class="chart"></canvas></div>
       <div class="box3d" id="ln3d" hidden></div>
       <div class="sweep"><button type="button" id="lnplay">Recorrer</button><input type="range" id="lns" min="0" max="1000" value="350" aria-label="Posición sobre la curva"><output id="lnsv"></output></div>
@@ -3244,7 +3238,7 @@ Object.assign(EXTRA,{
 const rectPcs=(cw)=>{const V=[[0,0],[2,0],[2,1],[0,1]];const W=cw?[V[0],V[3],V[2],V[1]]:V;return W.map((p,i)=>{const q=W[(i+1)%4];return lnSeg(p,q,R`C_{${i+1}}:\ (${p.join(',')})\to(${q.join(',')})`);});};
 const inRect=(x,y)=>x>=0&&x<=2&&y>=0&&y<=1;
 LN_ITEMS.push(
-{id:'ap-grav',grp:'Aplicaciones: trabajo y circulación',btn:'A1',sm:'Gravedad en toboganes',kind:'v',dim:3,cam:[1.6,-1.5,0.9],
+{id:'ap-grav',grp:'Aplicaciones: trabajo y circulación',btn:'A1',sm:'Gravedad en toboganes',kind:'v',dim:3,cam:[1.9,-0.9,0.45],
  F:()=>[0,0,-19.6],pot:(x,y,z)=>-19.6*z,
  paths:[{n:'Caída vertical',exact:58.8,pcs:[lnSeg([2,0,3],[2,0,0],R`\alpha(t)=(2,\ 0,\ 3-3t),\quad 0\le t\le1`)]},
         {n:'Tobogán de una vuelta',exact:58.8,pcs:[{r:t=>[2*cos(2*PI*t),2*sin(2*PI*t),3-3*t],a:0,b:1,tex:R`\alpha(t)=(2\cos2\pi t,\ 2\operatorname{sen}2\pi t,\ 3-3t),\quad 0\le t\le1`}]},
@@ -3300,7 +3294,7 @@ Object.assign(EXTRA,{
  [R`<b>Independencia del camino, en concreto.</b> Los tres caminos dan 58.8 J. Cambie de trayectoria en la figura: el gráfico del integrando es el mismo en los tres (la constante 58.8), porque \(-mg\,z'(t)\) solo depende de cómo baja la altura, no de cuánto se gira.`,R`<b>Por qué.</b> Lo horizontal del tobogán es perpendicular al peso (\(F\cdot T=0\) en esa parte). La gravedad solo «ve» cuánto se baja: \(W=mgh\).`,R`<b>Lo que sí depende del camino.</b> Sin roce, los tres llegan con 7.67 m/s; el tobogán largo solo tarda más. El roce es una fuerza <i>no conservativa</i> que se opone al movimiento, y su trabajo es \(-F_r\cdot\text{largo}\). El tobogán de dos vueltas mide unos 25.3 m y el de una, 12.9 m: con roce, el largo llega más lento.`,R`<b>Lectura con Green.</b> En un plano vertical (por ejemplo \(xz\)), el peso \((0,-mg)\) tiene rotacional \(\frac{\partial}{\partial x}(-mg)-\frac{\partial}{\partial z}(0)=0\). Por Green, toda curva cerrada da 0: subir y volver a bajar no gana ni pierde energía.`],
  [R`¿Cuánto trabajo hace la gravedad si el niño sube de B a A por la escalera? ¿Y en el ciclo completo (bajar por el tobogán y subir por la escalera)?`,R`Si el roce es una fuerza constante de 2 N opuesta al movimiento, calcule el trabajo del roce en cada tobogán y la rapidez de llegada.`,R`¿Qué cambia si el tobogán empieza a 5 m de altura?`]],
 'ap-rem':[[R`<b>Trabajo y circulación:</b> en una curva cerrada, \(\oint_CF\cdot d\alpha\) es el trabajo de la fuerza en una vuelta (la circulación).`,R`<b>Teorema de Green</b> con rotacional constante: \(\oint=\operatorname{rot}F\cdot\text{área}\).`,R`<b>Orientación:</b> el sentido horario cambia el signo.`],
- [R`<b>Qué mide el resultado.</b> A favor de la corriente (antihorario), el agua entrega energía al bote: 4 J en el muelle y \(2\pi\) J en la boya. En contra, el bote (su motor) debe entregar esa energía al agua: \(-4\) J.`,R`<b>La regla «2 × área».</b> Como \(\operatorname{rot}F=2\) en todas partes, Green dice que el trabajo en una vuelta es el doble del área encerrada, sin importar la forma ni la posición de la curva. Por eso \(\frac12\oint x\,dy-y\,dx\) calcula áreas (es el principio del planímetro).`,R`<b>No es conservativo.</b> Una vuelta cerrada no da 0, así que el trabajo entre dos puntos depende del camino. En el «Laboratorio de campos» (arriba) elija «Remolino» y «Camino de A a B»: al deformar el camino, el trabajo cambia en 2 × (área entre los caminos).`,R`<b>En 3D.</b> El rotacional es una meseta de altura 2 sobre la región; la circulación es el volumen de ese prisma.`],
+ [R`<b>Qué mide el resultado.</b> A favor de la corriente (antihorario), el agua entrega energía al bote: 4 J en el muelle y \(2\pi\) J en la boya. En contra, el bote (su motor) debe entregar esa energía al agua: \(-4\) J.`,R`<b>La regla «2 × área».</b> Como \(\operatorname{rot}F=2\) en todas partes, Green dice que el trabajo en una vuelta es el doble del área encerrada, sin importar la forma ni la posición de la curva. Por eso \(\frac12\oint x\,dy-y\,dx\) calcula áreas (es el principio del planímetro).`,R`<b>No es conservativo.</b> Una vuelta cerrada no da 0, así que el trabajo entre dos puntos depende del camino. En el «Laboratorio de campos» (arriba) elija «Remolino» y «Camino de A a B»: al deformar el camino, el trabajo cambia en 2 × (área entre los caminos).`,R`<b>En la figura.</b> Todas las ruedas de la región son iguales y giran en sentido antihorario: la rotación es la misma (2) en cada punto. Por eso solo importa cuánta área encierra la curva, no dónde está.`],
  [R`¿Cuánto trabajo hace la corriente en una vuelta antihoraria a un cuadrado de lado 3?`,R`Mueva la boya al punto (5, 5), con el mismo radio. ¿Cambia el trabajo? ¿Por qué?`,R`Calcule el trabajo desde (0, 0) hasta (2, 1) por el borde inferior-derecho y por el borde izquierdo-superior. ¿Por qué la diferencia es 4?`]],
 'ap-vor':[[R`<b>Región conexa pero no simplemente conexa:</b> \(\mathbb R^2\setminus\{(0,0)\}\) es de una pieza, pero tiene un agujero.`,R`<b>Green requiere</b> que \(P\) y \(Q\) sean \(C^1\) en toda la región encerrada por la curva.`,R`<b>Green con agujero:</b> la frontera de un anillo tiene dos curvas: la exterior antihoraria y la interior horaria.`],
  [R`<b>Ley de Ampère.</b> La circulación del campo magnético alrededor de un alambre es proporcional a la corriente que atraviesa la curva (\(\mu_0I\) en unidades físicas, aquí \(2\pi\)). No depende de la forma de la curva, solo de si rodea el alambre.`,R`<b>La rueda de paletas no gira.</b> El rotacional es 0 en todo punto distinto del origen: el campo «circula» alrededor del alambre sin rotación local. Toda la circulación está concentrada en el agujero.`,R`<b>La lección de las regiones.</b> Si las derivadas cruzadas coinciden en una región <i>simplemente conexa</i>, el campo es conservativo. Aquí coinciden, pero la región tiene un agujero y el campo no es conservativo. El campo eléctrico de una carga (ejercicio 5b) también vive en una región con agujero, pero sí tiene potencial.`,R`<b>Comparación en la figura.</b> En la circunferencia unitaria el integrando es constante (1). En la elipse varía, pero el área total es la misma, \(2\pi\). En la curva que no rodea el alambre, las partes positiva y negativa se cancelan.`],
@@ -3310,14 +3304,14 @@ Object.assign(EXTRA,{
 [['p12-2a',R`<b>Lectura con Green.</b> Green trata integrales de un campo vectorial \(\oint P\,dx+Q\,dy\) sobre curvas cerradas. Aquí la integral es de un campo escalar respecto de \(ds\), y la cicloide no es cerrada: Green no se aplica tal cual. Sí sirve para algo relacionado: si se cierra el arco con el eje \(x\), el área bajo la cicloide es \(A=-\oint y\,dx=\int_0^{2\pi}y(t)\,x'(t)\,dt=12\pi\), tres veces el área de la rueda de radio 2.`],
  ['p12-2b',R`<b>Lectura con Green.</b> Green es un teorema del plano. Esta hélice está en el espacio y la integral es escalar (\(ds\)). La versión espacial de Green, para circulaciones en curvas cerradas del espacio, es el teorema de Stokes.`],
  ['p12-3',R`<b>Lectura con Green.</b> \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=(e^y+e^x)-(e^y+e^x)=0\). En c), Green da \(\iint_D0\,dA=0\). Si se recorre a) y se vuelve por b) al revés, se forma una curva cerrada que encierra la media elipse, y Green también da 0: a) y b) tienen que valer lo mismo. Es la independencia del camino vista con Green.`],
- ['p12-4',R`<b>Lectura con Green.</b> La curva es cerrada y antihoraria. Como \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=18\) es constante, la circulación es 18 veces el área de la media elipse: \(18\cdot3\pi=54\pi\). En la vista 3D, el rotacional es una meseta de altura 18 y la circulación es el volumen de ese prisma.`],
+ ['p12-4',R`<b>Lectura con Green.</b> La curva es cerrada y antihoraria. Como \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=18\) es constante, la circulación es 18 veces el área de la media elipse: \(18\cdot3\pi=54\pi\). En la figura, la región tiene color uniforme y todas sus ruedas son iguales: la rotación vale 18 en cada punto.`],
  ['p12-56a',R`<b>Lectura con Green.</b> El campo vive en \(\mathbb R^3\), donde Green no se aplica directamente. Sus derivadas cruzadas iguales dicen que el rotacional \(\nabla\times F\) es \((0,0,0)\). En cada plano coordenado, eso es justo la condición \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=0\) de Green, y en el espacio la usa el teorema de Stokes.`],
  ['p12-56b',R`<b>Lectura con Green.</b> \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=0\) fuera del origen. Para una curva cerrada que no rodea el origen, Green da 0 directamente. Para una que lo rodea, Green no se aplica en el disco, pero sí en el anillo entre la curva y un círculo pequeño, y las dos circulaciones resultan iguales. Aquí ambas valen 0 porque \(G\) tiene potencial. En el vórtice de la aplicación A6, ambas valen \(2\pi\).`],
  ['p12-7',R`<b>Lectura con Green.</b> En el espacio, el análogo de Green es Stokes. Como \(F\) es un gradiente, su rotacional es 0 y toda curva cerrada da circulación 0, como en el plano con Green.`],
  ['p12-8',R`<b>Lectura con Green.</b> El dominio \(z>0\) es simplemente conexo (un semiespacio no tiene agujeros). Allí, rotacional 0 sí garantiza que el campo es conservativo; aquí además encontramos \(f\) explícitamente.`],
- ['p12-10a',R`<b>En 3D.</b> Active «3D: el rotacional». La superficie \(z=4xy\) es una silla de montar: el volumen sobre el plano (cuadrantes I y III) y el de abajo (II y IV) se cancelan. Esa cancelación es la circulación 0.`],
- ['p12-10b',R`<b>En 3D.</b> Active «3D: el rotacional». La superficie \(z=x^2-6x^2y+3x\) sube a la derecha y baja a la izquierda; el volumen con signo bajo ella sobre el triángulo es \(-\frac1{30}\).`],
- ['p12-10c',R`<b>En 3D.</b> Active «3D: el rotacional». \(z=3(x^2+y^2)\) es un paraboloide sobre el cuarto de disco, y su volumen es la circulación \(6\pi\). El borde exterior es donde la superficie está más alta.`]
+ ['p12-10a',R`<b>En la figura.</b> La región está pintada de azul (rotación antihoraria) en los cuadrantes I y III y de naranja (horaria) en II y IV, con ruedas que giran en sentidos opuestos. Las cuatro partes son simétricas y se cancelan: por eso la circulación es 0.`],
+ ['p12-10b',R`<b>En la figura.</b> La mitad derecha del triángulo es azul (rotación antihoraria) y la izquierda naranja (horaria), por el término \(3x\); esas partes se cancelan. Lo que queda es el pequeño desequilibrio entre la base y la punta: \(-\frac1{30}\).`],
+ ['p12-10c',R`<b>En la figura.</b> Las ruedas crecen hacia el arco: la rotación \(3r^2\) es mayor lejos del origen. Casi toda la circulación \(6\pi\) viene del borde exterior del cuarto de disco.`]
 ].forEach(([id,s])=>{if(EXTRA[id])EXTRA[id][1].push(s);});
 /* ---------- Laboratorio de campos: trabajo, circulación, independencia del camino ---------- */
 const LF_FIELDS=[
@@ -3440,14 +3434,14 @@ const lnBy=id=>LN_ITEMS.find(x=>x.id===id);
 /* ---- Aplicaciones (versión 2): escena + guía de lectura ---- */
 const appBox=(svg,sit,campo,curva,mira)=>`<div class="appbox"><svg class="appsc" viewBox="0 0 220 140" aria-hidden="true">${svg}</svg><div><p><b>La situación.</b> ${sit}</p><ul class="aplist"><li><b>El campo:</b> ${campo}</li><li><b>La curva:</b> ${curva}</li><li><b>Qué observar en la figura:</b> ${mira}</li></ul></div></div>`;
 const SC={
- grav:`<path class="g" d="M20 128 H200"/><path class="s" d="M60 20 V128"/><path class="a" d="M60 20 C120 25 130 50 70 55 C10 60 20 85 90 88 C150 92 150 118 60 128"/><circle class="k" cx="60" cy="16" r="6"/><path class="f" d="M160 30 V70"/><path class="fh" d="M154 62 L160 72 L166 62Z"/><text x="168" y="54">peso mg</text><text x="66" y="12">A</text><text x="64" y="124">B</text>`,
- res:`<rect class="k" x="14" y="96" width="10" height="20"/><path class="s" d="M24 106 l8 -6 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 12 l8 -12 l8 6"/><circle class="k" cx="120" cy="106" r="7"/><path class="a" d="M120 106 C140 70 120 40 80 30"/><circle class="k" cx="80" cy="30" r="4"/><text x="128" y="122">A</text><text x="66" y="26">B</text><text x="12" y="132">anclaje (origen)</text>`,
- sat:`<circle class="e" cx="40" cy="110" r="34"/><text x="24" y="114">Tierra</text><path class="a" d="M74 110 C120 108 150 80 150 40"/><circle class="k" cx="150" cy="36" r="5"/><path class="f" d="M150 40 L120 70"/><path class="fh" d="M118 62 L116 74 L127 70Z"/><text x="160" y="36">B</text><text x="78" y="126">A</text><text x="96" y="96" text-anchor="end">F hacia el centro</text>`,
- rem:`<path class="w" d="M110 70 m-50 0 a50 40 0 1 0 100 0 a50 40 0 1 0 -100 0"/><path class="w" d="M110 70 m-28 0 a28 22 0 1 0 56 0 a28 22 0 1 0 -56 0"/><path class="fh" d="M108 30 L118 26 L118 34Z"/><path class="fh" d="M112 48 L104 44 L104 52Z"/><rect class="k" x="150" y="96" width="40" height="18"/><text x="150" y="128">muelle</text><path class="k" d="M60 108 l14 0 l-4 6 l-8 0z"/><text x="40" y="132">bote</text>`,
- cic:`<ellipse class="a" cx="110" cy="80" rx="80" ry="40"/><path class="f" d="M20 22 H70"/><path class="fh" d="M70 17 L80 22 L70 27Z"/><path class="f" d="M20 128 H45"/><path class="fh" d="M45 123 L55 128 L45 133Z"/><text x="86" y="26">viento fuerte (norte)</text><text x="60" y="132">viento suave (sur)</text><circle class="k" cx="190" cy="80" r="5"/>`,
- vor:`<circle class="k" cx="80" cy="70" r="6"/><circle class="lp3" cx="80" cy="70" r="2"/><path class="w" d="M80 70 m-30 0 a30 30 0 1 0 60 0 a30 30 0 1 0 -60 0"/><path class="w" d="M80 70 m-55 0 a55 55 0 1 0 110 0 a55 55 0 1 0 -110 0"/><path class="fh" d="M76 40 L86 36 L86 44Z"/><path class="a" d="M175 70 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0"/><text x="64" y="94">corriente</text><text x="150" y="110">no rodea</text>`,
- ter:`<path class="e" d="M30 120 L130 120 L180 70 L120 25 L40 50Z"/><circle class="k" cx="30" cy="120" r="3"/><circle class="k" cx="130" cy="120" r="3"/><circle class="k" cx="180" cy="70" r="3"/><circle class="k" cx="120" cy="25" r="3"/><circle class="k" cx="40" cy="50" r="3"/><path class="fh" d="M80 116 L90 120 L80 124Z"/><text x="70" y="88">terreno</text><text x="200" y="136" text-anchor="end">GPS en cada vértice</text>`,
- arc:`<path class="g" d="M20 120 H200"/><path class="s" style="stroke-width:9" d="M50 120 A60 60 0 0 1 60 88"/><path class="s" style="stroke-width:3" d="M60 88 A60 60 0 0 1 160 88"/><path class="s" style="stroke-width:9" d="M160 88 A60 60 0 0 1 170 120"/><text x="62" y="134">más grueso en las bases</text><text x="92" y="52">delgado arriba</text>`
+ grav:`<path class="g" d="M8 130 H212"/><rect class="k" x="44" y="24" width="12" height="106"/><path class="w" d="M66 26 V128"/><path class="a" d="M66 26 C150 30 150 54 86 58 C22 62 34 86 104 90 C168 94 156 122 70 128"/><path class="ah" d="M98 89 l-8 -4 l0 8z"/><circle class="k" cx="66" cy="19" r="6"/><text x="74" y="16">A (niño)</text><text x="54" y="140">B</text><text x="150" y="18">tobogán</text><text x="70" y="116" class="sm">caída</text><path class="d" d="M204 26 V128 M199 26 H209 M199 128 H209"/><text x="200" y="62" text-anchor="end">h = 3 m</text><path class="f" d="M172 92 V116"/><path class="fh" d="M166 112 L172 124 L178 112Z"/><text x="178" y="106">mg</text>`,
+ res:`<circle class="lp3" cx="26" cy="108" r="4"/><text x="8" y="128">O: anclaje</text><path class="s" d="M26 108 l9 -7 l9 14 l9 -14 l9 14 l9 -14 l9 14 l9 -14 l9 14 l9 -14 l9 14 l9 -14 l9 7"/><circle class="k" cx="150" cy="108" r="7"/><text x="160" y="124">A</text><path class="w" d="M150 100 C172 70 128 40 76 38"/><path class="ah" d="M78 38 l8 -4 l0 8z"/><circle class="k" cx="70" cy="38" r="6"/><text x="56" y="30">B</text><path class="f" d="M70 45 L57 70"/><path class="fh" d="M54 76 L61.5 69.6 L52.8 66.2Z"/><text x="62" y="80">F = −k r</text><text x="120" y="60" class="sm">la mano lleva</text><text x="120" y="71" class="sm">la piedra</text>`,
+ sat:`<circle class="e2" cx="48" cy="106" r="28"/><text x="48" y="110" text-anchor="middle">Tierra</text><path class="w" d="M136 106 A88 88 0 0 0 48 18"/><text x="140" y="38" class="sm">órbita r = 3R</text><path class="a" d="M76 106 C112 102 120 46 54 20"/><path class="ah" d="M60 22 l9 0 l-4 7z"/><rect class="k" x="42" y="13" width="10" height="7"/><path class="s" d="M34 16 H42 M52 16 H60"/><text x="66" y="14">B: satélite</text><text x="78" y="122">A</text><path class="f" d="M112 72 L94 82"/><path class="fh" d="M88 85 L95 78 L98 86Z"/><path class="f" d="M140 106 L118 106"/><path class="fh" d="M112 106 L120 101 L120 111Z"/><text x="150" y="96" class="sm">F apunta</text><text x="150" y="107" class="sm">al centro</text>`,
+ rem:`<path class="w" d="M70 70 m-24 0 a24 24 0 1 0 48 0 a24 24 0 1 0 -48 0"/><path class="w" d="M70 70 m-50 0 a50 50 0 1 0 100 0 a50 50 0 1 0 -100 0"/><path class="fh" d="M62 46 L72 41 L72 51Z"/><path class="fh" d="M62 20 L72 15 L72 25Z"/><path class="fh" d="M120 64 L115 74 L125 74Z"/><text x="70" y="74" text-anchor="middle" class="sm">remolino</text><rect class="k" x="140" y="56" width="44" height="22"/><text x="162" y="71" text-anchor="middle" class="sm">muelle</text><rect class="a" x="132" y="48" width="60" height="38" rx="5" style="fill:none"/><path class="ah" d="M168 86 l-8 -4 l0 8z"/><path class="k" d="M150 92 l14 0 l-3 6 l-8 0z"/><text x="132" y="112" class="sm">el bote da la vuelta</text><text x="150" y="134" class="sm" text-anchor="middle">Agua: F = (−y, x)</text>`,
+ cic:`<text x="8" y="12" class="sm">N ↑</text><path class="f" d="M30 22 H90"/><path class="fh" d="M90 17 L100 22 L90 27Z"/><path class="f" d="M120 22 H180"/><path class="fh" d="M180 17 L190 22 L180 27Z"/><text x="196" y="26" class="sm">fuerte</text><path class="f" d="M40 132 H62"/><path class="fh" d="M62 127 L72 132 L62 137Z"/><path class="f" d="M130 132 H152"/><path class="fh" d="M152 127 L162 132 L152 137Z"/><text x="168" y="136" class="sm">suave</text><ellipse class="a" cx="110" cy="77" rx="78" ry="38"/><path class="ah" d="M104 39 l10 -5 l0 10z"/><path class="ah" d="M116 115 l-10 -5 l0 10z"/><circle class="k" cx="148" cy="44" r="5"/><text x="110" y="64" text-anchor="middle" class="sm">norte: contra el viento fuerte</text><text x="110" y="98" text-anchor="middle" class="sm">sur: a favor del viento suave</text><text x="110" y="81" text-anchor="middle" class="sm">(vuelta antihoraria)</text>`,
+ vor:`<path class="w" d="M66 66 m-26 0 a26 26 0 1 0 52 0 a26 26 0 1 0 -52 0"/><path class="w" d="M66 66 m-52 0 a52 52 0 1 0 104 0 a52 52 0 1 0 -104 0"/><path class="fh" d="M58 40 L68 35 L68 45Z"/><path class="fh" d="M58 14 L68 9 L68 19Z"/><circle class="k" cx="66" cy="66" r="7"/><circle class="lp3" cx="66" cy="66" r="2.5"/><text x="66" y="88" text-anchor="middle" class="sm">alambre</text><path class="a" d="M182 66 m-22 0 a22 22 0 1 0 44 0 a22 22 0 1 0 -44 0"/><text x="66" y="134" text-anchor="middle" class="sm">rodea el alambre: 2π</text><text x="182" y="106" text-anchor="middle" class="sm">no lo rodea: 0</text>`,
+ ter:`<path class="e" d="M30 118 L130 118 L180 70 L120 26 L40 50Z"/><path class="ah" d="M86 118 l-8 -4 l0 8z"/><path class="ah" d="M155 94 l-8 -4 l0 8z" transform="rotate(-43.8 155 94)"/><path class="ah" d="M150 48 l-8 -4 l0 8z" transform="rotate(-143.7 150 48)"/><path class="ah" d="M80 38 l-8 -4 l0 8z" transform="rotate(163.3 80 38)"/><path class="ah" d="M35 84 l-8 -4 l0 8z" transform="rotate(98.4 35 84)"/><circle class="k" cx="30" cy="118" r="3.5"/><circle class="k" cx="130" cy="118" r="3.5"/><circle class="k" cx="180" cy="70" r="3.5"/><circle class="k" cx="120" cy="26" r="3.5"/><circle class="k" cx="40" cy="50" r="3.5"/><text x="20" y="132" class="sm">V₁</text><text x="128" y="132" class="sm">V₂</text><text x="186" y="74" class="sm">V₃</text><text x="122" y="20" class="sm">V₄</text><text x="24" y="46" class="sm">V₅</text><text x="100" y="76" text-anchor="middle">terreno</text><text x="100" y="90" text-anchor="middle" class="sm">área = ½ ∮ (x dy − y dx)</text>`,
+ arc:`<path class="g" d="M8 122 H212"/><path class="s" style="stroke-width:10" d="M50 122 A60 60 0 0 1 58 92"/><path class="s" style="stroke-width:6" d="M58 92 A60 60 0 0 1 80 70"/><path class="s" style="stroke-width:3" d="M80 70 A60 60 0 0 1 140 70"/><path class="s" style="stroke-width:6" d="M140 70 A60 60 0 0 1 162 92"/><path class="s" style="stroke-width:10" d="M162 92 A60 60 0 0 1 170 122"/><text x="110" y="54" text-anchor="middle" class="sm">arriba: δ = 1 kg/m</text><text x="18" y="112" class="sm">δ = 3</text><text x="176" y="112" class="sm">δ = 3</text><circle class="lp3" cx="110" cy="90" r="4"/><path class="d" d="M110 94 V122"/><text x="116" y="108" class="sm">ȳ ≈ 1.05 m</text><text x="110" y="136" text-anchor="middle" class="sm">radio 2 m · la barra es más gruesa abajo</text>`
 };
 const AP_NEW=[
 {id:'ap-res',grp:'Aplicaciones: trabajo y energía',btn:'A2',sm:'Estirar una honda',kind:'v',dim:2,bb:[-0.25,0.85,-0.25,0.75],
@@ -3471,7 +3465,7 @@ const AP_NEW=[
  <p><b>c)</b> La energía elástica es \(U=-f=\tfrac k2r^2\). \(U(B)-U(A)=5-1.8=3.2\ \text{J}\): es el trabajo que hizo usted (lo contrario del de la goma).</p>
  <p class="ans"><b>Resultados:</b> a) \(-3.2\ \text{J}\) por cualquier camino; b) \(0\); c) \(3.2\ \text{J}\).</p>`},
 {id:'ap-sat',grp:'Aplicaciones: trabajo y energía',btn:'A3',sm:'Subir un satélite',kind:'v',dim:2,bb:[-1.4,3.6,-1.3,3.4],
- F:(x,y)=>{const q=(x*x+y*y)**1.5;return [-x/q,-y/q];},pot:(x,y)=>1/sq(x*x+y*y),dom:(x,y)=>x*x+y*y>=0.98,
+ F:(x,y)=>{const q=(x*x+y*y)**1.5;return [-x/q,-y/q];},pot:(x,y)=>1/sq(x*x+y*y),dom:(x,y)=>x*x+y*y>=0.98,hideO:true,levels:[1/1.5,1/2,1/2.5,1/3,1/3.5,1/4],
  decoB:(P,g)=>{g.save();g.beginPath();g.arc(P.X(0),P.Y(0),P.X(1)-P.X(0),0,7);g.fillStyle=rgba(tok('--im'),0.22);g.fill();g.strokeStyle=tok('--im');g.lineWidth=1.5;g.stroke();g.restore();P.label('Tierra',0,-0.45,'c',tok('--im'));},
  paths:[{n:'Espiral (el cohete sube mientras gira)',exact:-2/3,pcs:[{r:t=>{const rr=1+2*t,th=PI*t/2;return [rr*cos(th),rr*sin(th)];},a:0,b:1,tex:R`r(t)=1+2t,\ \ \theta(t)=\tfrac{\pi}{2}t,\quad0\le t\le1`}]},
         {n:'Subir y luego girar en órbita',exact:-2/3,pcs:[lnSeg([1,0],[3,0],R`C_1:\ (1,0)\to(3,0)\ \text{(radial)}`),{r:t=>[3*cos(t),3*sin(t)],a:0,b:PI/2,tex:R`C_2:\ (3\cos t,\ 3\operatorname{sen}t),\ 0\le t\le\tfrac{\pi}{2}`}]},
@@ -3545,7 +3539,7 @@ Object.assign(EXTRA,{
  [R`<b>Lo que no cuesta energía.</b> Girar a altura constante no cuesta trabajo contra la gravedad: el movimiento es perpendicular a la fuerza. Por eso los satélites en órbita circular no gastan combustible.`,R`<b>Lo que sí cuesta.</b> Subir. Los tres caminos piden lo mismo, \(\frac23\frac{GMm}{R}\approx4.17\times10^{10}\) J (unas 10 toneladas de TNT por tonelada de satélite); en la práctica cuesta más por el roce del aire y por la energía cinética de la órbita.`,R`<b>Agujero en el dominio.</b> El campo no está definido en \(r=0\), pero tiene potencial en todo su dominio: es conservativo igual. La circulación por una órbita cerrada es 0.`,R`<b>Lectura con Green.</b> \(\operatorname{rot}F=0\) fuera del origen; como existe \(f\), toda curva cerrada da 0, aunque rodee la Tierra.`],
  [R`¿Cuánto trabajo hace la gravedad si el satélite baja de \(r=3\) a \(r=2\)?`,R`Calcule la rapidez de escape de la Luna (\(GM=4.9\times10^{12}\), \(R=1.74\times10^6\) m).`,R`¿Por qué el resultado no depende de la masa del cohete en «unidades \(GMm/R\)», pero sí en joules?`]],
 'ap-cic':[[R`<b>Trabajo de una fuerza</b> a lo largo de una curva cerrada (circulación).`,R`<b>Teorema de Green</b> con rotacional constante.`,R`<b>Orientación:</b> invertir el sentido cambia el signo.`],
- [R`<b>La intuición.</b> Con viento uniforme, en una vuelta lo que el viento ayuda en un tramo lo quita en el opuesto: trabajo 0 (campo conservativo). Si el viento es más fuerte en un lado, ya no se compensa.`,R`<b>Green lo dice en una línea.</b> El rotacional \(-0.1\) mide cuánto «más fuerte arriba» es el viento. Multiplicado por el área de la pista da el trabajo de una vuelta: \(\mp565\) J.`,R`<b>No conservativo.</b> El trabajo depende del sentido y del camino. Un campo de fuerzas con rotación entrega o quita energía en cada vuelta: así funcionan las turbinas y los molinos.`,R`<b>En 3D.</b> El rotacional es una meseta negativa de altura \(-0.1\) sobre la pista: su volumen (negativo) es el trabajo de la vuelta antihoraria.`],
+ [R`<b>La intuición.</b> Con viento uniforme, en una vuelta lo que el viento ayuda en un tramo lo quita en el opuesto: trabajo 0 (campo conservativo). Si el viento es más fuerte en un lado, ya no se compensa.`,R`<b>Green lo dice en una línea.</b> El rotacional \(-0.1\) mide cuánto «más fuerte arriba» es el viento. Multiplicado por el área de la pista da el trabajo de una vuelta: \(\mp565\) J.`,R`<b>No conservativo.</b> El trabajo depende del sentido y del camino. Un campo de fuerzas con rotación entrega o quita energía en cada vuelta: así funcionan las turbinas y los molinos.`,R`<b>En la figura.</b> La región es naranja y las ruedas giran en sentido horario: el viento, más fuerte arriba que abajo, hace girar una rueda en el sentido de las agujas del reloj. Una vuelta antihoraria va contra esa rotación y pierde energía.`],
  [R`¿Cuánto trabajo hace el viento en una vuelta si la pista es el doble de ancha (\(b=60\))?`,R`Si el viento fuera \(F=(6+0.1y,\ 0.05x)\), ¿cuánto daría la vuelta antihoraria?`,R`¿Qué potencia media extra aporta el viento si cada vuelta horaria dura 60 s?`]],
 'ap-ter':[[R`<b>Green para áreas:</b> si \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=1\), entonces \(\oint_CP\,dx+Q\,dy=\text{Área}(D)\). Sirven \((0,x)\), \((-y,0)\) o \(\frac12(-y,x)\).`,R`<b>Curva poligonal:</b> la integral sobre el borde es la suma de las integrales sobre cada lado.`],
  [R`<b>De una integral doble a una suma de vértices.</b> Para medir el área no hace falta saber nada del interior del terreno: basta con las coordenadas del borde. Es la idea de Green: el interior queda determinado por la frontera.`,R`<b>La fórmula del cordón de zapato</b> (shoelace) que usan los GPS y los programas de mapas es Green aplicado a un polígono.`,R`<b>Aportes de cada lado.</b> Los lados \(V_1V_2\) y \(V_5V_1\) aportan 0 porque están sobre rectas que pasan por el origen (\(x\,dy-y\,dx=0\) allí). Si se mueve el origen, los aportes cambian, pero el total no.`],
@@ -3557,7 +3551,7 @@ Object.assign(EXTRA,{
 LN_ITEMS.push(...AP_NEW);
 {const ORD=['ap-grav','ap-res','ap-sat','ap-rem','ap-cic','ap-vor','ap-ter','ap-arc'],ap=ORD.map(id=>LN_ITEMS.find(x=>x.id===id));for(let i=LN_ITEMS.length-1;i>=0;i--)if(LN_ITEMS[i].id.startsWith('ap-'))LN_ITEMS.splice(i,1);LN_ITEMS.push(...ap);}
 Object.assign(lnBy('ap-grav'),{grp:'Aplicaciones: trabajo y energía',extra:appBox(SC.grav,'Un niño baja desde lo alto de una torre por tres caminos: cayendo vertical (en un arnés), por un tobogán de una vuelta o por uno de dos vueltas.','el peso, \\(F=(0,0,-mg)\\): flechas iguales, todas hacia abajo.','cada uno de los tres caminos de A (arriba) a B (abajo).','cambie de trayectoria: la curva es azul en todas partes (bajar siempre va a favor del peso), y el gráfico del integrando es el mismo en las tres. El trabajo solo depende de la altura bajada.')});
-Object.assign(lnBy('ap-rem'),{grp:'Aplicaciones: circulación y Green',btn:'A4',title:'Aplicación A4 · El trabajo de la corriente en una vuelta',extra:appBox(SC.rem,'Un bote rodea un muelle o una boya dentro de un remolino. El agua lo empuja girando en sentido antihorario.','\\(F=(-y,x)\\): flechas que giran alrededor del origen, más largas lejos de él.','el borde del muelle o de la boya, en uno u otro sentido.','en sentido antihorario, los lados sobre los ejes son grises (allí la corriente es perpendicular al muelle y no aporta) y los otros dos son azules (la corriente ayuda); en sentido horario esos lados se vuelven naranjas. En la boya, toda la curva es azul. Las ruedas de la región giran todas igual (rotacional 2), y el trabajo es 2 × área. Active la vista 3D: es una meseta.')});
+Object.assign(lnBy('ap-rem'),{grp:'Aplicaciones: circulación y Green',btn:'A4',title:'Aplicación A4 · El trabajo de la corriente en una vuelta',extra:appBox(SC.rem,'Un bote rodea un muelle o una boya dentro de un remolino. El agua lo empuja girando en sentido antihorario.','\\(F=(-y,x)\\): flechas que giran alrededor del origen, más largas lejos de él.','el borde del muelle o de la boya, en uno u otro sentido.','en sentido antihorario, los lados sobre los ejes son grises (allí la corriente es perpendicular al muelle y no aporta) y los otros dos son azules (la corriente ayuda); en sentido horario esos lados se vuelven naranjas. En la boya, toda la curva es azul. Las ruedas de la región giran todas igual (rotacional 2), y el trabajo es 2 × área.')});
 Object.assign(lnBy('ap-vor'),{grp:'Aplicaciones: circulación y Green',btn:'A6',title:'Aplicación A6 · Campo magnético de un alambre: una región con agujero',extra:appBox(SC.vor,'Por un alambre recto, perpendicular al plano, circula corriente. A su alrededor aparece un campo magnético que «da vueltas» alrededor del alambre.','\\(F=\\frac{(-y,x)}{x^2+y^2}\\): flechas tangentes a circunferencias, más cortas lejos del alambre. No está definido en el alambre (el origen).','una circunferencia o una elipse que rodean el alambre, o una circunferencia que no lo rodea.','alrededor del alambre la curva es toda azul y el total es \\(2\\pi\\) (cambie entre circunferencia y elipse: no varía). En la curva que no lo rodea hay tramos azules y naranjas que se cancelan: 0.')});
 /* ---------- ¿Qué suma una integral de línea? (gráfico genérico) ---------- */
 const LD={m:'s',n:8,i:3,rev:false};
@@ -3635,7 +3629,7 @@ function lnArrow(g,x0,y0,x1,y1,col,w,hs){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx
   g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*hs-uy*hs*0.45,y1-uy*hs+ux*hs*0.45);g.lineTo(x1-ux*hs+uy*hs*0.45,y1-uy*hs-ux*hs*0.45);g.closePath();g.fill();}
 const lnV=v=>'('+v.map(fmtS).join(', ')+')';
 function lnSamp(pc,N){const o=[];for(let i=0;i<=N;i++)o.push(pc.r(pc.a+(pc.b-pc.a)*i/N));return o;}
-function lnIs3(it){return it.view==='3d'||it.dim===3||(!!it.curl&&LN.v3);}
+function lnIs3(it){return it.view==='3d'||it.dim===3;}
 const lnInD=it=>it.paths[LN.pi].inD||it.inD,lnGreen=it=>{const p=it.paths[LN.pi];return p.green!=null?p.green:it.green;};
 
 /* ---------- vista 2D ---------- */
@@ -3645,7 +3639,8 @@ function lnContours(P,it){
   for(let j=0;j<=ny;j++){const row=[];for(let i=0;i<=nx;i++){let v=it.pot(X(i),Y(j),0);if(it.dom&&!it.dom(X(i),Y(j),0))v=NaN;row.push(v);if(isFinite(v))vals.push(v);}V.push(row);}
   if(!vals.length)return;vals.sort((a,b)=>a-b);const q=p=>vals[Math.floor(p*(vals.length-1))],lo=q(0.03),hi=q(0.97);
   g.save();g.strokeStyle=tok('--muted');g.globalAlpha=0.55;g.lineWidth=1;
-  for(let L=1;L<=13;L++){const c=lo+(hi-lo)*L/14;g.beginPath();
+  const LV=it.levels||Array.from({length:13},(_,j)=>lo+(hi-lo)*(j+1)/14);
+  for(const c of LV){g.beginPath();
     for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=V[j][i],b=V[j][i+1],d=V[j+1][i],e=V[j+1][i+1];if(!(isFinite(a)&&isFinite(b)&&isFinite(d)&&isFinite(e)))continue;
       const pts=[],ed=(v1,v2,x1,y1,x2,y2)=>{if((v1-c)*(v2-c)<0){const s=(c-v1)/(v2-v1);pts.push([x1+(x2-x1)*s,y1+(y2-y1)*s]);}};
       ed(a,b,X(i),Y(j),X(i+1),Y(j));ed(b,e,X(i+1),Y(j),X(i+1),Y(j+1));ed(e,d,X(i+1),Y(j+1),X(i),Y(j+1));ed(d,a,X(i),Y(j+1),X(i),Y(j));
@@ -3665,28 +3660,17 @@ function lnWheels(P,it,mx){if(!mx)return;const g=P.g,inD=lnInD(it),n=9,dx=(P.x1-
     g.beginPath();if(c>0)g.arc(X,Y,rr,-a0,-a1,true);else g.arc(X,Y,rr,a0,a1,false);g.stroke();
     const ae=c>0?-a1:a1,ex2=X+rr*cos(ae),ey2=Y+rr*sin(ae),tx=c>0?sin(ae):-sin(ae),ty=c>0?-cos(ae):cos(ae),h=Math.max(4,rr*0.55);
     g.beginPath();g.moveTo(ex2+tx*h*0.6,ey2+ty*h*0.6);g.lineTo(ex2-tx*h*0.4-ty*h*0.45,ey2-ty*h*0.4+tx*h*0.45);g.lineTo(ex2-tx*h*0.4+ty*h*0.45,ey2-ty*h*0.4-tx*h*0.45);g.closePath();g.fill();g.restore();}}
-function lnCurl3(V,it,L){const inD=lnInD(it),b=it.bb,n=90,hx=(b[1]-b[0])/n,hy=(b[3]-b[2])/n;let mx=0;const H=[];
-  for(let j=0;j<=n;j++){const row=[];for(let i=0;i<=n;i++){const x=b[0]+hx*i,y=b[2]+hy*j,v=inD(x,y)?it.curl(x,y):null;if(v!=null)mx=Math.max(mx,abs(v));row.push(v);}H.push(row);}
-  const k=mx?0.4*L/mx:0;LN.ck=Number((k||1).toPrecision(2));const kk=k?LN.ck:0;let z0=0,z1=0;
-  const pos=[],col=[],c0=new THREE.Color(tok('--panel')),ca=new THREE.Color(tok('--accent')),cn=new THREE.Color(tok('--num'));
-  const push=(x,y,v)=>{const z=v*kk;z0=Math.min(z0,z);z1=Math.max(z1,z);pos.push(x,y,z);const c=c0.clone().lerp(v>=0?ca:cn,0.35+0.65*(mx?abs(v)/mx:0));col.push(c.r,c.g,c.b);};
-  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=H[j][i],bq=H[j][i+1],c=H[j+1][i],d=H[j+1][i+1];if(a==null||bq==null||c==null||d==null)continue;const X=b[0]+hx*i,Y=b[2]+hy*j;
-    push(X,Y,a);push(X+hx,Y,bq);push(X+hx,Y+hy,d);push(X,Y,a);push(X+hx,Y+hy,d);push(X,Y+hy,c);}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();
-  V.root.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:0.8,depthWrite:false})));
-  const ink=new THREE.Color(tok('--ink')),path=it.paths[LN.pi],posts=[];path.pcs.forEach(pc=>lnSamp(pc,24).forEach(p=>{const v=it.curl(p[0],p[1]);posts.push(p[0],p[1],0,p[0],p[1],v*kk);}));
-  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(posts,3));V.root.add(new THREE.LineSegments(pg,new THREE.LineBasicMaterial({color:ink,transparent:true,opacity:0.35})));
-  LN.cz=[z0,z1];}
 function lnDraw(){
   const it=LN.it;if(!it||lnIs3(it))return;const cv=$('#lnc'),P=plane(cv,it.bb,{equal:true,minH:300,maxH:470});if(!P)return;LN.P2=P;const g=P.g;
   P.axes('x','y');P.clip();
   if(it.curl){const st=4;let mx=0;const cells=[];
     for(let px=P.pad.l;px<P.W-P.pad.r;px+=st)for(let py=P.pad.t;py<P.H-P.pad.b;py+=st){const x=P.ix(px+st/2),y=P.iy(py+st/2);if(!lnInD(it)(x,y))continue;const c=it.curl(x,y);mx=Math.max(mx,abs(c));cells.push([px,py,c]);}
-    const ca=tok('--accent'),cn=tok('--num');cells.forEach(([px,py,c])=>{g.fillStyle=rgba(c>=0?ca:cn,0.08+0.3*(mx?abs(c)/mx:0.5));g.fillRect(px,py,st,st);});lnWheels(P,it,mx);}
+    const ca=tok('--accent'),cn=tok('--num');cells.forEach(([px,py,c])=>{g.fillStyle=rgba(c>=0?ca:cn,0.05+0.17*(mx?abs(c)/mx:0.5));g.fillRect(px,py,st,st);});LN.cmx=mx;}
   if(it.decoB)it.decoB(P,g);
   if(it.pot)lnContours(P,it);
   lnField(P,it);
-  if(it.dom){g.save();g.beginPath();g.arc(P.X(0),P.Y(0),5,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--ink');g.lineWidth=1.4;g.stroke();g.restore();}
+  if(it.curl)lnWheels(P,it,LN.cmx);
+  if(it.dom&&!it.hideO){g.save();g.beginPath();g.arc(P.X(0),P.Y(0),5,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--ink');g.lineWidth=1.4;g.stroke();g.restore();}
   it.paths.forEach((pa,i)=>{if(i!==LN.pi)lnStroke(P,pa,tok('--muted'),1.4,[6,5]);});
   const path=it.paths[LN.pi],acc=tok('--accent');
   const D=lnTable(it,LN.pi),r=lnRow();
@@ -3732,13 +3716,11 @@ function ln3Build(){
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
     V.root.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true})));}
   else path.pcs.forEach(pc=>V.root.add(line3(lnSamp(pc,300).map(lnP3),acc,1)));
-  if(it.curl&&LN.v3)lnCurl3(V,it,L);
   if(it.kind==='v'){let mx=0;const S=[];it.paths.forEach((pa,i)=>{if(i!==LN.pi)return;pa.pcs.forEach(pc=>{for(let j=0;j<=10;j++){const p=lnP3(pc.r(pc.a+(pc.b-pc.a)*j/10)),F=lnP3(it.F(...p));if(F.every(isFinite)){S.push([p,F]);mx=Math.max(mx,lnN(F));}}});});
     LN.fs3=0.16*L/(mx||1);S.forEach(([p,F])=>lnArrow3(V.root,p,F.map(v=>v*LN.fs3),mut,L));}
   const A=lnP3(path.pcs[0].r(path.pcs[0].a)),pl=path.pcs[path.pcs.length-1],B=lnP3(pl.r(pl.b));
   [[A,'A'],[B,'B']].forEach(([p,l])=>{const s=label3(l,tok('--ink'),L*0.08);s.position.set(p[0],p[1],p[2]+L*0.06);V.root.add(s);const d=new THREE.Mesh(new THREE.SphereGeometry(L*0.012,12,10),new THREE.MeshBasicMaterial({color:new THREE.Color(tok('--ink'))}));d.position.set(...p);V.root.add(d);});
-  if(it.curl&&LN.v3){bb[4]=Math.min(bb[4],LN.cz[0]);bb[5]=Math.max(bb[5],LN.cz[1]);}
-  axes3(V,bb,['x','y',it.curl&&LN.v3?'rot F':'z']);frame3(V,bb,it.cam?new THREE.Vector3(...it.cam):new THREE.Vector3(1.5,-1.9,1.1),2.9);
+  axes3(V,bb,['x','y','z']);frame3(V,bb,it.cam?new THREE.Vector3(...it.cam):new THREE.Vector3(1.5,-1.9,1.1),2.9);
   ln3Dyn();
 }
 function ln3Dyn(){
@@ -3790,9 +3772,8 @@ function lnLegend(){const it=LN.it,three=lnIs3(it);
     (it.curl?'<span><span class="sw pos" style="opacity:.6"></span>región D: ∂Q/∂x − ∂P/∂y &gt; 0</span><span><span class="sw neg" style="opacity:.6"></span>&lt; 0</span>':'')+
     (it.fence?'<span><span class="sw pos" style="opacity:.5"></span>valla de altura '+it.ftex.replace('^2','²')+' (escala vertical ×'+numF(LN.fk)+'); su área es la integral</span>':'')+
     (it.kind==='s'&&!it.fence?'<span>color de la curva: valor de f (más intenso = mayor)</span>':'')+
-    (it.dom?'<span>○ origen, fuera del dominio</span>':'');
-  if(it.curl&&LN.v3)$('#lnleg').innerHTML+='<span><span class="sw pos" style="opacity:.7"></span>superficie z = ∂Q/∂x − ∂P/∂y sobre D (escala ×'+numF(LN.ck)+'): su volumen con signo es la circulación</span>';
-  else if(it.curl)$('#lnleg').innerHTML+='<span>↻ ruedas: sentido y tamaño de la rotación local</span>';
+    (it.dom&&!it.hideO?'<span>○ origen, fuera del dominio</span>':'');
+  if(it.curl)$('#lnleg').innerHTML+='<span>↻ ruedas: sentido y tamaño de la rotación local</span>';
   $('#lnhint').textContent=three?'Arrastre para girar, rueda para acercar':'Haga clic sobre la curva para mover el punto';}
 function lnView(){
   const it=LN.it,three=lnIs3(it);$('#lnbox2').hidden=three;$('#ln3d').hidden=!three;
@@ -3800,7 +3781,6 @@ function lnView(){
 function lnSet(u){LN.u=clamp(u,0,1);$('#lns').value=Math.round(LN.u*1000);if(lnIs3(LN.it))ln3Dyn();else lnDraw();lnChart();lnRead();}
 function lnStop(){if(LN.stop){LN.stop();LN.stop=null;}const b=$('#lnplay');if(b)b.textContent='Recorrer';}
 function lnSelect(id){const it=lnBy(id);if(!it)return;lnStop();LN.it=it;LN.pi=0;LN.u=0.35;$('#lns').value=350;markBar($('#lnbar'),id);renderWorked($('#lnworked'),it);
-  LN.v3=false;const vt=$('#lnvt');vt.hidden=!it.curl;vt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='0'));
   const c=$('#lnctl');if(it.paths.length>1){c.hidden=false;c.innerHTML='<div class="field"><label for="lnpath">Trayectoria</label><select id="lnpath">'+it.paths.map((p,i)=>'<option value="'+i+'">'+p.n+'</option>').join('')+'</select></div>';
     $('#lnpath').addEventListener('change',e=>{LN.pi=+e.target.value;lnForm();lnView();});}else{c.hidden=true;c.innerHTML='';}
   lnForm();lnView();}
@@ -3826,7 +3806,6 @@ $('#itplay').addEventListener('click',itPlay);
 $('#trs').addEventListener('input',e=>trSetS(e.target.value/1000));
 $('#trplay').addEventListener('click',()=>{if(TR.stop){TR.stop();TR.stop=null;$('#trplay').textContent='Barrer';return;}$('#trplay').textContent='Detener';TR.stop=animate(4500,u=>trSetS(u),()=>{TR.stop=null;$('#trplay').textContent='Barrer';});});
 $('#lns').addEventListener('input',e=>{lnStop();lnSet(e.target.value/1000);});
-$('#lnvt').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{LN.v3=b.dataset.v==='1';$('#lnvt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));lnView();}));
 $('#lnplay').addEventListener('click',()=>{if(LN.stop){lnStop();return;}$('#lnplay').textContent='Detener';const u0=LN.u>=0.999?0:LN.u;LN.stop=animate(6000*(1-u0)+300,u=>lnSet(u0+(1-u0)*u),()=>{LN.stop=null;$('#lnplay').textContent='Recorrer';});});
 ['pointerdown','pointermove'].forEach(tp=>{
   $('#lna').addEventListener(tp,ev=>{if(tp==='pointermove'&&!(ev.buttons&1))return;const P=LN.PA;if(!P||!LN.it)return;const r=$('#lna').getBoundingClientRect(),D=lnTable(LN.it,LN.pi);lnStop();lnSet(P.ix(ev.clientX-r.left)/D.T);});
