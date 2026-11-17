@@ -335,6 +335,14 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .appsc .k{fill:var(--accent-weak)}.appsc .e{fill:var(--accent-weak);stroke:var(--accent)}.appsc .e2{fill:rgba(31,138,90,.18);stroke:var(--im)}
 .appsc .w{stroke:var(--accent);stroke-dasharray:6 4}.appsc .f{stroke:var(--im);stroke-width:2.4}.appsc .fh{fill:var(--im);stroke:none}
 .appsc .lp3{fill:var(--ink);stroke:none}.appsc text{fill:var(--ink);stroke:none;font:500 11px var(--body)}.appsc text.sm{font-size:9.5px;fill:var(--muted)}
+.ptsec,.rtsec{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
+.ptsteps{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:5px;font-size:14px}
+.ptsec mjx-container,.rtsec mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+#ptc,#rtc{cursor:grab}
+.grsvg{max-width:360px}
+.appsc .cw path{fill:none;stroke:var(--accent);stroke-width:1.6}
+.appsc .ng{stroke:var(--num);stroke-width:2.4}
+.appsc .nh{fill:var(--num);stroke:none}
 .ldef{margin-bottom:16px;display:flex;flex-direction:column;gap:14px}
 .ldcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px 16px}
 .ldcols>div{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
@@ -886,6 +894,90 @@ html.pres .presbar{display:flex}
     <div><h3>Integral de línea</h3><p>\[ \int_C f\,ds=\int_a^b f(\alpha(t))\,\|\alpha'(t)\|\,dt \]\[ \int_C F\cdot d\alpha=\int_a^b F(\alpha(t))\cdot\alpha'(t)\,dt \]</p><p class="hint">La primera no depende del sentido; la segunda cambia de signo si se invierte el recorrido.</p></div>
     <div><h3>Teorema fundamental</h3><p>Si \(F=\nabla f\) en \(D\) y \(C\subset D\) va de \(\alpha(a)\) a \(\alpha(b)\):</p><p>\[ \int_C F\cdot d\alpha=f(\alpha(b))-f(\alpha(a)),\qquad\oint_C F\cdot d\alpha=0. \]</p></div>
     <div><h3>Teorema de Green</h3><p>Si \(C=\partial D\) es simple, cerrada y orientada positivamente, y \(P,Q\in C^1\):</p><p>\[ \oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA. \]</p></div>
+  </section>
+  <section class="panel ptsec" aria-label="Función potencial y campo gradiente">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>Función potencial: el paisaje detrás de un campo gradiente</h2>
+        <p>Piense en \(f(x,y)\) como la <b>altura de un terreno</b>. En cada punto, el gradiente \(\nabla f=(f_x,f_y)\) apunta hacia donde el terreno sube más rápido, y su largo es la pendiente. Un campo <b>gradiente</b> (o conservativo) es uno que se puede escribir así: \(F=\nabla f\). La función \(f\) es su <b>función potencial</b>.</p>
+        <p><b>Encontrar \(f\)</b> es reconstruir el terreno conociendo solo sus pendientes. Es la versión en varias variables de buscar una primitiva: así como \(\int_a^bg'(x)\,dx=g(b)-g(a)\), aquí \(\int_CF\cdot d\alpha=f(B)-f(A)\). El trabajo es el <b>desnivel</b> entre la llegada y la salida, y no importa por dónde se camine.</p>
+        <p class="hint">En física se usa la energía potencial \(U=-f\), de modo que \(F=-\nabla U\): la fuerza empuja hacia donde \(U\) baja (una pelota rueda cerro abajo). El trabajo de la fuerza es \(U(A)-U(B)\), lo que pierde la energía potencial.</p>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="ptsel">Campo</label><select id="ptsel"></select></div>
+        </div>
+        <dl class="kv" id="ptkv"></dl>
+        <div class="region-desc" id="ptread"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3 id="pth">Mapa topográfico de f y el campo F = ∇f</h3><span class="hint">Arrastre A y B</span></div>
+        <div class="canvas-box"><canvas id="ptc" class="chart"></canvas></div>
+        <div class="legend" id="ptleg"></div>
+      </div>
+    </div>
+    <div class="ldcols">
+      <div><h3>Cómo se encuentra \(f\): un ejemplo</h3>
+        <p>\(F=(2xy+1,\ x^2+3y^2)\). Se busca \(f\) con \(f_x=2xy+1\) y \(f_y=x^2+3y^2\).</p>
+        <ol class="ptsteps">
+          <li><b>Prueba rápida:</b> \(\frac{\partial P}{\partial y}=2x=\frac{\partial Q}{\partial x}\). Si no coincidieran, \(f\) no existiría (las derivadas cruzadas de \(f\) deben ser iguales).</li>
+          <li><b>Integrar \(P\) en \(x\)</b> (con \(y\) fija): \(f=x^2y+x+g(y)\). La «constante» puede depender de \(y\).</li>
+          <li><b>Derivar en \(y\) y comparar con \(Q\):</b> \(f_y=x^2+g'(y)=x^2+3y^2\), así que \(g'(y)=3y^2\). Tiene que quedar <i>solo</i> \(y\).</li>
+          <li><b>Integrar:</b> \(g=y^3+C\). Resultado: \(f=x^2y+x+y^3+C\). Comprobación: \(\nabla f=(2xy+1,\ x^2+3y^2)\).</li>
+        </ol></div>
+      <div><h3>Cuándo falla: \(F=(-y,\ x)\)</h3>
+        <ol class="ptsteps">
+          <li>\(\frac{\partial P}{\partial y}=-1\ne1=\frac{\partial Q}{\partial x}\): ya se sabe que no hay \(f\). Veamos por qué falla el procedimiento.</li>
+          <li>Integrar \(P\) en \(x\): \(f=-xy+g(y)\).</li>
+          <li>Comparar: \(f_y=-x+g'(y)\) debe ser \(x\), así que \(g'(y)=2x\). <b>Imposible:</b> \(g\) solo puede depender de \(y\).</li>
+          <li><b>Interpretación:</b> no existe un terreno con esas pendientes. Al dar una vuelta en sentido antihorario siempre se «sube» (la circulación es \(2\pi r^2\ne0\)): sería una escalera de Escher, que vuelve al inicio más arriba.</li>
+        </ol></div>
+    </div>
+  </section>
+
+  <section class="panel rtsec" aria-label="El rotor">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>El rotor (rotacional): cuánto gira un campo en cada punto</h2>
+        <p>En el plano, el rotor de \(F=(P,Q)\) es el número</p>
+        <p>\[ \operatorname{rot}F=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}. \]</p>
+        <p><b>Qué calcula.</b> Es la <b>circulación por unidad de área</b> alrededor de un punto: se toma un círculo pequeño de radio \(r\) centrado en \(p\), se calcula \(\oint F\cdot d\alpha\) en sentido antihorario y se divide por el área \(\pi r^2\). Al achicar el círculo, ese cociente tiende a \(\operatorname{rot}F(p)\):</p>
+        <p>\[ \operatorname{rot}F(p)=\lim_{r\to0}\frac{1}{\pi r^2}\oint_{C_r(p)}F\cdot d\alpha. \]</p>
+        <p><b>Cómo se ve.</b> Si \(F\) es la velocidad de un fluido, una ruedita de paletas puesta en \(p\) gira con velocidad angular \(\tfrac12\operatorname{rot}F(p)\): en sentido antihorario si es positivo y horario si es negativo. Ojo: un campo puede tener flechas paralelas y aun así rotar (el río), o dar vueltas y no rotar localmente (el vórtice del alambre).</p>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="rtsel">Campo</label><select id="rtsel"></select></div>
+          <div class="slider"><label for="rtr">radio r</label><input type="range" id="rtr" min="4" max="120" value="80"><output id="rtrv"></output></div>
+        </div>
+        <dl class="kv" id="rtkv"></dl>
+        <div class="region-desc" id="rtread"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3>Un círculo que se achica alrededor de p</h3><span class="hint">Arrastre el punto p, achique r</span></div>
+        <div class="canvas-box"><canvas id="rtc" class="chart"></canvas></div>
+        <div class="view-head"><h3>Circulación / área en función de r</h3></div>
+        <div class="canvas-box"><canvas id="rtg" class="chart"></canvas></div>
+        <div class="legend"><span><span class="sw pos"></span>∮/(πr²) para cada radio</span><span><span class="sw edge"></span>radio actual</span><span>– – rot F(p): el límite cuando r → 0</span></div>
+      </div>
+    </div>
+    <div class="ldcols">
+      <div><h3>Por qué Green funciona: los bordes interiores se cancelan</h3>
+        <svg class="appsc grsvg" viewBox="0 0 240 150" aria-hidden="true">
+          <rect class="e" x="20" y="20" width="200" height="110"/>
+          <path class="s" d="M70 20 V130 M120 20 V130 M170 20 V130 M20 75 H220"/>
+          <g class="cw"><path d="M38 47 a8 8 0 1 0 14 6"/><path d="M88 47 a8 8 0 1 0 14 6"/><path d="M138 47 a8 8 0 1 0 14 6"/><path d="M188 47 a8 8 0 1 0 14 6"/><path d="M38 102 a8 8 0 1 0 14 6"/><path d="M88 102 a8 8 0 1 0 14 6"/><path d="M138 102 a8 8 0 1 0 14 6"/><path d="M188 102 a8 8 0 1 0 14 6"/></g>
+          <path class="f" d="M116 60 V40"/><path class="fh" d="M112 44 L116 36 L120 44Z"/><path class="ng" d="M124 40 V60"/><path class="nh" d="M120 56 L124 64 L128 56Z"/>
+          <text x="128" y="14" class="sm">se cancelan</text>
+          <path class="a" d="M20 20 H220 V130 H20 Z" style="fill:none"/><path class="ah" d="M120 130 l-8 -4 l0 8z" transform="rotate(0 120 130)"/><path class="ah" d="M112 20 l8 -4 l0 8z"/>
+          <text x="120" y="146" text-anchor="middle" class="sm">solo sobrevive el borde exterior</text>
+        </svg>
+        <p>Parta \(D\) en cuadraditos y recorra cada uno en sentido antihorario. La circulación de cada cuadradito es aproximadamente \(\operatorname{rot}F\cdot\Delta A\). Al sumarlas, cada borde interior se recorre dos veces en sentidos opuestos (flechas verde y naranja) y se cancela. Queda solo el borde de \(D\):</p>
+        <p>\[ \oint_{\partial D}F\cdot d\alpha=\sum\text{(circulación de cada cuadradito)}\approx\sum\operatorname{rot}F\,\Delta A\ \longrightarrow\ \iint_D\operatorname{rot}F\,dA. \]</p></div>
+      <div><h3>Datos clave del rotor</h3>
+        <ul class="aplist">
+          <li><b>Gradientes no rotan:</b> si \(F=\nabla f\), \(\operatorname{rot}F=f_{yx}-f_{xy}=0\) (Schwarz). Un terreno no tiene «remolinos».</li>
+          <li><b>Al revés, con cuidado:</b> si \(\operatorname{rot}F=0\) en una región <i>simplemente conexa</i>, entonces \(F\) es un gradiente. Con agujeros puede fallar (el vórtice).</li>
+          <li><b>Ejemplos:</b> remolino \((-y,x)\): rot = 2 en todo punto. Río \((2-0.4y^2,0)\): rot = 0.8y. Gravedad y resorte: rot = 0. Vórtice \(\frac{(-y,x)}{x^2+y^2}\): rot = 0 fuera del origen.</li>
+          <li><b>En el espacio</b> el rotor es un vector: \(\nabla\times F=\left(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\right)\). Su dirección es el eje de giro y su tercera componente es el rotor del plano. Es la base del teorema de Stokes.</li>
+        </ul></div>
+    </div>
   </section>
   <section class="panel lfield" aria-label="Campo vectorial, campo de fuerza y trabajo">
     <div class="lfgrid">
@@ -6739,6 +6831,74 @@ function lfSetup(){
 }
 function lfMove(x,y){const P=LF.P,cl=(v,a,b)=>Math.max(a,Math.min(b,v));x=cl(x,P.x0+0.1,P.x1-0.1);y=cl(y,P.y0+0.1,P.y1-0.1);
   if(LF.drag==='c')LF.c=[x+LF.off[0],y+LF.off[1]];else if(LF.drag)LF[LF.drag]=[x,y];lfFrame();lfNumbers();}
+/* ---------- Función potencial: paisaje ---------- */
+const PT_EX=[
+ {n:'Cuenco: f = x² + y²',f:(x,y)=>x*x+y*y,F:(x,y)=>[2*x,2*y],ftex:'x² + y²',Ftex:'(2x, 2y)',txt:'El terreno es un cuenco con el fondo en el origen. Las flechas apuntan hacia afuera, cerro arriba, y son más largas donde el cuenco es más empinado.'},
+ {n:'Silla de montar: f = xy',f:(x,y)=>x*y,F:(x,y)=>[y,x],ftex:'xy',Ftex:'(y, x)',txt:'Sube en los cuadrantes I y III y baja en II y IV. Las curvas de nivel son hipérbolas y las flechas las cruzan en ángulo recto.'},
+ {n:'Colinas: f = sen x + cos y',f:(x,y)=>sin(x)+cos(y),F:(x,y)=>[cos(x),-sin(y)],ftex:'sen x + cos y',Ftex:'(cos x, −sen y)',txt:'Un paisaje de cerros y valles. Las flechas convergen en las cumbres (máximos de f) y salen de los fondos de los valles.'},
+ {n:'Rampa (gravedad): f = −y',f:(x,y)=>-y,F:(x,y)=>[0,-1],ftex:'−y',Ftex:'(0, −1)',txt:'Un plano inclinado que sube hacia abajo en la figura (f = −y). Es el peso: F = ∇f apunta hacia abajo, y la energía potencial es U = −f = y (más alto, más energía).'},
+ {n:'Remolino F = (−y, x): no tiene potencial',f:null,F:(x,y)=>[-y,x],Ftex:'(−y, x)',txt:'No existe un terreno con estas pendientes: P_y = −1 y Q_x = 1 no coinciden. Si lo hubiera, dar una vuelta completa debería volver a la misma altura, pero aquí la circulación es 2πr² ≠ 0. Por eso no se dibujan curvas de nivel ni se puede hablar de desnivel.'}
+];
+const PT={e:PT_EX[0],A:[-1.6,-1.1],B:[1.5,1.2],drag:null,P:null};
+function ptDraw(){
+  const cv=$('#ptc'),P=plane(cv,[-2.6,2.6,-2,2],{equal:true,minH:280,maxH:420});if(!P)return;PT.P=P;const g=P.g,e=PT.e,acc=tok('--accent');
+  P.axes('x','y');P.clip();
+  if(e.f){let lo=1e9,hi=-1e9;const st=5,cells=[];for(let px=P.pad.l;px<P.W-P.pad.r;px+=st)for(let py=P.pad.t;py<P.H-P.pad.b;py+=st){const v=e.f(P.ix(px+st/2),P.iy(py+st/2));lo=Math.min(lo,v);hi=Math.max(hi,v);cells.push([px,py,v]);}
+    cells.forEach(([px,py,v])=>{g.fillStyle=rgba(acc,0.04+0.42*(v-lo)/((hi-lo)||1));g.fillRect(px,py,st,st);});
+    lnContours(P,{pot:(x,y)=>e.f(x,y),levels:Array.from({length:11},(_,j)=>lo+(hi-lo)*(j+0.5)/11)});}
+  lnField(P,{F:(x,y)=>e.F(x,y)});
+  if(e.f){[[PT.A,'A'],[PT.B,'B']].forEach(([p,l])=>{g.beginPath();g.arc(P.X(p[0]),P.Y(p[1]),7,0,7);g.fillStyle=tok('--edge');g.fill();g.strokeStyle=tok('--panel');g.lineWidth=2;g.stroke();P.label(l+'  f = '+fmtS(e.f(...p)),p[0]+0.12,p[1]+0.15,'l',tok('--edge'));});}
+  g.restore();
+  $('#pth').textContent=e.f?'Mapa topográfico de f = '+e.ftex+' y el campo F = ∇f = '+e.Ftex:'El campo F = '+e.Ftex+': no hay terreno que dibujar';
+  $('#ptleg').innerHTML=e.f?'<span><span class="sw pos" style="opacity:.45"></span>más intenso = f más alta</span><span><span class="sw" style="background:var(--muted)"></span>curvas de nivel de f (mismo «alto»)</span><span><span class="sw" style="background:var(--muted);opacity:.7"></span>flechas F = ∇f: cerro arriba, perpendiculares a las curvas de nivel</span><span><span class="sw edge"></span>A y B (arrástrelos)</span>':'<span><span class="sw" style="background:var(--muted)"></span>flechas del campo</span>';
+  if(e.f){const d=e.f(...PT.B)-e.f(...PT.A);$('#ptkv').innerHTML='<dt>f(A)</dt><dd>'+numF(e.f(...PT.A))+'</dd><dt>f(B)</dt><dd>'+numF(e.f(...PT.B))+'</dd><dt>Desnivel f(B) − f(A) = ∫ F·dα por cualquier camino</dt><dd>'+numF(d)+'</dd>';
+    $('#ptread').innerHTML=e.txt+'<br><br>Lleve A y B a la misma curva de nivel: el desnivel es 0, y el trabajo de A a B también, por cualquier camino.';}
+  else{$('#ptkv').innerHTML='<dt>∂P/∂y</dt><dd>−1</dd><dt>∂Q/∂x</dt><dd>1</dd>';$('#ptread').innerHTML=e.txt;}
+}
+function ptSetup(){const s=$('#ptsel');s.innerHTML=PT_EX.map((e,i)=>'<option value="'+i+'">'+e.n+'</option>').join('');s.addEventListener('change',ev=>{PT.e=PT_EX[+ev.target.value];ptDraw();});
+  const cv=$('#ptc'),pos=ev=>{const r=cv.getBoundingClientRect();return [PT.P.ix(ev.clientX-r.left),PT.P.iy(ev.clientY-r.top)];};
+  cv.addEventListener('pointerdown',ev=>{if(!PT.P||!PT.e.f)return;const [x,y]=pos(ev);PT.drag=Math.hypot(PT.A[0]-x,PT.A[1]-y)<Math.hypot(PT.B[0]-x,PT.B[1]-y)?'A':'B';PT[PT.drag]=[x,y];cv.setPointerCapture(ev.pointerId);ptDraw();});
+  cv.addEventListener('pointermove',ev=>{if(!PT.drag)return;const [x,y]=pos(ev);PT[PT.drag]=[clamp(x,-2.5,2.5),clamp(y,-1.9,1.9)];ptDraw();});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{PT.drag=null;}));ptDraw();}
+
+/* ---------- El rotor como límite ---------- */
+const RT={f:null,p:[0.8,0.6],r:0.8,drag:false,P:null};
+function rtCirc(p,r){const N=360,f=RT.f;let s=0;for(let i=0;i<N;i++){const th=2*PI*(i+0.5)/N,x=p[0]+r*cos(th),y=p[1]+r*sin(th),F=f.F(x,y);s+=(F[0]*(-sin(th))+F[1]*cos(th))*r*(2*PI/N);}return s;}
+function rtDraw(){
+  const cv=$('#rtc'),P=plane(cv,[-3,3,-2.2,2.2],{equal:true,minH:260,maxH:380});if(!P)return;RT.P=P;const g=P.g,f=RT.f,[px,py]=RT.p,r=RT.r;
+  P.axes('x','y');P.clip();
+  lnField(P,{F:(x,y)=>f.F(x,y),dom:f.sing?(x,y)=>x*x+y*y>0.06:null});
+  if(f.sing){g.beginPath();g.arc(P.X(0),P.Y(0),5,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--ink');g.lineWidth=1.4;g.stroke();}
+  const N=160;for(let i=0;i<N;i++){const a=2*PI*i/N,b=2*PI*(i+1)/N,m=(a+b)/2,F=f.F(px+r*cos(m),py+r*sin(m)),w=F[0]*(-sin(m))+F[1]*cos(m);g.strokeStyle=w>0?tok('--accent'):tok('--num');g.lineWidth=3.2;g.beginPath();g.moveTo(P.X(px+r*cos(a)),P.Y(py+r*sin(a)));g.lineTo(P.X(px+r*cos(b)),P.Y(py+r*sin(b)));g.stroke();}
+  const ink=tok('--ink');[PI/2,3*PI/2].forEach(a=>{const X=P.X(px+r*cos(a)),Y=P.Y(py+r*sin(a)),tx=-sin(a),ty=cos(a);lnArrow(g,X-tx*7,Y+ty*7,X+tx*7,Y-ty*7,ink,2,9);});
+  g.beginPath();g.arc(P.X(px),P.Y(py),5,0,7);g.fillStyle=tok('--edge');g.fill();P.label('p',px+0.1,py+0.15,'l',tok('--edge'));
+  g.restore();
+  // gráfico del cociente
+  const cg=$('#rtg'),rs=[],qs=[],rot=f.sing&&Math.hypot(px,py)<0.15?NaN:f.rot(px,py);
+  for(let i=0;i<=60;i++){const rr=0.04+1.16*i/60;rs.push(rr);const enc=f.sing&&Math.hypot(px,py)<rr+0.02;qs.push(enc&&Math.hypot(px,py)>rr-0.02?NaN:rtCirc(RT.p,rr)/(PI*rr*rr));}
+  const fin=qs.filter(isFinite);let lo=Math.min(0,...fin,isFinite(rot)?rot:0),hi=Math.max(0,...fin,isFinite(rot)?rot:0);if(hi-lo<1)hi=lo+1;const cap=Math.max(abs(lo),abs(hi));if(cap>12){lo=Math.max(lo,-12);hi=Math.min(hi,12);}const m=(hi-lo)*0.1;
+  const G=plane(cg,[0,1.22,lo-m,hi+m],{hh:200,padL:50});if(!G)return;const gg=G.g;G.axes('r','∮/(πr²)');G.clip();
+  if(isFinite(rot)){gg.save();gg.setLineDash([5,4]);gg.strokeStyle=ink;gg.lineWidth=1.3;gg.beginPath();gg.moveTo(G.X(0),G.Y(rot));gg.lineTo(G.X(1.22),G.Y(rot));gg.stroke();gg.restore();G.label('rot F(p) = '+numF(rot),0.6,rot+(hi-lo)*0.06,'c');}
+  gg.strokeStyle=tok('--accent');gg.lineWidth=2;gg.beginPath();let on=false;rs.forEach((rr,i)=>{const q=clamp(qs[i],lo-m,hi+m);if(!isFinite(qs[i])){on=false;return;}on?gg.lineTo(G.X(rr),G.Y(q)):gg.moveTo(G.X(rr),G.Y(q));on=true;});gg.stroke();
+  const qc=rtCirc(RT.p,r)/(PI*r*r),inside=f.sing&&Math.hypot(px,py)<r;gg.strokeStyle=tok('--edge');gg.setLineDash([3,3]);gg.beginPath();gg.moveTo(G.X(r),G.pad.t);gg.lineTo(G.X(r),G.H-G.pad.b);gg.stroke();gg.setLineDash([]);
+  if(isFinite(qc)&&qc>=lo-m&&qc<=hi+m){gg.beginPath();gg.arc(G.X(r),G.Y(qc),5,0,7);gg.fillStyle=tok('--edge');gg.fill();}
+  gg.restore();
+  $('#rtrv').textContent=r.toFixed(2);
+  $('#rtkv').innerHTML='<dt>Circulación ∮ F·dα en el círculo</dt><dd>'+numF(rtCirc(RT.p,r))+'</dd><dt>Área πr²</dt><dd>'+numF(PI*r*r)+'</dd><dt>Cociente ∮/(πr²)</dt><dd>'+numF(qc)+'</dd><dt>rot F(p) = ∂Q/∂x − ∂P/∂y</dt><dd>'+(isFinite(rot)?numF(rot):'no definido')+'</dd>';
+  $('#rtread').innerHTML='<b>'+f.n+'.</b> '+(inside?'El círculo encierra el origen, donde el campo no está definido: la circulación vale 2π aunque el rotor sea 0 en cada punto del círculo. Achique r hasta dejar el origen fuera y el cociente cae a 0.':
+    f.id==='rem'?'El rotor vale 2 en todas partes, y el cociente vale 2 para cualquier r: la rotación es uniforme.':
+    f.id==='des'?'Aquí se ve el límite: con r grande el cociente es un promedio de la rotación en todo el disco; al achicar r, la curva se acerca a la línea segmentada, que es rot F(p) = e^(−|p|²/2)·(2 − |p|²). Lleve p lejos del centro (|p| > 1.41): allí el agua sigue girando en sentido antihorario, pero la rueda gira al revés (rot &lt; 0), porque el agua más cercana al centro va más rápido.':
+    f.id==='rio'?'Mueva p hacia arriba (y > 0): el rotor es positivo aunque las flechas sean paralelas. Abajo es negativo. Como el rotor depende linealmente de y, su promedio en el disco es justo el valor en el centro: aquí el cociente vale 0.8y para cualquier r.':
+    f.cons?'Campo gradiente: la circulación es 0 para cualquier círculo, y el rotor también. La curva es azul donde el campo ayuda y naranja donde frena, y los dos tramos se compensan exactamente.':
+    'Fuera del origen el rotor es 0: un círculo pequeño que no rodea el alambre tiene circulación 0.');
+}
+function rtSetup(){const ids=['rem','rio','vor','res','grav'],L=[{id:'des',n:'Desagüe (remolino que se debilita lejos)',F:(x,y)=>{const e=ex(-(x*x+y*y)/2);return [-y*e,x*e];},rot:(x,y)=>{const q=x*x+y*y;return ex(-q/2)*(2-q);},cons:false},...ids.map(id=>LF_FIELDS.find(f=>f.id===id))];RT.f=L[0];
+  const s=$('#rtsel');s.innerHTML=L.map((f,i)=>'<option value="'+i+'">'+f.n+'</option>').join('');s.addEventListener('change',ev=>{RT.f=L[+ev.target.value];rtDraw();});
+  $('#rtr').addEventListener('input',ev=>{RT.r=ev.target.value/100;rtDraw();});RT.r=0.8;
+  const cv=$('#rtc'),pos=ev=>{const r=cv.getBoundingClientRect();return [RT.P.ix(ev.clientX-r.left),RT.P.iy(ev.clientY-r.top)];};
+  cv.addEventListener('pointerdown',ev=>{if(!RT.P)return;RT.drag=true;RT.p=pos(ev);cv.setPointerCapture(ev.pointerId);rtDraw();});
+  cv.addEventListener('pointermove',ev=>{if(!RT.drag)return;const [x,y]=pos(ev);RT.p=[clamp(x,-2.8,2.8),clamp(y,-2,2)];rtDraw();});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{RT.drag=false;}));rtDraw();}
 const LN={it:null,v3:false,pi:0,u:0.35,stop:null,V:null,PA:null,P2:null,fs:1,cache:{}};
 const lnBy=id=>LN_ITEMS.find(x=>x.id===id);
 /* ---- Aplicaciones (versión 2): escena + guía de lectura ---- */
@@ -6863,6 +7023,7 @@ LN_ITEMS.push(...AP_NEW);
 Object.assign(lnBy('ap-grav'),{grp:'Aplicaciones: trabajo y energía',extra:appBox(SC.grav,'Un niño baja desde lo alto de una torre por tres caminos: cayendo vertical (en un arnés), por un tobogán de una vuelta o por uno de dos vueltas.','el peso, \\(F=(0,0,-mg)\\): flechas iguales, todas hacia abajo.','cada uno de los tres caminos de A (arriba) a B (abajo).','cambie de trayectoria: la curva es azul en todas partes (bajar siempre va a favor del peso), y el gráfico del integrando es el mismo en las tres. El trabajo solo depende de la altura bajada.')});
 Object.assign(lnBy('ap-rem'),{grp:'Aplicaciones: circulación y Green',btn:'A4',title:'Aplicación A4 · El trabajo de la corriente en una vuelta',extra:appBox(SC.rem,'Un bote rodea un muelle o una boya dentro de un remolino. El agua lo empuja girando en sentido antihorario.','\\(F=(-y,x)\\): flechas que giran alrededor del origen, más largas lejos de él.','el borde del muelle o de la boya, en uno u otro sentido.','en sentido antihorario, los lados sobre los ejes son grises (allí la corriente es perpendicular al muelle y no aporta) y los otros dos son azules (la corriente ayuda); en sentido horario esos lados se vuelven naranjas. En la boya, toda la curva es azul. Las ruedas de la región giran todas igual (rotacional 2), y el trabajo es 2 × área.')});
 Object.assign(lnBy('ap-vor'),{grp:'Aplicaciones: circulación y Green',btn:'A6',title:'Aplicación A6 · Campo magnético de un alambre: una región con agujero',extra:appBox(SC.vor,'Por un alambre recto, perpendicular al plano, circula corriente. A su alrededor aparece un campo magnético que «da vueltas» alrededor del alambre.','\\(F=\\frac{(-y,x)}{x^2+y^2}\\): flechas tangentes a circunferencias, más cortas lejos del alambre. No está definido en el alambre (el origen).','una circunferencia o una elipse que rodean el alambre, o una circunferencia que no lo rodea.','alrededor del alambre la curva es toda azul y el total es \\(2\\pi\\) (cambie entre circunferencia y elipse: no varía). En la curva que no lo rodea hay tramos azules y naranjas que se cancelan: 0.')});
+/* ---- (potencial y rotor: ver más abajo) ---- */
 /* ---------- ¿Qué suma una integral de línea? (gráfico genérico) ---------- */
 const LD={m:'s',n:8,i:3,rev:false};
 const ldR0=t=>[-2.2+4.4*t,0.3+0.8*sin(1.8*PI*t)],ldR=t=>ldR0(LD.rev?1-t:t);
@@ -7103,7 +7264,7 @@ function boot(topic){
   if(topic==='calculo-fem'&&!BOOT.fe){BOOT.fe=true;feSetup();}
   if(topic==='calculo-esfericas'&&!BOOT.sp){BOOT.sp=true;buildBar($('#spbar'),SP_ITEMS,spSelect);spSelect(SP_ITEMS[0].id);}
   if(topic==='calculo-triples'&&!BOOT.tr){BOOT.tr=true;buildBar($('#trbar'),TR_ITEMS,trSelect);trSelect(TR_ITEMS[0].id);}
-  if(topic==='calculo-linea'&&!BOOT.ln){BOOT.ln=true;buildBar($('#lnbar'),LN_ITEMS,lnSelect);lnSelect(LN_ITEMS[0].id);lfSetup();ldSetup();typeset($('#topic-linea .ldef'));typeset($('#topic-linea .lnideas'));typeset($('#topic-linea .lfield'));typeset($('#topic-linea .lnregs'));typeset($('#topic-linea header'));}
+  if(topic==='calculo-linea'&&!BOOT.ln){BOOT.ln=true;buildBar($('#lnbar'),LN_ITEMS,lnSelect);lnSelect(LN_ITEMS[0].id);lfSetup();ldSetup();ptSetup();rtSetup();typeset($('#topic-linea .ldef'));typeset($('#topic-linea .ptsec'));typeset($('#topic-linea .rtsec'));typeset($('#topic-linea .lnideas'));typeset($('#topic-linea .lfield'));typeset($('#topic-linea .lnregs'));typeset($('#topic-linea header'));}
 }
 window.addEventListener('calctopic',ev=>{const t=ev.detail;if(t!=='calculo-iteradas'&&IT.stop){IT.stop();IT.stop=null;$('#itplay').textContent='Barrer';}if(t!=='calculo-cambio')cvStopAll();if(t!=='calculo-esfericas')spStop();if(t!=='calculo-linea')lnStop();boot(t);if(t==='calculo-linea'&&BOOT.ln)lfStart();});
 $('#its').addEventListener('input',e=>itSetS(e.target.value/1000));
@@ -7138,12 +7299,12 @@ $('#cvtplay').addEventListener('click',()=>{if(CV.stopT){cvStopAll();return;}cvS
 $('#cvsplay').addEventListener('click',()=>{if(CV.stopS){cvStopAll();return;}cvStopAll();$('#cvsplay').textContent='Detener';
   CV.stopS=animate(4000,u=>{CV.sw=u;$('#cvs').value=Math.round(u*1000);cvDraw();},()=>{CV.stopS=null;$('#cvsplay').textContent='Barrer';});});
 [['uv','#cvuv'],['xy','#cvxy']].forEach(([w,s])=>{$(s).addEventListener('pointermove',ev=>cvHover(ev,w));$(s).addEventListener('pointerleave',cvLeave);$(s).addEventListener('pointerdown',ev=>cvHover(ev,w));});
-const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();if(LF.P)lfStatic();ldDraw();}});
-['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna','#lfc','#ldc'].forEach(s=>ro.observe($(s).parentElement));
+const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();if(LF.P)lfStatic();ldDraw();ptDraw();rtDraw();}});
+['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna','#lfc','#ldc','#ptc','#rtc'].forEach(s=>ro.observe($(s).parentElement));
 $('#feconv').addEventListener('pointermove',feConvTip);$('#feconv').addEventListener('pointerleave',()=>{$('#fetip').hidden=true;});
 const mq=window.matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',retheme):mq.addListener(retheme));
 new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();if(LF.P)lfStatic();ldDraw();}}
+function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();if(LF.P)lfStatic();ldDraw();ptDraw();rtDraw();}}
 const h=location.hash.slice(1);if(h.startsWith('calculo-'))boot(h);
 })();
 </script>
