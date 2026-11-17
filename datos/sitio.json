@@ -51,7 +51,8 @@
                 {"titulo": "Cálculo vectorial",
                  "temas": ["Integrales de línea y de trayectoria", "Trabajo y longitud de arco", "Teorema de Green", "Superficies paramétricas e integrales de superficie", "Teoremas de Stokes y de Gauss"], "actual": true,
                  "recursos": [
-                   {"titulo": "Integrales de línea, campos conservativos y teorema de Green (Práctico 12)", "lab": "calculo-linea"}
+                   {"titulo": "Integrales de línea, campos conservativos y teorema de Green (Práctico 12)", "lab": "calculo-linea"},
+                   {"titulo": "Campos de fuerza y trabajo, regiones conexas y aplicaciones físicas", "lab": "calculo-linea"}
                  ]}
               ]
             },

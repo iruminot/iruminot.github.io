@@ -305,6 +305,34 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .site-name{font:600 20px/1.2 var(--display);margin:4px 0 0}
 .methods .slider{grid-template-columns:auto 1fr 7ch}
 /* ---------- Cálculo: temas iteradas / cambio de variables / triples ---------- */
+.lfield{margin-bottom:16px}
+.lfgrid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:16px 28px;align-items:start}
+@media (max-width:1000px){.lfgrid{grid-template-columns:minmax(0,1fr)}}
+.lftext{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lftext p{margin:0;max-width:68ch;font-size:14.5px}
+.lftext mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.lfctl{grid-template-columns:minmax(0,1fr)}
+#lfc{cursor:grab}
+.tagc{font-weight:600}.tagc.pos{color:var(--accent)}.tagc.neg{color:var(--num)}
+.lnregs{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.regfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 22px}
+.regfigs figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.regfigs figure>svg{width:100%;max-width:260px;height:auto}
+.regfigs figcaption{font-size:14px;max-width:46ch}
+.regfigs .rg{fill:var(--accent-weak);stroke:var(--accent);stroke-width:1.6}
+.regfigs .lp{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.regfigs .lp2{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3;opacity:.6}
+.regfigs .lp3{fill:var(--ink)}
+.regfigs .hole{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}
+.regfigs .pa{fill:none;stroke:var(--edge);stroke-width:2}
+.regfigs .pa.bad{stroke-dasharray:5 4}
+.regfigs .ob{fill:none;stroke:var(--edge);stroke-width:2.2}
+.regfigs .oh{fill:var(--edge)}
+.regfigs .tx{fill:var(--ink);font:600 15px var(--body)}
+.regfigs .tx.s{font:500 11px var(--body);fill:var(--muted)}
+.regtab{overflow-x:auto}
+.regtab td{vertical-align:top;font-size:14px}
+.regtab td:first-child{font-weight:600;white-space:nowrap}
 .lnideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 24px;margin-bottom:16px}
 .lnideas h3{margin:0 0 4px;font-size:14px}
 .lnideas p{margin:4px 0;font-size:14px}
@@ -805,12 +833,61 @@ html.pres .presbar{display:flex}
     <div><h3>Teorema fundamental</h3><p>Si \(F=\nabla f\) en \(D\) y \(C\subset D\) va de \(\alpha(a)\) a \(\alpha(b)\):</p><p>\[ \int_C F\cdot d\alpha=f(\alpha(b))-f(\alpha(a)),\qquad\oint_C F\cdot d\alpha=0. \]</p></div>
     <div><h3>Teorema de Green</h3><p>Si \(C=\partial D\) es simple, cerrada y orientada positivamente, y \(P,Q\in C^1\):</p><p>\[ \oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA. \]</p></div>
   </section>
+  <section class="panel lfield" aria-label="Campo vectorial, campo de fuerza y trabajo">
+    <div class="lfgrid">
+      <div class="lftext">
+        <h2>Campo vectorial, campo de fuerza y trabajo</h2>
+        <p>Un <b>campo vectorial</b> \(F(x,y)=(P,Q)\) pone una flecha en cada punto del plano. Si esa flecha es una fuerza (gravedad, un resorte, la corriente del agua, una fuerza eléctrica o magnética), se llama <b>campo de fuerza</b>.</p>
+        <p>Al mover una partícula por una curva \(C\), la fuerza hace el <b>trabajo</b> \(W=\int_C F\cdot d\alpha=\int_C F\cdot T\,ds\). Solo cuenta la componente de la fuerza en la dirección del movimiento, \(F\cdot T\). En la figura, la curva se pinta <span class="tagc pos">azul</span> donde la fuerza ayuda al movimiento y <span class="tagc neg">naranja</span> donde se opone.</p>
+        <p>La <b>rueda de paletas</b> mide la rotación local \(\operatorname{rot}F=\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\) (el fondo se colorea según su signo). Green dice que la circulación en una curva cerrada es la suma de esas rotaciones dentro de la región que encierra.</p>
+        <div class="cvctl lfctl">
+          <div class="field"><label for="lfsel">Campo de fuerza</label><select id="lfsel"></select></div>
+          <div class="seg2" id="lfmode" role="group" aria-label="Experimento">
+            <button type="button" data-m="loop" aria-pressed="true">Curva cerrada</button>
+            <button type="button" data-m="path" aria-pressed="false">Camino de A a B</button>
+          </div>
+          <div class="slider" id="lfrbox"><label for="lfr">radio</label><input type="range" id="lfr" min="20" max="200" value="80"><output id="lfrv"></output></div>
+          <label class="check"><input type="checkbox" id="lfanim" checked> Hacer girar la rueda de paletas</label>
+        </div>
+        <dl class="kv" id="lfkv"></dl>
+        <div class="region-desc" id="lfread"></div>
+      </div>
+      <div class="lffig">
+        <div class="view-head"><h3 id="lfh">Curva cerrada: un círculo</h3><span class="hint" id="lfhint">Arrastre el círculo</span></div>
+        <div class="canvas-box"><canvas id="lfc" class="chart"></canvas></div>
+        <div class="legend" id="lfleg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel lnregs" aria-label="Regiones conexas y no conexas">
+    <h2>Regiones: conexa, no conexa, simplemente conexa</h2>
+    <div class="regfigs">
+      <figure><svg viewBox="0 0 170 120" role="img" aria-label="Región simplemente conexa"><path class="rg" d="M25 60 C25 20 80 10 120 25 C160 40 155 95 115 105 C70 115 25 100 25 60Z"/><circle class="lp" cx="88" cy="62" r="26"/><circle class="lp2" cx="88" cy="62" r="12"/><circle class="lp3" cx="88" cy="62" r="2.5"/><path class="pa" d="M40 75 C60 95 100 40 135 70"/></svg>
+        <figcaption><b>Simplemente conexa.</b> Es de una pieza y no tiene agujeros: toda curva cerrada se puede encoger hasta un punto sin salir de la región. Ejemplos: un disco, un rectángulo, el semiespacio \(z>0\), todo \(\mathbb R^2\).</figcaption></figure>
+      <figure><svg viewBox="0 0 170 120" role="img" aria-label="Región conexa con un agujero"><path class="rg" fill-rule="evenodd" d="M25 60 C25 20 80 10 120 25 C160 40 155 95 115 105 C70 115 25 100 25 60Z M80 62 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0Z"/><circle class="lp" cx="94" cy="62" r="28"/><circle class="hole" cx="94" cy="62" r="14"/><text x="94" y="66" text-anchor="middle" class="tx">✕</text></svg>
+        <figcaption><b>Conexa, pero no simplemente conexa.</b> Es de una pieza, pero tiene un agujero (por ejemplo \(\mathbb R^2\setminus\{(0,0)\}\) o un anillo). Una curva que rodea el agujero no se puede encoger sin pasar por él.</figcaption></figure>
+      <figure><svg viewBox="0 0 170 120" role="img" aria-label="Región no conexa"><ellipse class="rg" cx="45" cy="60" rx="32" ry="38"/><ellipse class="rg" cx="128" cy="60" rx="30" ry="34"/><path class="pa bad" d="M55 55 C80 30 100 30 118 55"/><text x="86" y="38" text-anchor="middle" class="tx">✕</text></svg>
+        <figcaption><b>No conexa.</b> Está formada por dos o más piezas separadas: hay puntos que no se pueden unir con un camino dentro de la región. Ejemplo: \(\{(x,y): |x|>1\}\).</figcaption></figure>
+      <figure><svg viewBox="0 0 170 126" role="img" aria-label="Frontera de una región con agujero orientada"><path class="rg" fill-rule="evenodd" d="M20 60 a65 48 0 1 0 130 0 a65 48 0 1 0 -130 0Z M65 60 a20 18 0 1 0 40 0 a20 18 0 1 0 -40 0Z"/><path class="ob" d="M150 60 a65 48 0 0 0 -65 -48"/><path class="oh" d="M83 12 l9 -4.5 l0 9 z"/><path class="ob" d="M105 60 a20 18 0 0 1 -20 18"/><path class="oh" d="M83 78 l8 -4 l0 8 z"/><text x="85" y="122" text-anchor="middle" class="tx s">C₁ antihoraria</text><text x="85" y="94" text-anchor="middle" class="tx s">C₂ horaria</text></svg>
+        <figcaption><b>Green con agujeros.</b> Si \(D\) tiene un agujero, su frontera tiene dos curvas. La exterior va en sentido antihorario y la interior en sentido horario, para dejar siempre \(D\) a la izquierda: \(\oint_{C_1}+\oint_{C_2}=\iint_D\operatorname{rot}F\,dA\).</figcaption></figure>
+    </div>
+    <div class="regtab">
+      <table class="regimes"><thead><tr><th>Región</th><th>Qué cambia</th></tr></thead><tbody>
+        <tr><td>Simplemente conexa</td><td>Si \(\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}\) en toda la región, el campo es conservativo. Green se aplica a cualquier curva cerrada simple dentro de ella. Toda curva cerrada da \(\oint F\cdot d\alpha=0\).</td></tr>
+        <tr><td>Conexa con agujero</td><td>Las derivadas cruzadas iguales <b>no bastan</b>. El vórtice \(\frac{(-y,x)}{x^2+y^2}\) las cumple, pero su circulación alrededor del origen es \(2\pi\) (aplicación A3). Hay que construir \(f\): el campo radial \(\frac{(x,y)}{x^2+y^2}\) sí tiene potencial y da 0. Green no se puede usar en un disco que contenga el agujero.</td></tr>
+        <tr><td>No conexa</td><td>No hay caminos entre piezas distintas, así que la integral de A a B solo tiene sentido si A y B están en la misma pieza. El potencial puede cambiar de constante en cada pieza: \(f=1\) en una y \(f=5\) en otra tienen el mismo gradiente (0).</td></tr>
+        <tr><td>Curva cerrada</td><td>Si \(F=\nabla f\): \(\oint_CF\cdot d\alpha=f(A)-f(A)=0\), aunque la curva rodee un agujero. Si no es conservativo, la circulación puede no ser 0, y Green la calcula como \(\iint_D\operatorname{rot}F\,dA\) sobre la región que la curva encierra (cuando esa región está dentro del dominio de \(F\)).</td></tr>
+      </tbody></table>
+    </div>
+  </section>
   <div class="probgroups" id="lnbar" role="group" aria-label="Ejercicio"></div>
   <div class="cx-top">
     <article class="panel worked" id="lnworked" aria-live="polite"></article>
     <section class="panel view" aria-label="La curva y el campo">
       <div class="view-head"><h2>La curva y el campo</h2><span class="hint" id="lnhint"></span></div>
       <div class="cvctl" id="lnctl" hidden></div>
+      <div class="seg2" id="lnvt" role="group" aria-label="Vista" hidden><button type="button" data-v="0" aria-pressed="true">Plano: campo y región</button><button type="button" data-v="1" aria-pressed="false">3D: el rotacional como superficie</button></div>
       <div class="canvas-box" id="lnbox2"><canvas id="lnc" class="chart"></canvas></div>
       <div class="box3d" id="ln3d" hidden></div>
       <div class="sweep"><button type="button" id="lnplay">Recorrer</button><input type="range" id="lns" min="0" max="1000" value="350" aria-label="Posición sobre la curva"><output id="lnsv"></output></div>
@@ -3107,7 +3184,202 @@ Object.assign(EXTRA,{
  [R`<b>Por qué conviene Green aquí.</b> El término \(e^x\) de \(P\) y el \(-y^3\) desaparecen al derivar. La integral doble queda en polares, sobre un cuarto de disco.`,R`<b>Lectura.</b> El rotacional \(3r^2\) crece hacia el borde: casi toda la circulación viene del borde exterior de la región (el color más intenso).`,R`<b>Comprobación con la figura.</b> El acumulado al final del recorrido coincide con \(6\pi\); los dos segmentos y el arco aportan cada uno una parte.`],
  [R`¿Cuánto vale la circulación sobre la circunferencia completa \(x^2+y^2=4\)? (Por simetría, cuatro veces más).`,R`Si el radio es \(R\), ¿cómo crece el resultado? (Como \(R^4\)).`,R`Recorra con el control y anote cuánto aporta cada tramo. ¿Cuál aporta más?`]]
 });
-const LN={it:null,pi:0,u:0.35,stop:null,V:null,PA:null,P2:null,fs:1,cache:{}};
+/* ---- Aplicaciones físicas: trabajo, circulación y regiones ---- */
+const rectPcs=(cw)=>{const V=[[0,0],[2,0],[2,1],[0,1]];const W=cw?[V[0],V[3],V[2],V[1]]:V;return W.map((p,i)=>{const q=W[(i+1)%4];return lnSeg(p,q,R`C_{${i+1}}:\ (${p.join(',')})\to(${q.join(',')})`);});};
+const inRect=(x,y)=>x>=0&&x<=2&&y>=0&&y<=1;
+LN_ITEMS.push(
+{id:'ap-grav',grp:'Aplicaciones: trabajo y circulación',btn:'A1',sm:'Gravedad en toboganes',kind:'v',dim:3,cam:[1.6,-1.5,0.9],
+ F:()=>[0,0,-19.6],pot:(x,y,z)=>-19.6*z,
+ paths:[{n:'Caída vertical',exact:58.8,pcs:[lnSeg([2,0,3],[2,0,0],R`\alpha(t)=(2,\ 0,\ 3-3t),\quad 0\le t\le1`)]},
+        {n:'Tobogán de una vuelta',exact:58.8,pcs:[{r:t=>[2*cos(2*PI*t),2*sin(2*PI*t),3-3*t],a:0,b:1,tex:R`\alpha(t)=(2\cos2\pi t,\ 2\operatorname{sen}2\pi t,\ 3-3t),\quad 0\le t\le1`}]},
+        {n:'Tobogán de dos vueltas',exact:58.8,pcs:[{r:t=>[2*cos(4*PI*t),2*sin(4*PI*t),3-3*t],a:0,b:1,tex:R`\alpha(t)=(2\cos4\pi t,\ 2\operatorname{sen}4\pi t,\ 3-3t),\quad 0\le t\le1`}]}],
+ thm:R`W=\int_C F\cdot d\alpha=\int_0^1(0,0,-mg)\cdot\alpha'(t)\,dt=-mg\int_0^1z'(t)\,dt`,
+ title:'Aplicación A1 · El trabajo de la gravedad no depende del tobogán',
+ stmt:R`<p>Un niño de masa \(m=2\ \text{kg}\) baja desde \(A=(2,0,3)\) hasta \(B=(2,0,0)\) (en metros) por tres caminos: una caída vertical, un tobogán helicoidal de una vuelta y otro de dos vueltas. Su peso es el campo de fuerza constante \(F=(0,0,-mg)\), con \(g=9.8\ \text{m/s}^2\).</p><p>a) Calcule el trabajo que hace la gravedad en cada camino.<br>b) Sin roce, ¿con qué rapidez llega abajo, si parte del reposo?</p>`,
+ checks:[{label:'Trabajo de la gravedad (J)',val:58.8},{label:'Rapidez al llegar (m/s)',val:sq(58.8)}],
+ sol:R`<p><b>Paso 1: el integrando.</b> Para cualquier parametrización \(\alpha(t)=(x(t),y(t),z(t))\):</p>
+ \[ F(\alpha(t))\cdot\alpha'(t)=(0,0,-19.6)\cdot\big(x'(t),y'(t),z'(t)\big)=-19.6\,z'(t). \]
+ <p>Las componentes horizontales del movimiento no aportan: son perpendiculares al peso.</p>
+ <p><b>Paso 2: integrar.</b> \(W=-19.6\int_0^1z'(t)\,dt=-19.6\,\big[z(1)-z(0)\big]=-19.6\,(0-3)=58.8\ \text{J}\), igual para los tres caminos.</p>
+ <p><b>Paso 3: con potencial.</b> \(F=\nabla f\) con \(f=-mgz=-19.6z\). Entonces \(W=f(B)-f(A)=0-(-58.8)=58.8\ \text{J}\).</p>
+ <p><b>Paso 4: rapidez.</b> Por el teorema trabajo–energía, \(W=\Delta K=\tfrac12mv^2\), así que \(v=\sqrt{2W/m}=\sqrt{58.8}\approx7.67\ \text{m/s}\).</p>
+ <p class="ans"><b>Resultado:</b> \(W=mgh=58.8\ \text{J}\) en los tres caminos; \(v\approx7.67\ \text{m/s}\).</p>`},
+{id:'ap-rem',grp:'Aplicaciones: trabajo y circulación',btn:'A2',sm:'Bote en un remolino',kind:'v',dim:2,bb:[-1.5,2.6,-1.35,1.6],
+ F:(x,y)=>[-y,x],curl:()=>2,
+ paths:[{n:'Muelle rectangular, antihorario',exact:4,inD:inRect,green:4,pcs:rectPcs(false)},
+        {n:'Boya circular de radio 1, antihorario',exact:2*PI,inD:(x,y)=>x*x+y*y<=1,green:2*PI,pcs:[{r:t=>[cos(t),sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(\cos t,\ \operatorname{sen}t),\quad0\le t\le2\pi`}]},
+        {n:'Muelle rectangular, horario (contra la corriente)',exact:-4,inD:inRect,green:-4,pcs:rectPcs(true)}],
+ thm:R`\oint_C(-y)\,dx+x\,dy=\iint_D\Big(\underbrace{\tfrac{\partial}{\partial x}(x)-\tfrac{\partial}{\partial y}(-y)}_{2}\Big)dA=2\cdot\text{área}(D)`,
+ title:'Aplicación A2 · El trabajo de la corriente en una vuelta',
+ stmt:R`<p>En un lago hay un remolino. El agua empuja un bote con la fuerza \(F(x,y)=(-y,\ x)\) (en N, con distancias en m). Calcule el trabajo que hace la corriente sobre el bote cuando da una vuelta:</p><p>a) alrededor del muelle rectangular \([0,2]\times[0,1]\), en sentido antihorario;<br>b) alrededor de una boya, por la circunferencia \(x^2+y^2=1\), en sentido antihorario;<br>c) alrededor del muelle, en sentido horario.</p>`,
+ checks:[{label:'a) Muelle, antihorario (J)',val:4},{label:'b) Boya (J)',val:2*PI},{label:'c) Muelle, horario (J)',val:-4}],
+ sol:R`<p><b>a) Directamente, lado por lado.</b> \(F\cdot d\alpha=-y\,dx+x\,dy\).</p>
+ <ul><li>Abajo (\(y=0\), \(x:0\to2\)): \(-0\,dx=0\).</li><li>Derecha (\(x=2\), \(y:0\to1\)): \(\int_0^1 2\,dy=2\).</li><li>Arriba (\(y=1\), \(x:2\to0\)): \(\int_2^0(-1)\,dx=2\).</li><li>Izquierda (\(x=0\), \(y:1\to0\)): \(0\).</li></ul>
+ <p>Total: \(W=4\ \text{J}\).</p>
+ <p><b>Con Green.</b> \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=1-(-1)=2\), así que \(W=\iint_D2\,dA=2\cdot(2\cdot1)=4\). Coincide.</p>
+ <p><b>b) Boya.</b> \(\alpha=(\cos t,\operatorname{sen}t)\): \(F\cdot\alpha'=(-\operatorname{sen}t)(-\operatorname{sen}t)+\cos t\cos t=1\), y \(W=\int_0^{2\pi}1\,dt=2\pi\). Con Green: \(2\cdot\pi\cdot1^2=2\pi\).</p>
+ <p><b>c) Sentido horario.</b> Invertir el recorrido cambia el signo: \(W=-4\ \text{J}\).</p>
+ <p class="ans"><b>Resultados:</b> a) \(4\ \text{J}\), b) \(2\pi\approx6.28\ \text{J}\), c) \(-4\ \text{J}\).</p>`},
+{id:'ap-vor',grp:'Aplicaciones: trabajo y circulación',btn:'A3',sm:'Alambre: región con agujero',kind:'v',dim:2,bb:[-1.9,3.1,-1.6,1.6],
+ F:(x,y)=>{const q=x*x+y*y;return [-y/q,x/q];},dom:(x,y)=>x*x+y*y>0.04,
+ paths:[{n:'Circunferencia que rodea el alambre',exact:2*PI,pcs:[{r:t=>[cos(t),sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(\cos t,\ \operatorname{sen}t),\quad0\le t\le2\pi`}]},
+        {n:'Elipse que rodea el alambre',exact:2*PI,pcs:[{r:t=>[0.4+1.5*cos(t),1.1*sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(0.4+1.5\cos t,\ 1.1\operatorname{sen}t),\quad0\le t\le2\pi`}]},
+        {n:'Circunferencia que NO rodea el alambre',exact:0,pcs:[{r:t=>[2+0.75*cos(t),0.75*sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(2+0.75\cos t,\ 0.75\operatorname{sen}t),\quad0\le t\le2\pi`}]}],
+ thm:R`\oint_C\frac{-y\,dx+x\,dy}{x^2+y^2}=\begin{cases}2\pi,&C\text{ rodea el origen una vez (antihoraria)}\\0,&C\text{ no rodea el origen}\end{cases}`,
+ title:'Aplicación A3 · Campo magnético de un alambre: una región con agujero',
+ stmt:R`<p>Un alambre recto con corriente atraviesa el plano en el origen. Su campo magnético es proporcional a</p>\[ F(x,y)=\left(\frac{-y}{x^2+y^2},\ \frac{x}{x^2+y^2}\right),\qquad (x,y)\ne(0,0). \]<p>a) Compruebe que \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=0\) en todo el dominio.<br>b) Calcule la circulación en la circunferencia unitaria (antihoraria).<br>c) ¿Cuánto vale en una curva cerrada que no rodea el origen? ¿Es \(F\) conservativo?</p>`,
+ checks:[{label:'\\(\\partial Q/\\partial x-\\partial P/\\partial y\\)',ref:()=>0,pts:[{x:1,y:2},{x:-.7,y:.4}],ph:'use x, y'},{label:'b) Circulación alrededor del origen',val:2*PI},{label:'c) Curva que no rodea el origen',val:0}],
+ sol:R`<p><b>a) Derivadas cruzadas.</b> Con \(r^2=x^2+y^2\):</p>
+ \[ \frac{\partial Q}{\partial x}=\frac{\partial}{\partial x}\frac{x}{r^2}=\frac{r^2-2x^2}{r^4}=\frac{y^2-x^2}{r^4},\qquad \frac{\partial P}{\partial y}=\frac{\partial}{\partial y}\frac{-y}{r^2}=-\frac{r^2-2y^2}{r^4}=\frac{y^2-x^2}{r^4}. \]
+ <p>La diferencia es 0 en todo \(\mathbb R^2\setminus\{(0,0)\}\).</p>
+ <p><b>b) Circunferencia unitaria.</b> \(\alpha=(\cos t,\operatorname{sen}t)\), \(r^2=1\): \(F\cdot\alpha'=\operatorname{sen}^2t+\cos^2t=1\), así que \(\oint=2\pi\ne0\).</p>
+ <p><b>¿Contradice a Green?</b> No. Green pide que \(P\) y \(Q\) sean \(C^1\) en <i>toda</i> la región encerrada, y el disco contiene el origen, donde \(F\) no está definido. El dominio \(\mathbb R^2\setminus\{(0,0)\}\) es conexo pero <b>no simplemente conexo</b>.</p>
+ <p><b>Cualquier curva que rodea el origen da \(2\pi\).</b> Tome la elipse \(C_1\) y una circunferencia pequeña \(C_2\) dentro de ella. En el anillo \(D\) entre ambas, \(F\) sí es \(C^1\). Green con agujero (exterior antihoraria, interior horaria) da \(\oint_{C_1}-\oint_{C_2}=\iint_D0\,dA=0\), así que la elipse da lo mismo que la circunferencia: \(2\pi\).</p>
+ <p><b>c) Curva que no rodea el origen.</b> La región que encierra no contiene el origen y es simplemente conexa. Green se aplica: \(\oint=\iint_D0\,dA=0\).</p>
+ <p><b>¿Conservativo?</b> No: una curva cerrada da \(2\pi\ne0\). Las derivadas cruzadas iguales no bastan cuando el dominio tiene un agujero.</p>
+ <p class="ans"><b>Resultados:</b> a) 0; b) \(2\pi\); c) 0. \(F\) no es conservativo en \(\mathbb R^2\setminus\{(0,0)\}\).</p>`}
+);
+Object.assign(EXTRA,{
+'ap-grav':[[R`<b>Trabajo de una fuerza:</b> \(W=\int_CF\cdot d\alpha\). Solo aporta la componente de \(F\) en la dirección del movimiento.`,R`<b>El peso es conservativo:</b> \(F=(0,0,-mg)=\nabla f\) con \(f=-mgz\). La energía potencial es \(U=-f=mgz\).`,R`<b>Teorema trabajo–energía:</b> el trabajo total sobre un cuerpo es igual al cambio de su energía cinética, \(W=\Delta\left(\tfrac12mv^2\right)\).`],
+ [R`<b>Independencia del camino, en concreto.</b> Los tres caminos dan 58.8 J. Cambie de trayectoria en la figura: el gráfico del integrando es el mismo en los tres (la constante 58.8), porque \(-mg\,z'(t)\) solo depende de cómo baja la altura, no de cuánto se gira.`,R`<b>Por qué.</b> Lo horizontal del tobogán es perpendicular al peso (\(F\cdot T=0\) en esa parte). La gravedad solo «ve» cuánto se baja: \(W=mgh\).`,R`<b>Lo que sí depende del camino.</b> Sin roce, los tres llegan con 7.67 m/s; el tobogán largo solo tarda más. El roce es una fuerza <i>no conservativa</i> que se opone al movimiento, y su trabajo es \(-F_r\cdot\text{largo}\). El tobogán de dos vueltas mide unos 25.3 m y el de una, 12.9 m: con roce, el largo llega más lento.`,R`<b>Lectura con Green.</b> En un plano vertical (por ejemplo \(xz\)), el peso \((0,-mg)\) tiene rotacional \(\frac{\partial}{\partial x}(-mg)-\frac{\partial}{\partial z}(0)=0\). Por Green, toda curva cerrada da 0: subir y volver a bajar no gana ni pierde energía.`],
+ [R`¿Cuánto trabajo hace la gravedad si el niño sube de B a A por la escalera? ¿Y en el ciclo completo (bajar por el tobogán y subir por la escalera)?`,R`Si el roce es una fuerza constante de 2 N opuesta al movimiento, calcule el trabajo del roce en cada tobogán y la rapidez de llegada.`,R`¿Qué cambia si el tobogán empieza a 5 m de altura?`]],
+'ap-rem':[[R`<b>Trabajo y circulación:</b> en una curva cerrada, \(\oint_CF\cdot d\alpha\) es el trabajo de la fuerza en una vuelta (la circulación).`,R`<b>Teorema de Green</b> con rotacional constante: \(\oint=\operatorname{rot}F\cdot\text{área}\).`,R`<b>Orientación:</b> el sentido horario cambia el signo.`],
+ [R`<b>Qué mide el resultado.</b> A favor de la corriente (antihorario), el agua entrega energía al bote: 4 J en el muelle y \(2\pi\) J en la boya. En contra, el bote (su motor) debe entregar esa energía al agua: \(-4\) J.`,R`<b>La regla «2 × área».</b> Como \(\operatorname{rot}F=2\) en todas partes, Green dice que el trabajo en una vuelta es el doble del área encerrada, sin importar la forma ni la posición de la curva. Por eso \(\frac12\oint x\,dy-y\,dx\) calcula áreas (es el principio del planímetro).`,R`<b>No es conservativo.</b> Una vuelta cerrada no da 0, así que el trabajo entre dos puntos depende del camino. En el «Laboratorio de campos» (arriba) elija «Remolino» y «Camino de A a B»: al deformar el camino, el trabajo cambia en 2 × (área entre los caminos).`,R`<b>En 3D.</b> El rotacional es una meseta de altura 2 sobre la región; la circulación es el volumen de ese prisma.`],
+ [R`¿Cuánto trabajo hace la corriente en una vuelta antihoraria a un cuadrado de lado 3?`,R`Mueva la boya al punto (5, 5), con el mismo radio. ¿Cambia el trabajo? ¿Por qué?`,R`Calcule el trabajo desde (0, 0) hasta (2, 1) por el borde inferior-derecho y por el borde izquierdo-superior. ¿Por qué la diferencia es 4?`]],
+'ap-vor':[[R`<b>Región conexa pero no simplemente conexa:</b> \(\mathbb R^2\setminus\{(0,0)\}\) es de una pieza, pero tiene un agujero.`,R`<b>Green requiere</b> que \(P\) y \(Q\) sean \(C^1\) en toda la región encerrada por la curva.`,R`<b>Green con agujero:</b> la frontera de un anillo tiene dos curvas: la exterior antihoraria y la interior horaria.`],
+ [R`<b>Ley de Ampère.</b> La circulación del campo magnético alrededor de un alambre es proporcional a la corriente que atraviesa la curva (\(\mu_0I\) en unidades físicas, aquí \(2\pi\)). No depende de la forma de la curva, solo de si rodea el alambre.`,R`<b>La rueda de paletas no gira.</b> El rotacional es 0 en todo punto distinto del origen: el campo «circula» alrededor del alambre sin rotación local. Toda la circulación está concentrada en el agujero.`,R`<b>La lección de las regiones.</b> Si las derivadas cruzadas coinciden en una región <i>simplemente conexa</i>, el campo es conservativo. Aquí coinciden, pero la región tiene un agujero y el campo no es conservativo. El campo eléctrico de una carga (ejercicio 5b) también vive en una región con agujero, pero sí tiene potencial.`,R`<b>Comparación en la figura.</b> En la circunferencia unitaria el integrando es constante (1). En la elipse varía, pero el área total es la misma, \(2\pi\). En la curva que no rodea el alambre, las partes positiva y negativa se cancelan.`],
+ [R`¿Cuánto da una curva que rodea el origen dos veces? ¿Y una vez en sentido horario?`,R`Localmente, \(F=\nabla\theta\) con \(\theta\) el ángulo polar. ¿Por qué \(\theta\) no sirve como potencial en todo el dominio?`,R`En el «Laboratorio de campos», elija «Campo magnético de un alambre», mueva el círculo hasta que encierre el origen y observe el salto de 0 a \(2\pi\).`]]
+});
+/* lectura con Green para cada ejercicio */
+[['p12-2a',R`<b>Lectura con Green.</b> Green trata integrales de un campo vectorial \(\oint P\,dx+Q\,dy\) sobre curvas cerradas. Aquí la integral es de un campo escalar respecto de \(ds\), y la cicloide no es cerrada: Green no se aplica tal cual. Sí sirve para algo relacionado: si se cierra el arco con el eje \(x\), el área bajo la cicloide es \(A=-\oint y\,dx=\int_0^{2\pi}y(t)\,x'(t)\,dt=12\pi\), tres veces el área de la rueda de radio 2.`],
+ ['p12-2b',R`<b>Lectura con Green.</b> Green es un teorema del plano. Esta hélice está en el espacio y la integral es escalar (\(ds\)). La versión espacial de Green, para circulaciones en curvas cerradas del espacio, es el teorema de Stokes.`],
+ ['p12-3',R`<b>Lectura con Green.</b> \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=(e^y+e^x)-(e^y+e^x)=0\). En c), Green da \(\iint_D0\,dA=0\). Si se recorre a) y se vuelve por b) al revés, se forma una curva cerrada que encierra la media elipse, y Green también da 0: a) y b) tienen que valer lo mismo. Es la independencia del camino vista con Green.`],
+ ['p12-4',R`<b>Lectura con Green.</b> La curva es cerrada y antihoraria. Como \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=18\) es constante, la circulación es 18 veces el área de la media elipse: \(18\cdot3\pi=54\pi\). En la vista 3D, el rotacional es una meseta de altura 18 y la circulación es el volumen de ese prisma.`],
+ ['p12-56a',R`<b>Lectura con Green.</b> El campo vive en \(\mathbb R^3\), donde Green no se aplica directamente. Sus derivadas cruzadas iguales dicen que el rotacional \(\nabla\times F\) es \((0,0,0)\). En cada plano coordenado, eso es justo la condición \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=0\) de Green, y en el espacio la usa el teorema de Stokes.`],
+ ['p12-56b',R`<b>Lectura con Green.</b> \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=0\) fuera del origen. Para una curva cerrada que no rodea el origen, Green da 0 directamente. Para una que lo rodea, Green no se aplica en el disco, pero sí en el anillo entre la curva y un círculo pequeño, y las dos circulaciones resultan iguales. Aquí ambas valen 0 porque \(G\) tiene potencial. En el vórtice de la aplicación A3, ambas valen \(2\pi\).`],
+ ['p12-7',R`<b>Lectura con Green.</b> En el espacio, el análogo de Green es Stokes. Como \(F\) es un gradiente, su rotacional es 0 y toda curva cerrada da circulación 0, como en el plano con Green.`],
+ ['p12-8',R`<b>Lectura con Green.</b> El dominio \(z>0\) es simplemente conexo (un semiespacio no tiene agujeros). Allí, rotacional 0 sí garantiza que el campo es conservativo; aquí además encontramos \(f\) explícitamente.`],
+ ['p12-10a',R`<b>En 3D.</b> Active «3D: el rotacional». La superficie \(z=4xy\) es una silla de montar: el volumen sobre el plano (cuadrantes I y III) y el de abajo (II y IV) se cancelan. Esa cancelación es la circulación 0.`],
+ ['p12-10b',R`<b>En 3D.</b> Active «3D: el rotacional». La superficie \(z=x^2-6x^2y+3x\) sube a la derecha y baja a la izquierda; el volumen con signo bajo ella sobre el triángulo es \(-\frac1{30}\).`],
+ ['p12-10c',R`<b>En 3D.</b> Active «3D: el rotacional». \(z=3(x^2+y^2)\) es un paraboloide sobre el cuarto de disco, y su volumen es la circulación \(6\pi\). El borde exterior es donde la superficie está más alta.`]
+].forEach(([id,s])=>{if(EXTRA[id])EXTRA[id][1].push(s);});
+/* ---------- Laboratorio de campos: trabajo, circulación, independencia del camino ---------- */
+const LF_FIELDS=[
+ {id:'grav',n:'Gravedad (fuerza uniforme)',F:(x,y)=>[0,-1],rot:()=>0,pot:(x,y)=>-y,cons:true,
+  txt:'Peso de una partícula: F = (0, −mg), aquí mg = 1. Es conservativo: F = ∇f con f = −y (la energía potencial es U = −f = y). Al subir, la gravedad hace trabajo negativo; al bajar, positivo. Por cualquier camino cerrado se compensan exactamente.'},
+ {id:'res',n:'Resorte anclado en el origen (ley de Hooke)',F:(x,y)=>[-x,-y],rot:()=>0,pot:(x,y)=>-(x*x+y*y)/2,cons:true,
+  txt:'Fuerza de un resorte que tira hacia el origen: F = −(x, y). Es conservativo, con f = −(x² + y²)/2 (energía elástica U = (x² + y²)/2). El trabajo solo depende de cuánto se estira o se comprime el resorte entre A y B.'},
+ {id:'rem',n:'Remolino (el agua gira como un disco)',F:(x,y)=>[-y,x],rot:()=>2,cons:false,
+  txt:'Corriente de un remolino: F = (−y, x). La rotación es rot F = 2 en todas partes: la rueda de paletas gira igual en cualquier punto. No es conservativo: al dar una vuelta a favor de la corriente, el agua entrega trabajo = 2 · (área encerrada), justo lo que dice Green.'},
+ {id:'rio',n:'Corriente de un río (más rápida al centro)',F:(x,y)=>[2-0.4*y*y,0],rot:(x,y)=>0.8*y,cons:false,
+  txt:'Río que corre hacia la derecha, más rápido en el centro: F = (2 − 0.4y², 0). Todas las flechas son paralelas, pero el campo tiene rotación, rot F = 0.8y. Sobre el centro, el agua empuja más fuerte la paleta de abajo y la rueda gira en sentido antihorario; bajo el centro gira en sentido horario.'},
+ {id:'vor',n:'Campo magnético de un alambre (vórtice)',F:(x,y)=>{const q=x*x+y*y;return [-y/q,x/q];},rot:()=>0,sing:true,cons:false,
+  txt:'Campo magnético de un alambre recto con corriente, perpendicular al plano en el origen: F = (−y, x)/(x² + y²). rot F = 0 en todo punto distinto del origen, así que una rueda pequeña no gira. Pero alrededor del alambre la circulación es 2π: el dominio ℝ² sin el origen tiene un agujero (no es simplemente conexo).'},
+ {id:'car',n:'Campo eléctrico de una carga en el origen',F:(x,y)=>{const q=x*x+y*y;return [x/q,y/q];},rot:()=>0,sing:true,pot:(x,y)=>0.5*ln(x*x+y*y),cons:true,
+  txt:'Campo eléctrico de una carga (versión plana): F = (x, y)/(x² + y²). El dominio también tiene un agujero en el origen, pero el campo es conservativo, con f = ln√(x² + y²). La circulación es 0 aunque la curva rodee la carga: lo que decide es que exista f.'}
+];
+const LF={f:LF_FIELDS[0],mode:'loop',c:[0.9,0.5],r:0.8,A:[-2,-1.6],B:[2.2,0.6],K:[-1.6,2],drag:null,ang:0,raf:null,t0:null,bg:null,P:null};
+const lfIn=(P,x,y)=>x>P.x0&&x<P.x1&&y>P.y0&&y<P.y1;
+function lfBez(u){const {A,B,K}=LF;const a=(1-u)*(1-u),b=2*u*(1-u),c=u*u;return [a*A[0]+b*K[0]+c*B[0],a*A[1]+b*K[1]+c*B[1]];}
+function lfBezD(u){const {A,B,K}=LF;return [2*(1-u)*(K[0]-A[0])+2*u*(B[0]-K[0]),2*(1-u)*(K[1]-A[1])+2*u*(B[1]-K[1])];}
+function lfWork(r,d,N){let s=0;for(let i=0;i<N;i++){const u=(i+0.5)/N,p=r(u),q=d(u),F=LF.f.F(p[0],p[1]);s+=(F[0]*q[0]+F[1]*q[1])/N;}return s;}
+function lfNearOrigin(r,N){let m=1e9;for(let i=0;i<=N;i++){const p=r(i/N);m=Math.min(m,Math.hypot(p[0],p[1]));}return m;}
+function lfInPoly(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c;}return c;}
+function lfStatic(){
+  const cv=$('#lfc'),P=plane(cv,[-3,3,-2.4,2.4],{equal:true,minH:300,maxH:440});if(!P)return;LF.P=P;const g=P.g,f=LF.f;
+  P.axes('x','y');P.clip();
+  // fondo: rot F
+  const st=6,ca=tok('--accent'),cn=tok('--num');let mx=0;const cells=[];
+  for(let px=P.pad.l;px<P.W-P.pad.r;px+=st)for(let py=P.pad.t;py<P.H-P.pad.b;py+=st){const x=P.ix(px+st/2),y=P.iy(py+st/2),c=f.rot(x,y);mx=Math.max(mx,abs(c));cells.push([px,py,c]);}
+  if(mx>1e-9)cells.forEach(([px,py,c])=>{if(abs(c)<1e-9)return;g.fillStyle=rgba(c>0?ca:cn,0.05+0.2*abs(c)/mx);g.fillRect(px,py,st,st);});
+  // flechas
+  const nx=19,cell=(P.x1-P.x0)/nx,pts=[];for(let i=0;i<nx;i++)for(let j=0;j*cell<P.y1-P.y0;j++){const x=P.x0+cell*(i+0.5),y=P.y0+cell*(j+0.5);if(f.sing&&x*x+y*y<0.06)continue;const F=f.F(x,y),m=Math.hypot(F[0],F[1]);pts.push([x,y,F,m]);}
+  const ms=pts.map(p=>p[3]).sort((a,b)=>a-b),ref=ms[Math.floor(0.7*(ms.length-1))]||1,col=rgba(tok('--muted'),0.8);
+  pts.forEach(([x,y,F,m])=>{if(m<1e-12)return;const k=Math.min(1,m/ref)*0.8*cell/m;lnArrow(g,P.X(x-F[0]*k/2),P.Y(y-F[1]*k/2),P.X(x+F[0]*k/2),P.Y(y+F[1]*k/2),col,1.1,5.5);});
+  if(f.sing){g.beginPath();g.arc(P.X(0),P.Y(0),6,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--ink');g.lineWidth=1.6;g.stroke();P.label(f.id==='vor'?'alambre':'carga',0.12,-0.22,'l',tok('--muted'));}
+  g.restore();
+  const dpr=window.devicePixelRatio||1;if(!LF.bg)LF.bg=document.createElement('canvas');LF.bg.width=cv.width;LF.bg.height=cv.height;
+  const bg=LF.bg.getContext('2d');bg.setTransform(1,0,0,1,0,0);bg.clearRect(0,0,cv.width,cv.height);bg.drawImage(cv,0,0);LF.dpr=dpr;
+  lfFrame();lfNumbers();
+}
+function lfCurveColored(g,P,r,d,N){for(let i=0;i<N;i++){const u0=i/N,u1=(i+1)/N,um=(i+0.5)/N,p=r(um),q=d(um),F=LF.f.F(p[0],p[1]),w=F[0]*q[0]+F[1]*q[1],a=r(u0),b=r(u1);
+  g.strokeStyle=abs(w)<1e-9*Math.hypot(...q)?tok('--muted'):w>0?tok('--accent'):tok('--num');g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(P.X(a[0]),P.Y(a[1]));g.lineTo(P.X(b[0]),P.Y(b[1]));g.stroke();}}
+function lfFrame(){
+  const P=LF.P,cv=$('#lfc');if(!P||!LF.bg)return;const g=P.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(LF.bg,0,0);g.setTransform(LF.dpr,0,0,LF.dpr,0,0);
+  g.save();g.beginPath();g.rect(P.pad.l,P.pad.t,P.pw,P.ph);g.clip();
+  const f=LF.f,ink=tok('--ink');let wc;
+  if(LF.mode==='loop'){const [cx,cy]=LF.c,R=LF.r,r=u=>[cx+R*cos(2*PI*u),cy+R*sin(2*PI*u)],d=u=>[-2*PI*R*sin(2*PI*u),2*PI*R*cos(2*PI*u)];
+    g.beginPath();g.arc(P.X(cx),P.Y(cy),R*(P.X(1)-P.X(0)),0,7);g.fillStyle=rgba(tok('--accent'),0.07);g.fill();
+    lfCurveColored(g,P,r,d,180);
+    [0.125,0.625].forEach(u=>{const p=r(u),q=d(u),L=Math.hypot(q[0],q[1]),X=P.X(p[0]),Y=P.Y(p[1]);lnArrow(g,X-q[0]/L*8,Y+q[1]/L*8,X+q[0]/L*8,Y-q[1]/L*8,ink,2,10);});
+    wc=[cx,cy];}
+  else{const N=200;const poly=[];for(let i=0;i<=N;i++)poly.push(lfBez(i/N));
+    P.path(poly.concat([LF.A]),true);g.fillStyle=rgba(tok('--accent'),0.08);g.fill();
+    g.save();g.setLineDash([7,5]);lfCurveColored(g,P,u=>[LF.A[0]+(LF.B[0]-LF.A[0])*u,LF.A[1]+(LF.B[1]-LF.A[1])*u],()=>[LF.B[0]-LF.A[0],LF.B[1]-LF.A[1]],60);g.restore();
+    lfCurveColored(g,P,lfBez,lfBezD,160);
+    const p=lfBez(0.5),q=lfBezD(0.5),L=Math.hypot(...q),X=P.X(p[0]),Y=P.Y(p[1]);lnArrow(g,X-q[0]/L*8,Y+q[1]/L*8,X+q[0]/L*8,Y-q[1]/L*8,ink,2,10);
+    g.strokeStyle=tok('--muted');g.lineWidth=1;g.setLineDash([2,3]);g.beginPath();g.moveTo(P.X(LF.A[0]),P.Y(LF.A[1]));g.lineTo(P.X(LF.K[0]),P.Y(LF.K[1]));g.lineTo(P.X(LF.B[0]),P.Y(LF.B[1]));g.stroke();g.setLineDash([]);
+    [[LF.A,'A'],[LF.B,'B']].forEach(([p,l])=>{g.beginPath();g.arc(P.X(p[0]),P.Y(p[1]),7,0,7);g.fillStyle=ink;g.fill();P.label(l,p[0]+0.12,p[1]+0.18,'l');});
+    g.beginPath();g.arc(P.X(LF.K[0]),P.Y(LF.K[1]),8,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--edge');g.lineWidth=2.5;g.stroke();P.label('arrastre',LF.K[0]+0.15,LF.K[1],'l',tok('--edge'));
+    wc=lfBez(0.5);}
+  // rueda de paletas
+  const [wx,wy]=wc,R=16,X=P.X(wx),Y=P.Y(wy);g.strokeStyle=ink;g.lineWidth=1.6;g.beginPath();g.arc(X,Y,4,0,7);g.stroke();
+  for(let k=0;k<4;k++){const a=LF.ang+k*PI/2,ex2=X+R*cos(a),ey2=Y-R*sin(a);g.beginPath();g.moveTo(X+4*cos(a),Y-4*sin(a));g.lineTo(ex2,ey2);g.stroke();g.fillStyle=tok('--edge');g.fillRect(ex2-2.5,ey2-2.5,5,5);}
+  g.restore();
+}
+function lfLoop(ts){
+  if(!$('#lfanim').checked||$('#topic-linea').hidden||$('#tab-calculo').hidden){LF.raf=null;LF.t0=null;return;}
+  const dt=LF.t0==null?0:Math.min(0.05,(ts-LF.t0)/1000);LF.t0=ts;const w=LF.mode==='loop'?LF.c:lfBez(0.5);
+  const near=LF.f.sing&&Math.hypot(w[0],w[1])<0.2;const om=near?0:LF.f.rot(w[0],w[1])/2;LF.ang+=om*dt*1.6;lfFrame();LF.raf=requestAnimationFrame(lfLoop);}
+function lfStart(){if(!LF.raf&&$('#lfanim').checked)LF.raf=requestAnimationFrame(lfLoop);}
+function lfNumbers(){
+  const f=LF.f,kv=$('#lfkv');let html='',read='';
+  if(LF.mode==='loop'){const [cx,cy]=LF.c,R=LF.r,r=u=>[cx+R*cos(2*PI*u),cy+R*sin(2*PI*u)],d=u=>[-2*PI*R*sin(2*PI*u),2*PI*R*cos(2*PI*u)];
+    const dO=Math.hypot(cx,cy),onO=f.sing&&abs(dO-R)<0.07,inO=f.sing&&dO<R;
+    const W=onO?NaN:lfWork(r,d,1440);
+    const DI=simpson(rr=>simpson(t=>f.rot(cx+rr*cos(t),cy+rr*sin(t))*rr,0,2*PI,48),0,R,32);
+    html='<dt>Trabajo en una vuelta antihoraria ∮ F·dα</dt><dd>'+(onO?'—':numF(W))+'</dd><dt>∬<sub>D</sub> rot F dA (Green)</dt><dd>'+(inO||onO?'no aplica':numF(DI))+'</dd><dt>rot F en el centro</dt><dd>'+(f.sing&&dO<0.2?'—':numF(f.rot(cx,cy)))+'</dd>';
+    read=onO?'El círculo pasa por el origen, donde F no está definido: la integral no existe.':
+      inO?'El círculo rodea el origen, donde F no está definido. El disco D contiene un punto fuera del dominio, así que <b>Green no se aplica</b>. '+(f.id==='vor'?'La circulación es 2π para cualquier curva que rodee una vez el alambre (ley de Ampère): mueva o agrande el círculo y compruebe que no cambia.':'Aun así la circulación es 0, porque F = ∇f en todo el dominio: el teorema fundamental no necesita que el dominio sea simplemente conexo.'):
+      f.cons?'Campo conservativo: el trabajo en la curva cerrada es 0. Lo que la fuerza aporta en el tramo azul lo quita en el naranja. También rot F = 0, y Green da lo mismo.':
+      'Green: la circulación (trabajo en una vuelta) es igual a la suma de la rotación local dentro del disco. Mueva el círculo'+(f.id==='rio'?' hacia arriba o hacia abajo: cambia de signo con y.':' o cambie el radio: el trabajo es 2 · área = 2πr².');}
+  else{const seg=u=>[LF.A[0]+(LF.B[0]-LF.A[0])*u,LF.A[1]+(LF.B[1]-LF.A[1])*u],segD=()=>[LF.B[0]-LF.A[0],LF.B[1]-LF.A[1]];
+    const bad=f.sing&&(lfNearOrigin(lfBez,400)<0.07||lfNearOrigin(seg,200)<0.07);
+    const W1=bad?NaN:lfWork(lfBez,lfBezD,1600),W2=bad?NaN:lfWork(seg,segD,800);
+    const poly=[];for(let i=0;i<=240;i++)poly.push(lfBez(i/240));let sa=0;for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length];sa+=a[0]*b[1]-b[0]*a[1];}
+    const orient=sa>0?1:-1,inO=f.sing&&lfInPoly(poly,0,0);
+    let xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),n=140,DI=0;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=x0+(x1-x0)*(i+0.5)/n,y=y0+(y1-y0)*(j+0.5)/n;if(lfInPoly(poly,x,y))DI+=f.rot(x,y);}DI*=(x1-x0)*(y1-y0)/(n*n);
+    html='<dt>W por el camino curvo (A → B)</dt><dd>'+numF(W1)+'</dd><dt>W por el segmento (A → B)</dt><dd>'+numF(W2)+'</dd>'+(f.pot?'<dt>f(B) − f(A)</dt><dd>'+numF(f.pot(...LF.B)-f.pot(...LF.A))+'</dd>':'')+
+      '<dt>Diferencia = ∮ por el lazo cerrado</dt><dd>'+numF(W1-W2)+'</dd><dt>'+(orient>0?'':'−')+'∬ rot F dA en la región encerrada</dt><dd>'+(inO?'no aplica':numF(orient*DI))+'</dd>';
+    read=bad?'Un camino pasa por el origen, donde F no está definido. Aleje el punto de control.':
+      (f.cons?'<b>Independencia del camino.</b> Arrastre el punto naranja: el camino curvo cambia, pero su trabajo sigue igual al del segmento, y ambos valen f(B) − f(A). La diferencia es 0 porque recorrer el camino curvo y volver por el segmento es una curva cerrada, y un campo conservativo da 0 en toda curva cerrada.':
+      '<b>El trabajo depende del camino.</b> Arrastre el punto naranja y vea cómo cambia el trabajo del camino curvo, mientras el del segmento queda fijo. Ir por el camino curvo y volver por el segmento forma una curva cerrada. Por Green, la diferencia es la rotación total en la región sombreada (con signo + si el lazo es antihorario).')+
+      (inO?' La región encerrada contiene el origen: allí Green no se aplica'+(f.id==='vor'?', y la diferencia vale ±2π.':', pero la diferencia sigue siendo 0 porque existe f.'):'');}
+  kv.innerHTML=html;$('#lfread').innerHTML='<b>'+f.n+'.</b> '+f.txt+'<br><br>'+read;
+  $('#lfh').textContent=LF.mode==='loop'?'Curva cerrada: un círculo recorrido en sentido antihorario':'Dos caminos de A a B: uno curvo (continuo) y el segmento (segmentado)';
+  $('#lfhint').textContent=LF.mode==='loop'?'Arrastre el círculo':'Arrastre A, B o el punto naranja';
+  $('#lfrbox').hidden=LF.mode!=='loop';
+  $('#lfleg').innerHTML='<span><span class="sw pos"></span>la fuerza ayuda al movimiento (F·T &gt; 0)</span><span><span class="sw neg"></span>la fuerza se opone (F·T &lt; 0)</span><span><span class="sw" style="background:var(--muted)"></span>flechas del campo</span>'+(LF.f.cons?'':'<span>fondo: signo de rot F (azul +, naranja −)</span>')+'<span>rueda de paletas: gira según rot F / 2</span>';
+}
+function lfSetup(){
+  const s=$('#lfsel');s.innerHTML=LF_FIELDS.map((f,i)=>'<option value="'+i+'">'+f.n+'</option>').join('');
+  s.addEventListener('change',e=>{LF.f=LF_FIELDS[+e.target.value];LF.ang=0;lfStatic();lfStart();});
+  $('#lfmode').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{LF.mode=b.dataset.m;$('#lfmode').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));lfFrame();lfNumbers();lfStart();}));
+  $('#lfr').addEventListener('input',e=>{LF.r=e.target.value/100;$('#lfrv').textContent=LF.r.toFixed(2);lfFrame();lfNumbers();});$('#lfrv').textContent=LF.r.toFixed(2);
+  $('#lfanim').addEventListener('change',lfStart);
+  const cv=$('#lfc'),pos=ev=>{const r=cv.getBoundingClientRect();return [LF.P.ix(ev.clientX-r.left),LF.P.iy(ev.clientY-r.top)];};
+  cv.addEventListener('pointerdown',ev=>{if(!LF.P)return;const [x,y]=pos(ev);
+    if(LF.mode==='loop'){LF.drag='c';LF.off=[LF.c[0]-x,LF.c[1]-y];if(Math.hypot(LF.off[0],LF.off[1])>LF.r+0.3)LF.off=[0,0];}
+    else{let best=null,bd=1e9;[['A',LF.A],['B',LF.B],['K',LF.K]].forEach(([k,p])=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=k;}});LF.drag=best;LF.off=[0,0];}
+    cv.setPointerCapture(ev.pointerId);ev.preventDefault();lfMove(x,y);});
+  cv.addEventListener('pointermove',ev=>{if(!LF.drag||!LF.P)return;const [x,y]=pos(ev);lfMove(x,y);});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{LF.drag=null;}));
+  lfStatic();lfStart();
+}
+function lfMove(x,y){const P=LF.P,cl=(v,a,b)=>Math.max(a,Math.min(b,v));x=cl(x,P.x0+0.1,P.x1-0.1);y=cl(y,P.y0+0.1,P.y1-0.1);
+  if(LF.drag==='c')LF.c=[x+LF.off[0],y+LF.off[1]];else if(LF.drag)LF[LF.drag]=[x,y];lfFrame();lfNumbers();}
+const LN={it:null,v3:false,pi:0,u:0.35,stop:null,V:null,PA:null,P2:null,fs:1,cache:{}};
 const lnBy=id=>LN_ITEMS.find(x=>x.id===id);
 const lnDot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),lnN=a=>Math.hypot(...a),lnP3=p=>p.length===3?p:[p[0],p[1],0];
 function lnD(r,t,h){const p=r(t+h),q=r(t-h);return p.map((v,i)=>(v-q[i])/(2*h));}
@@ -3128,7 +3400,8 @@ function lnArrow(g,x0,y0,x1,y1,col,w,hs){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx
   g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*hs-uy*hs*0.45,y1-uy*hs+ux*hs*0.45);g.lineTo(x1-ux*hs+uy*hs*0.45,y1-uy*hs-ux*hs*0.45);g.closePath();g.fill();}
 const lnV=v=>'('+v.map(fmtS).join(', ')+')';
 function lnSamp(pc,N){const o=[];for(let i=0;i<=N;i++)o.push(pc.r(pc.a+(pc.b-pc.a)*i/N));return o;}
-function lnIs3(it){return it.view==='3d'||it.dim===3;}
+function lnIs3(it){return it.view==='3d'||it.dim===3||(!!it.curl&&LN.v3);}
+const lnInD=it=>it.paths[LN.pi].inD||it.inD,lnGreen=it=>{const p=it.paths[LN.pi];return p.green!=null?p.green:it.green;};
 
 /* ---------- vista 2D ---------- */
 function lnContours(P,it){
@@ -3151,12 +3424,30 @@ function lnField(P,it){
   const col=rgba(tok('--muted'),0.75);
   pts.forEach(([x,y,F,m])=>{if(m<1e-12)return;const k=Math.min(1,m/ref)*0.85*cell/m;lnArrow(P.g,P.X(x-F[0]*k/2),P.Y(y-F[1]*k/2),P.X(x+F[0]*k/2),P.Y(y+F[1]*k/2),col,1.1,5.5);});}
 function lnStroke(P,path,col,w,dash){const g=P.g;g.save();g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';if(dash)g.setLineDash(dash);path.pcs.forEach(pc=>{P.path(lnSamp(pc,240));g.stroke();});g.restore();}
+function lnWheels(P,it,mx){if(!mx)return;const g=P.g,inD=lnInD(it),n=9,dx=(P.x1-P.x0)/n,cellPx=P.X(dx)-P.X(0);
+  for(let i=0;i<n;i++)for(let j=0;j*dx<P.y1-P.y0;j++){const x=P.x0+dx*(i+0.5),y=P.y0+dx*(j+0.5);if(!inD(x,y))continue;const c=it.curl(x,y);if(abs(c)<1e-9*mx)continue;
+    const X=P.X(x),Y=P.Y(y),rr=cellPx*0.32*(0.35+0.65*abs(c)/mx),col=c>0?tok('--accent'):tok('--num'),a0=0.4,a1=2*PI-0.4;g.save();g.strokeStyle=col;g.fillStyle=col;g.globalAlpha=0.85;g.lineWidth=1.5;
+    g.beginPath();if(c>0)g.arc(X,Y,rr,-a0,-a1,true);else g.arc(X,Y,rr,a0,a1,false);g.stroke();
+    const ae=c>0?-a1:a1,ex2=X+rr*cos(ae),ey2=Y+rr*sin(ae),tx=c>0?sin(ae):-sin(ae),ty=c>0?-cos(ae):cos(ae),h=Math.max(4,rr*0.55);
+    g.beginPath();g.moveTo(ex2+tx*h*0.6,ey2+ty*h*0.6);g.lineTo(ex2-tx*h*0.4-ty*h*0.45,ey2-ty*h*0.4+tx*h*0.45);g.lineTo(ex2-tx*h*0.4+ty*h*0.45,ey2-ty*h*0.4-tx*h*0.45);g.closePath();g.fill();g.restore();}}
+function lnCurl3(V,it,L){const inD=lnInD(it),b=it.bb,n=90,hx=(b[1]-b[0])/n,hy=(b[3]-b[2])/n;let mx=0;const H=[];
+  for(let j=0;j<=n;j++){const row=[];for(let i=0;i<=n;i++){const x=b[0]+hx*i,y=b[2]+hy*j,v=inD(x,y)?it.curl(x,y):null;if(v!=null)mx=Math.max(mx,abs(v));row.push(v);}H.push(row);}
+  const k=mx?0.4*L/mx:0;LN.ck=Number((k||1).toPrecision(2));const kk=k?LN.ck:0;let z0=0,z1=0;
+  const pos=[],col=[],c0=new THREE.Color(tok('--panel')),ca=new THREE.Color(tok('--accent')),cn=new THREE.Color(tok('--num'));
+  const push=(x,y,v)=>{const z=v*kk;z0=Math.min(z0,z);z1=Math.max(z1,z);pos.push(x,y,z);const c=c0.clone().lerp(v>=0?ca:cn,0.35+0.65*(mx?abs(v)/mx:0));col.push(c.r,c.g,c.b);};
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=H[j][i],bq=H[j][i+1],c=H[j+1][i],d=H[j+1][i+1];if(a==null||bq==null||c==null||d==null)continue;const X=b[0]+hx*i,Y=b[2]+hy*j;
+    push(X,Y,a);push(X+hx,Y,bq);push(X+hx,Y+hy,d);push(X,Y,a);push(X+hx,Y+hy,d);push(X,Y+hy,c);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.computeVertexNormals();
+  V.root.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,transparent:true,opacity:0.8,depthWrite:false})));
+  const ink=new THREE.Color(tok('--ink')),path=it.paths[LN.pi],posts=[];path.pcs.forEach(pc=>lnSamp(pc,24).forEach(p=>{const v=it.curl(p[0],p[1]);posts.push(p[0],p[1],0,p[0],p[1],v*kk);}));
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(posts,3));V.root.add(new THREE.LineSegments(pg,new THREE.LineBasicMaterial({color:ink,transparent:true,opacity:0.35})));
+  LN.cz=[z0,z1];}
 function lnDraw(){
   const it=LN.it;if(!it||lnIs3(it))return;const cv=$('#lnc'),P=plane(cv,it.bb,{equal:true,minH:300,maxH:470});if(!P)return;LN.P2=P;const g=P.g;
   P.axes('x','y');P.clip();
   if(it.curl){const st=4;let mx=0;const cells=[];
-    for(let px=P.pad.l;px<P.W-P.pad.r;px+=st)for(let py=P.pad.t;py<P.H-P.pad.b;py+=st){const x=P.ix(px+st/2),y=P.iy(py+st/2);if(!it.inD(x,y))continue;const c=it.curl(x,y);mx=Math.max(mx,abs(c));cells.push([px,py,c]);}
-    const ca=tok('--accent'),cn=tok('--num');cells.forEach(([px,py,c])=>{g.fillStyle=rgba(c>=0?ca:cn,0.08+0.34*(mx?abs(c)/mx:0.5));g.fillRect(px,py,st,st);});}
+    for(let px=P.pad.l;px<P.W-P.pad.r;px+=st)for(let py=P.pad.t;py<P.H-P.pad.b;py+=st){const x=P.ix(px+st/2),y=P.iy(py+st/2);if(!lnInD(it)(x,y))continue;const c=it.curl(x,y);mx=Math.max(mx,abs(c));cells.push([px,py,c]);}
+    const ca=tok('--accent'),cn=tok('--num');cells.forEach(([px,py,c])=>{g.fillStyle=rgba(c>=0?ca:cn,0.08+0.3*(mx?abs(c)/mx:0.5));g.fillRect(px,py,st,st);});lnWheels(P,it,mx);}
   if(it.pot)lnContours(P,it);
   lnField(P,it);
   if(it.dom){g.save();g.beginPath();g.arc(P.X(0),P.Y(0),5,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--ink');g.lineWidth=1.4;g.stroke();g.restore();}
@@ -3201,11 +3492,13 @@ function ln3Build(){
     const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
     V.root.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true})));}
   else path.pcs.forEach(pc=>V.root.add(line3(lnSamp(pc,300).map(lnP3),acc,1)));
-  if(it.kind==='v'){let mx=0;const S=[];it.paths.forEach((pa,i)=>{if(i!==LN.pi)return;pa.pcs.forEach(pc=>{for(let j=0;j<=10;j++){const p=lnP3(pc.r(pc.a+(pc.b-pc.a)*j/10)),F=it.F(...p);if(F.every(isFinite)){S.push([p,F]);mx=Math.max(mx,lnN(F));}}});});
+  if(it.curl&&LN.v3)lnCurl3(V,it,L);
+  if(it.kind==='v'){let mx=0;const S=[];it.paths.forEach((pa,i)=>{if(i!==LN.pi)return;pa.pcs.forEach(pc=>{for(let j=0;j<=10;j++){const p=lnP3(pc.r(pc.a+(pc.b-pc.a)*j/10)),F=lnP3(it.F(...p));if(F.every(isFinite)){S.push([p,F]);mx=Math.max(mx,lnN(F));}}});});
     LN.fs3=0.16*L/(mx||1);S.forEach(([p,F])=>lnArrow3(V.root,p,F.map(v=>v*LN.fs3),mut,L));}
   const A=lnP3(path.pcs[0].r(path.pcs[0].a)),pl=path.pcs[path.pcs.length-1],B=lnP3(pl.r(pl.b));
   [[A,'A'],[B,'B']].forEach(([p,l])=>{const s=label3(l,tok('--ink'),L*0.08);s.position.set(p[0],p[1],p[2]+L*0.06);V.root.add(s);const d=new THREE.Mesh(new THREE.SphereGeometry(L*0.012,12,10),new THREE.MeshBasicMaterial({color:new THREE.Color(tok('--ink'))}));d.position.set(...p);V.root.add(d);});
-  axes3(V,bb,['x','y','z']);frame3(V,bb,it.cam?new THREE.Vector3(...it.cam):new THREE.Vector3(1.5,-1.9,1.1),2.9);
+  if(it.curl&&LN.v3){bb[4]=Math.min(bb[4],LN.cz[0]);bb[5]=Math.max(bb[5],LN.cz[1]);}
+  axes3(V,bb,['x','y',it.curl&&LN.v3?'rot F':'z']);frame3(V,bb,it.cam?new THREE.Vector3(...it.cam):new THREE.Vector3(1.5,-1.9,1.1),2.9);
   ln3Dyn();
 }
 function ln3Dyn(){
@@ -3216,7 +3509,7 @@ function ln3Dyn(){
   let k=-1,seg=[];done.forEach(w=>{if(w.k!==k){if(seg.length>1)V.dyn.add(line3(seg,edge,1));seg=[];k=w.k;}seg.push(lnP3(w.p));});if(seg.length>1)V.dyn.add(line3(seg,edge,1));
   const s=new THREE.Mesh(new THREE.SphereGeometry(L*0.02,16,12),new THREE.MeshBasicMaterial({color:edge}));s.position.set(...p);V.dyn.add(s);
   const T=lnP3(r.d),tn=lnN(T)||1;lnArrow3(V.dyn,p,T.map(v=>v/tn*L*0.14),new THREE.Color(tok('--ink')),L);
-  if(it.kind==='v'){const F=it.F(...p);if(F.every(isFinite))lnArrow3(V.dyn,p,F.map(v=>v*LN.fs3*1.5),new THREE.Color(tok('--im')),L);}
+  if(it.kind==='v'){const F=lnP3(it.F(...p));if(F.every(isFinite))lnArrow3(V.dyn,p,F.map(v=>v*LN.fs3*1.5),new THREE.Color(tok('--im')),L);}
   V.render();
 }
 
@@ -3237,7 +3530,7 @@ function lnChart(){
   $('#lnkv').innerHTML='<dt>Acumulado hasta el punto</dt><dd>'+numF(r.acc)+'</dd><dt>Total (numérica)</dt><dd>'+numF(D.tot)+'</dd><dt>Valor exacto</dt><dd>'+numF(path.exact)+'</dd>'+
     (it.kind==='s'?'<dt>Longitud de la curva ∫ ds</dt><dd>'+numF(D.len)+'</dd>':'')+
     (it.pot?'<dt>f(B) − f(A) (teorema fundamental)</dt><dd>'+numF(it.pot(...B)-it.pot(...A))+'</dd>':'')+
-    (it.curl?'<dt>∬<sub>D</sub> (∂Q/∂x − ∂P/∂y) dA (Green)</dt><dd>'+numF(it.green)+'</dd>':'');
+    (it.curl&&lnGreen(it)!=null?'<dt>∬<sub>D</sub> (∂Q/∂x − ∂P/∂y) dA (Green)</dt><dd>'+numF(lnGreen(it))+'</dd>':'');
 }
 function lnRead(){
   const it=LN.it,r=lnRow(),path=it.paths[LN.pi],pc=path.pcs[r.k],p=lnP3(r.p);let s='<b>t = '+fmtS(r.t)+'</b>'+(path.pcs.length>1?' (tramo C<sub>'+(r.k+1)+'</sub>)':'')+'. Punto α(t) = '+lnV(r.p)+', velocidad α′(t) = '+lnV(r.d)+', rapidez ‖α′(t)‖ = '+fmtS(r.sp)+'.';
@@ -3258,6 +3551,8 @@ function lnLegend(){const it=LN.it,three=lnIs3(it);
     (it.fence?'<span><span class="sw pos" style="opacity:.5"></span>valla de altura '+it.ftex.replace('^2','²')+' (escala vertical ×'+numF(LN.fk)+'); su área es la integral</span>':'')+
     (it.kind==='s'&&!it.fence?'<span>color de la curva: valor de f (más intenso = mayor)</span>':'')+
     (it.dom?'<span>○ origen, fuera del dominio</span>':'');
+  if(it.curl&&LN.v3)$('#lnleg').innerHTML+='<span><span class="sw pos" style="opacity:.7"></span>superficie z = ∂Q/∂x − ∂P/∂y sobre D (escala ×'+numF(LN.ck)+'): su volumen con signo es la circulación</span>';
+  else if(it.curl)$('#lnleg').innerHTML+='<span>↻ ruedas: sentido y tamaño de la rotación local</span>';
   $('#lnhint').textContent=three?'Arrastre para girar, rueda para acercar':'Haga clic sobre la curva para mover el punto';}
 function lnView(){
   const it=LN.it,three=lnIs3(it);$('#lnbox2').hidden=three;$('#ln3d').hidden=!three;
@@ -3265,6 +3560,7 @@ function lnView(){
 function lnSet(u){LN.u=clamp(u,0,1);$('#lns').value=Math.round(LN.u*1000);if(lnIs3(LN.it))ln3Dyn();else lnDraw();lnChart();lnRead();}
 function lnStop(){if(LN.stop){LN.stop();LN.stop=null;}const b=$('#lnplay');if(b)b.textContent='Recorrer';}
 function lnSelect(id){const it=lnBy(id);if(!it)return;lnStop();LN.it=it;LN.pi=0;LN.u=0.35;$('#lns').value=350;markBar($('#lnbar'),id);renderWorked($('#lnworked'),it);
+  LN.v3=false;const vt=$('#lnvt');vt.hidden=!it.curl;vt.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='0'));
   const c=$('#lnctl');if(it.paths.length>1){c.hidden=false;c.innerHTML='<div class="field"><label for="lnpath">Trayectoria</label><select id="lnpath">'+it.paths.map((p,i)=>'<option value="'+i+'">'+p.n+'</option>').join('')+'</select></div>';
     $('#lnpath').addEventListener('change',e=>{LN.pi=+e.target.value;lnForm();lnView();});}else{c.hidden=true;c.innerHTML='';}
   lnForm();lnView();}
@@ -3277,9 +3573,9 @@ function boot(topic){
   if(topic==='calculo-fem'&&!BOOT.fe){BOOT.fe=true;feSetup();}
   if(topic==='calculo-esfericas'&&!BOOT.sp){BOOT.sp=true;buildBar($('#spbar'),SP_ITEMS,spSelect);spSelect(SP_ITEMS[0].id);}
   if(topic==='calculo-triples'&&!BOOT.tr){BOOT.tr=true;buildBar($('#trbar'),TR_ITEMS,trSelect);trSelect(TR_ITEMS[0].id);}
-  if(topic==='calculo-linea'&&!BOOT.ln){BOOT.ln=true;buildBar($('#lnbar'),LN_ITEMS,lnSelect);lnSelect(LN_ITEMS[0].id);typeset($('#topic-linea .lnideas'));typeset($('#topic-linea header'));}
+  if(topic==='calculo-linea'&&!BOOT.ln){BOOT.ln=true;buildBar($('#lnbar'),LN_ITEMS,lnSelect);lnSelect(LN_ITEMS[0].id);lfSetup();typeset($('#topic-linea .lnideas'));typeset($('#topic-linea .lfield'));typeset($('#topic-linea .lnregs'));typeset($('#topic-linea header'));}
 }
-window.addEventListener('calctopic',ev=>{const t=ev.detail;if(t!=='calculo-iteradas'&&IT.stop){IT.stop();IT.stop=null;$('#itplay').textContent='Barrer';}if(t!=='calculo-cambio')cvStopAll();if(t!=='calculo-esfericas')spStop();if(t!=='calculo-linea')lnStop();boot(t);});
+window.addEventListener('calctopic',ev=>{const t=ev.detail;if(t!=='calculo-iteradas'&&IT.stop){IT.stop();IT.stop=null;$('#itplay').textContent='Barrer';}if(t!=='calculo-cambio')cvStopAll();if(t!=='calculo-esfericas')spStop();if(t!=='calculo-linea')lnStop();boot(t);if(t==='calculo-linea'&&BOOT.ln)lfStart();});
 $('#its').addEventListener('input',e=>itSetS(e.target.value/1000));
 $('#itplay').addEventListener('click',itPlay);
 ['pointerdown','pointermove'].forEach(tp=>{
@@ -3290,6 +3586,7 @@ $('#itplay').addEventListener('click',itPlay);
 $('#trs').addEventListener('input',e=>trSetS(e.target.value/1000));
 $('#trplay').addEventListener('click',()=>{if(TR.stop){TR.stop();TR.stop=null;$('#trplay').textContent='Barrer';return;}$('#trplay').textContent='Detener';TR.stop=animate(4500,u=>trSetS(u),()=>{TR.stop=null;$('#trplay').textContent='Barrer';});});
 $('#lns').addEventListener('input',e=>{lnStop();lnSet(e.target.value/1000);});
+$('#lnvt').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{LN.v3=b.dataset.v==='1';$('#lnvt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));lnView();}));
 $('#lnplay').addEventListener('click',()=>{if(LN.stop){lnStop();return;}$('#lnplay').textContent='Detener';const u0=LN.u>=0.999?0:LN.u;LN.stop=animate(6000*(1-u0)+300,u=>lnSet(u0+(1-u0)*u),()=>{LN.stop=null;$('#lnplay').textContent='Recorrer';});});
 ['pointerdown','pointermove'].forEach(tp=>{
   $('#lna').addEventListener(tp,ev=>{if(tp==='pointermove'&&!(ev.buttons&1))return;const P=LN.PA;if(!P||!LN.it)return;const r=$('#lna').getBoundingClientRect(),D=lnTable(LN.it,LN.pi);lnStop();lnSet(P.ix(ev.clientX-r.left)/D.T);});
@@ -3312,12 +3609,12 @@ $('#cvtplay').addEventListener('click',()=>{if(CV.stopT){cvStopAll();return;}cvS
 $('#cvsplay').addEventListener('click',()=>{if(CV.stopS){cvStopAll();return;}cvStopAll();$('#cvsplay').textContent='Detener';
   CV.stopS=animate(4000,u=>{CV.sw=u;$('#cvs').value=Math.round(u*1000);cvDraw();},()=>{CV.stopS=null;$('#cvsplay').textContent='Barrer';});});
 [['uv','#cvuv'],['xy','#cvxy']].forEach(([w,s])=>{$(s).addEventListener('pointermove',ev=>cvHover(ev,w));$(s).addEventListener('pointerleave',cvLeave);$(s).addEventListener('pointerdown',ev=>cvHover(ev,w));});
-const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();}});
-['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna'].forEach(s=>ro.observe($(s).parentElement));
+const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();if(LF.P)lfStatic();}});
+['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna','#lfc'].forEach(s=>ro.observe($(s).parentElement));
 $('#feconv').addEventListener('pointermove',feConvTip);$('#feconv').addEventListener('pointerleave',()=>{$('#fetip').hidden=true;});
 const mq=window.matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',retheme):mq.addListener(retheme));
 new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();}}
+function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();if(LF.P)lfStatic();}}
 const h=location.hash.slice(1);if(h.startsWith('calculo-'))boot(h);
 })();
 </script>

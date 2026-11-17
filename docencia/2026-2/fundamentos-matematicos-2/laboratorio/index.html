@@ -305,6 +305,34 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .site-name{font:600 20px/1.2 var(--display);margin:4px 0 0}
 .methods .slider{grid-template-columns:auto 1fr 7ch}
 /* ---------- Cálculo: temas iteradas / cambio de variables / triples ---------- */
+.lfield{margin-bottom:16px}
+.lfgrid{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:16px 28px;align-items:start}
+@media (max-width:1000px){.lfgrid{grid-template-columns:minmax(0,1fr)}}
+.lftext{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lftext p{margin:0;max-width:68ch;font-size:14.5px}
+.lftext mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.lfctl{grid-template-columns:minmax(0,1fr)}
+#lfc{cursor:grab}
+.tagc{font-weight:600}.tagc.pos{color:var(--accent)}.tagc.neg{color:var(--num)}
+.lnregs{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.regfigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 22px}
+.regfigs figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.regfigs figure>svg{width:100%;max-width:260px;height:auto}
+.regfigs figcaption{font-size:14px;max-width:46ch}
+.regfigs .rg{fill:var(--accent-weak);stroke:var(--accent);stroke-width:1.6}
+.regfigs .lp{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+.regfigs .lp2{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3;opacity:.6}
+.regfigs .lp3{fill:var(--ink)}
+.regfigs .hole{fill:var(--panel);stroke:var(--accent);stroke-width:1.6}
+.regfigs .pa{fill:none;stroke:var(--edge);stroke-width:2}
+.regfigs .pa.bad{stroke-dasharray:5 4}
+.regfigs .ob{fill:none;stroke:var(--edge);stroke-width:2.2}
+.regfigs .oh{fill:var(--edge)}
+.regfigs .tx{fill:var(--ink);font:600 15px var(--body)}
+.regfigs .tx.s{font:500 11px var(--body);fill:var(--muted)}
+.regtab{overflow-x:auto}
+.regtab td{vertical-align:top;font-size:14px}
+.regtab td:first-child{font-weight:600;white-space:nowrap}
 .lnideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 24px;margin-bottom:16px}
 .lnideas h3{margin:0 0 4px;font-size:14px}
 .lnideas p{margin:4px 0;font-size:14px}
