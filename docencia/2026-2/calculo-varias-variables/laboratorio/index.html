@@ -305,6 +305,10 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .site-name{font:600 20px/1.2 var(--display);margin:4px 0 0}
 .methods .slider{grid-template-columns:auto 1fr 7ch}
 /* ---------- Cálculo: temas iteradas / cambio de variables / triples ---------- */
+.lnideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 24px;margin-bottom:16px}
+.lnideas h3{margin:0 0 4px;font-size:14px}
+.lnideas p{margin:4px 0;font-size:14px}
+.lnideas mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .cx-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
 @media (max-width:1100px){.cx-top{grid-template-columns:minmax(0,1fr)}}
 .cx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;align-items:start}
@@ -438,6 +442,7 @@ html.pres .presbar{display:flex}
   <a href="#calculo-triples">4. Integrales triples</a>
   <a href="#calculo-esfericas">5. Cilíndricas y esféricas</a>
   <a href="#calculo-fem">6. Elementos finitos</a>
+  <a href="#calculo-linea">7. Integrales de línea y Green</a>
 </nav>
 <div class="ctopic" id="topic-riemann" data-route="calculo-riemann">
 <header>
@@ -681,10 +686,10 @@ html.pres .presbar{display:flex}
 <div class="ctopic" id="topic-esfericas" data-route="calculo-esfericas" hidden>
 <header>
   <div>
-    <div class="eyebrow">Cálculo en varias variables · IN1524C · Integrales triples</div>
+    <div class="eyebrow">Cálculo en varias variables · IN1524C · Integrales triples · Práctico 11</div>
     <h1>Coordenadas cilíndricas y esféricas</h1>
   </div>
-  <p class="lede">Una celda de lados Δr, Δθ, Δz (o Δρ, Δφ, Δθ) se transforma en una cuña curva. Su volumen ya no es el producto de los lados: hay que multiplicar por |J| = r en cilíndricas y por |J| = ρ² sen φ en esféricas. Al final del tema hay aplicaciones físicas: masa, centro de masa y momento de inercia.</p>
+  <p class="lede">Una celda de lados Δr, Δθ, Δz (o Δρ, Δφ, Δθ) se transforma en una cuña curva. Su volumen ya no es el producto de los lados: hay que multiplicar por |J| = r en cilíndricas y por |J| = ρ² sen φ en esféricas. Después de los ejemplos están los ejercicios del Práctico 11 (incluido uno con eje y), y al final, aplicaciones físicas: masa, centro de masa y momento de inercia.</p>
 </header>
 <div class="edo">
   <div class="probgroups" id="spbar" role="group" aria-label="Ejercicio"></div>
@@ -786,6 +791,42 @@ html.pres .presbar{display:flex}
 </div>
 </div>
 
+<div class="ctopic" id="topic-linea" data-route="calculo-linea" hidden>
+<header>
+  <div>
+    <div class="eyebrow">Cálculo en varias variables · IN1524C · Cálculo vectorial · Práctico 12</div>
+    <h1>Integrales de línea, campos conservativos y teorema de Green</h1>
+  </div>
+  <p class="lede">Una integral de línea suma algo a lo largo de una curva: el valor de un campo escalar por cada trocito de largo \(ds\), o la componente de un campo vectorial en la dirección del movimiento (el trabajo). Mueva el punto por la curva y vea cómo se acumula la integral. Si el campo es un gradiente, solo importan los extremos; si la curva es cerrada, Green la convierte en una integral doble.</p>
+</header>
+<div class="edo">
+  <section class="panel lnideas" aria-label="Definiciones y teoremas">
+    <div><h3>Integral de línea</h3><p>\[ \int_C f\,ds=\int_a^b f(\alpha(t))\,\|\alpha'(t)\|\,dt \]\[ \int_C F\cdot d\alpha=\int_a^b F(\alpha(t))\cdot\alpha'(t)\,dt \]</p><p class="hint">La primera no depende del sentido; la segunda cambia de signo si se invierte el recorrido.</p></div>
+    <div><h3>Teorema fundamental</h3><p>Si \(F=\nabla f\) en \(D\) y \(C\subset D\) va de \(\alpha(a)\) a \(\alpha(b)\):</p><p>\[ \int_C F\cdot d\alpha=f(\alpha(b))-f(\alpha(a)),\qquad\oint_C F\cdot d\alpha=0. \]</p></div>
+    <div><h3>Teorema de Green</h3><p>Si \(C=\partial D\) es simple, cerrada y orientada positivamente, y \(P,Q\in C^1\):</p><p>\[ \oint_C P\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA. \]</p></div>
+  </section>
+  <div class="probgroups" id="lnbar" role="group" aria-label="Ejercicio"></div>
+  <div class="cx-top">
+    <article class="panel worked" id="lnworked" aria-live="polite"></article>
+    <section class="panel view" aria-label="La curva y el campo">
+      <div class="view-head"><h2>La curva y el campo</h2><span class="hint" id="lnhint"></span></div>
+      <div class="cvctl" id="lnctl" hidden></div>
+      <div class="canvas-box" id="lnbox2"><canvas id="lnc" class="chart"></canvas></div>
+      <div class="box3d" id="ln3d" hidden></div>
+      <div class="sweep"><button type="button" id="lnplay">Recorrer</button><input type="range" id="lns" min="0" max="1000" value="350" aria-label="Posición sobre la curva"><output id="lnsv"></output></div>
+      <div class="legend" id="lnleg"></div>
+      <div class="region-desc" id="lnread"></div>
+    </section>
+  </div>
+  <section class="panel view" aria-label="Lo que se integra">
+    <div class="view-head"><h2>Lo que se integra en t: el área con signo es la integral de línea</h2><span class="hint">Clic para mover el punto</span></div>
+    <div class="formula" id="lnform"></div>
+    <div class="canvas-box"><canvas id="lna" class="chart"></canvas></div>
+    <dl class="kv" id="lnkv"></dl>
+  </section>
+</div>
+</div>
+
 </section>
 
 
@@ -800,7 +841,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
 <script>
 /* ---------- pestañas por curso (ruta en el #) ---------- */
 (function(){
-  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calculo-riemann';
+  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','calculo-linea':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='calculo-riemann';
   function show(h){
     if(!ROUTES[h]||!document.getElementById(ROUTES[h]))h=DEF; const id=ROUTES[h];
     document.querySelectorAll('.course').forEach(s=>s.hidden=s.id!==id);
@@ -1868,7 +1909,7 @@ function buildChecks(box,checks){
   const msg=document.createElement('span');msg.className='vfmsg';msg.setAttribute('role','status');box.appendChild(msg);
   b.addEventListener('click',()=>{let all=true,any=false;
     checks.forEach((c,i)=>{const inp=document.getElementById(uid+'_'+i),s=inp.value;let ok=false;if(s.trim())any=true;
-      if(c.ref){const fn=compileFn(s);ok=!!fn&&c.pts.every(sc=>{const v=fn(sc),r=c.ref(sc);return isFinite(v)&&abs(v-r)<=Math.max(1e-6,0.002*abs(r));});}
+      if(c.ref){const fn=compileFn(s),b0=c.base?fn&&fn(c.base):0,r0=c.base?c.ref(c.base):0;ok=!!fn&&isFinite(b0)&&c.pts.every(sc=>{const v=fn(sc)-b0,r=c.ref(sc)-r0;return isFinite(v)&&abs(v-r)<=Math.max(1e-6,0.002*abs(r));});}
       else{const v=evalNum(s);ok=isFinite(v)&&abs(v-c.val)<=Math.max(0.005*abs(c.val),5e-4);}
       inp.classList.toggle('bad',!ok&&!!s.trim());inp.classList.toggle('good',ok);if(!ok)all=false;});
     msg.textContent=!any?'Escriba sus resultados. Puede usar pi, sqrt( ), exp( ), ln( ), fracciones como 15/16.':all?'Todo correcto. Revise el desarrollo.':'Hay valores que no coinciden. Revise los marcados.';
@@ -2287,6 +2328,7 @@ function trSetS(u){TR.s=clamp(u,0,1);$('#trs').value=Math.round(TR.s*1000);trAll
    ===================================================================== */
 const CYL={sys:'cyl',names:['r','θ','z'],T:(r,t,z)=>[r*cos(t),r*sin(t),z],J:(r)=>abs(r),Jname:'r',dV:R`dV=r\,dz\,dr\,d\theta`};
 const SPH={sys:'sph',names:['ρ','φ','θ'],T:(p,f,t)=>[p*sin(f)*cos(t),p*sin(f)*sin(t),p*cos(f)],J:(p,f)=>abs(p*p*sin(f)),Jname:'ρ² sen φ',dV:R`dV=\rho^2\operatorname{sen}\varphi\,d\rho\,d\varphi\,d\theta`};
+const CYLY={sys:'cyly',names:['r','θ','y'],T:(r,t,y)=>[r*cos(t),y,r*sin(t)],J:(r)=>abs(r),Jname:'r',dV:R`x=r\cos\theta,\ z=r\operatorname{sen}\theta,\ y=y,\qquad dV=r\,dy\,dr\,d\theta`};
 const rr=(x,y)=>sq(x*x+y*y),RHO=(x,y,z)=>sq(x*x+y*y+z*z);
 /* L: [[índice, lo, hi], [índice, lo(a), hi(a)], [índice, lo(a,b), hi(a,b)]] en el orden de integración: exterior, media, interior.
    El índice dice qué coordenada es: cilíndricas (0 r, 1 θ, 2 z); esféricas (0 ρ, 1 φ, 2 θ). */
@@ -2345,6 +2387,95 @@ const SP_ITEMS=[
  sol:R`<p>La región es \(1\le\rho\le2\), \(0\le\varphi\le\pi/2\) (sobre el plano \(xy\)) y \(0\le\theta\le2\pi\). Como \(z=\rho\cos\varphi\), la integral se separa:</p>
  \[ \int_0^{2\pi}d\theta\int_0^{\pi/2}\cos\varphi\operatorname{sen}\varphi\,d\varphi\int_1^2\rho^3\,d\rho=2\pi\cdot\frac12\cdot\frac{15}{4}. \]
  <p class="ans"><b>Resultado:</b> \(\dfrac{15\pi}{4}\approx 11.78\).</p>`},
+/* ---- Práctico 11 ---- */
+{id:'p11-1a',grp:'Práctico 11 · Integrales',btn:'1a',sm:'√(x² + z²), eje y',...CYLY,
+ L:[[1,0,2*PI],[0,C(0),C(2)],[2,(t,r)=>r*r,C(4)]],g:(x,y,z)=>sq(x*x+z*z),exact:128*PI/15,
+ title:'Práctico 11 · 1a · Un paraboloide que se abre en el eje y',
+ stmt:R`<p>Evalúe \(\displaystyle\iiint_E\sqrt{x^2+z^2}\,dV\), donde \(E\) es la región acotada por el paraboloide \(y=x^2+z^2\) y el plano \(y=4\).</p>`,
+ thm:R`\iiint_E\sqrt{x^2+z^2}\,dV=\int_0^{2\pi}\!\!\int_0^{2}\!\!\int_{r^2}^{4} r\cdot\underbrace{r}_{|J|}\,dy\,dr\,d\theta`,
+ checks:[{label:'Radio de la sombra en el plano \\(xz\\)',val:2},{label:'Valor de la integral',val:128*PI/15}],
+ sol:R`<p><b>Paso 1: elegir el eje.</b> En el paraboloide \(y=x^2+z^2\) la variable «sola» es \(y\): el eje de simetría es el eje \(y\). Se usan cilíndricas en torno a ese eje:</p>
+ \[ x=r\cos\theta,\qquad z=r\operatorname{sen}\theta,\qquad y=y,\qquad x^2+z^2=r^2,\qquad dV=r\,dy\,dr\,d\theta. \]
+ <p>El jacobiano es el mismo \(r\) de siempre: solo cambió el nombre del eje.</p>
+ <p><b>Paso 2: límites.</b> Para un punto \((r,\theta)\) del plano \(xz\), la recta paralela al eje \(y\) entra al sólido por el paraboloide \(y=r^2\) y sale por el plano \(y=4\). Ambas superficies se cortan cuando \(r^2=4\), es decir \(r=2\): la sombra de \(E\) en el plano \(xz\) es el disco \(x^2+z^2\le4\). Por eso \(0\le r\le2\) y \(0\le\theta\le2\pi\).</p>
+ <p><b>Paso 3: integrar.</b> El integrando es \(\sqrt{x^2+z^2}=r\), y con el jacobiano queda \(r^2\):</p>
+ \[ \int_0^{2\pi}\!\!\int_0^{2}\!\!\int_{r^2}^{4} r^2\,dy\,dr\,d\theta=\int_0^{2\pi}\!\!\int_0^{2} r^2\left(4-r^2\right)dr\,d\theta=2\pi\left[\frac{4r^3}{3}-\frac{r^5}{5}\right]_0^2=2\pi\left(\frac{32}{3}-\frac{32}{5}\right)=2\pi\cdot\frac{64}{15}. \]
+ <p class="ans"><b>Resultado:</b> \(\dfrac{128\pi}{15}\approx 26.81\).</p>`},
+{id:'p11-1b',grp:'Práctico 11 · Integrales',btn:'1b',sm:'(x²+y²+z²)^(3/2), esfera desplazada',...SPH,
+ L:[[2,0,2*PI],[1,C(0),C(PI/2)],[0,C(0),(t,f)=>4*cos(f)]],g:(x,y,z)=>RHO(x,y,z)**3,exact:4096*PI/21,
+ title:'Práctico 11 · 1b · De cartesianas a esféricas: una esfera que toca el origen',
+ stmt:R`<p>Evalúe</p>\[ \int_{-2}^{2}\int_{-\sqrt{4-x^2}}^{\sqrt{4-x^2}}\int_{2-\sqrt{4-x^2-y^2}}^{2+\sqrt{4-x^2-y^2}}\left(x^2+y^2+z^2\right)^{3/2}dz\,dy\,dx. \]`,
+ thm:R`\int_0^{2\pi}\!\!\int_0^{\pi/2}\!\!\int_0^{4\cos\varphi}\rho^3\,\underbrace{\rho^2\operatorname{sen}\varphi}_{|J|}\,d\rho\,d\varphi\,d\theta`,
+ checks:[{label:'\\(\\rho\\) hasta (función de \\(\\varphi\\))',ref:s=>4*cos(s.f),pts:[{f:.3},{f:1.1}],ph:'use f para φ'},{label:'Valor de la integral',val:4096*PI/21}],
+ sol:R`<p><b>Paso 1: reconocer la región.</b> Los límites en \(z\) son \(2\pm\sqrt{4-x^2-y^2}\), o sea \((z-2)^2\le4-x^2-y^2\):</p>
+ \[ x^2+y^2+(z-2)^2\le4. \]
+ <p>Es la bola de radio 2 centrada en \((0,0,2)\). Los límites en \(x\) e \(y\) (el disco \(x^2+y^2\le4\)) son su sombra en el plano \(xy\). La bola toca el origen desde arriba.</p>
+ <p><b>Paso 2: la esfera en esféricas.</b> Al desarrollar, \(x^2+y^2+z^2=4z\). Con \(x^2+y^2+z^2=\rho^2\) y \(z=\rho\cos\varphi\):</p>
+ \[ \rho^2=4\rho\cos\varphi\ \Longrightarrow\ \rho=4\cos\varphi\quad(\rho\ne0). \]
+ <p>Como \(\rho\ge0\), debe ser \(\cos\varphi\ge0\): \(0\le\varphi\le\pi/2\). Cada rayo desde el origen entra a la bola en \(\rho=0\) y sale en \(\rho=4\cos\varphi\).</p>
+ <p><b>Paso 3: integrar.</b> El integrando es \(\left(\rho^2\right)^{3/2}=\rho^3\); con el jacobiano queda \(\rho^5\operatorname{sen}\varphi\):</p>
+ \[ \int_0^{2\pi}\!\!\int_0^{\pi/2}\left[\frac{\rho^6}{6}\right]_0^{4\cos\varphi}\operatorname{sen}\varphi\,d\varphi\,d\theta=2\pi\cdot\frac{4^6}{6}\int_0^{\pi/2}\cos^6\varphi\operatorname{sen}\varphi\,d\varphi. \]
+ <p>Con \(u=\cos\varphi\), \(du=-\operatorname{sen}\varphi\,d\varphi\), la última integral vale \(\int_0^1u^6\,du=\tfrac17\):</p>
+ \[ 2\pi\cdot\frac{4096}{6}\cdot\frac17=\frac{4096\pi}{21}. \]
+ <p class="ans"><b>Resultado:</b> \(\dfrac{4096\pi}{21}\approx 612.8\).</p>`},
+{id:'p11-1c',grp:'Práctico 11 · Integrales',btn:'1c',sm:'x², cilindro bajo un cono',...CYL,
+ L:[[1,0,2*PI],[0,C(0),C(1)],[2,C(0),(t,r)=>2*r]],g:(x)=>x*x,exact:2*PI/5,
+ title:'Práctico 11 · 1c · Dentro del cilindro y bajo el cono',
+ stmt:R`<p>Evalúe \(\displaystyle\iiint_E x^2\,dV\), donde \(E\) es el sólido que está dentro del cilindro \(x^2+y^2=1\), sobre el plano \(z=0\) y debajo del cono \(z^2=4x^2+4y^2\).</p>`,
+ thm:R`\iiint_E x^2\,dV=\int_0^{2\pi}\!\!\int_0^{1}\!\!\int_0^{2r} r^2\cos^2\theta\;\underbrace{r}_{|J|}\,dz\,dr\,d\theta`,
+ checks:[{label:'\\(z\\) hasta (función de \\(r\\))',ref:s=>2*s.r,pts:[{r:.4},{r:.9}],ph:'función de r'},{label:'Valor de la integral',val:2*PI/5}],
+ sol:R`<p><b>Paso 1: el cono en cilíndricas.</b> \(z^2=4(x^2+y^2)=4r^2\). Como el sólido está sobre \(z=0\), se toma la hoja superior: \(z=2r\).</p>
+ <p><b>Paso 2: límites.</b> Dentro del cilindro: \(0\le r\le1\), \(0\le\theta\le2\pi\). En vertical, desde el plano \(z=0\) hasta el cono \(z=2r\). (Ojo: el sólido está <i>bajo</i> el cono, no dentro de él: es la región entre el cono y el cilindro.)</p>
+ <p><b>Paso 3: integrando.</b> \(x^2=r^2\cos^2\theta\), y con el jacobiano queda \(r^3\cos^2\theta\). Los límites de \(z\) no dependen de \(\theta\), así que la integral se separa:</p>
+ \[ \int_0^{2\pi}\cos^2\theta\,d\theta\cdot\int_0^1 r^3\,(2r)\,dr=\pi\cdot\left[\frac{2r^5}{5}\right]_0^1=\frac{2\pi}{5}. \]
+ <p>(Se usó \(\int_0^{2\pi}\cos^2\theta\,d\theta=\int_0^{2\pi}\frac{1+\cos2\theta}{2}\,d\theta=\pi\).)</p>
+ <p class="ans"><b>Resultado:</b> \(\dfrac{2\pi}{5}\approx 1.257\).</p>`},
+{id:'p11-1d',grp:'Práctico 11 · Integrales',btn:'1d',sm:'x²+y²+z², esfera sobre cono',...SPH,
+ L:[[2,0,2*PI],[1,C(0),C(PI/4)],[0,C(0),(t,f)=>2*cos(f)]],g:(x,y,z)=>RHO(x,y,z)**2,exact:28*PI/15,
+ title:'Práctico 11 · 1d · Entre el cono y la esfera ρ = 2a cos φ (figura con a = 1)',
+ stmt:R`<p>Evalúe \(\displaystyle\iiint_E\left(x^2+y^2+z^2\right)dV\), donde \(E\) es el sólido acotado superiormente por la esfera \(x^2+y^2+z^2=2az\), \(a>0\), e inferiormente por el cono \(z^2=x^2+y^2\).</p>`,
+ thm:R`\iiint_E\rho^2\,dV=\int_0^{2\pi}\!\!\int_0^{\pi/4}\!\!\int_0^{2a\cos\varphi}\rho^2\,\underbrace{\rho^2\operatorname{sen}\varphi}_{|J|}\,d\rho\,d\varphi\,d\theta`,
+ checks:[{label:'Valor (función de \\(a\\))',ref:s=>28*PI*s.a**5/15,pts:[{a:1},{a:1.7}],ph:'función de a'}],
+ sol:R`<p><b>Paso 1: las superficies en esféricas.</b> La esfera: \(\rho^2=2a\rho\cos\varphi\), o sea \(\rho=2a\cos\varphi\) (radio \(a\), centro \((0,0,a)\)). El cono: \(\rho^2\cos^2\varphi=\rho^2\operatorname{sen}^2\varphi\), es decir \(\tan\varphi=1\) y \(\varphi=\pi/4\) (hoja superior).</p>
+ <p><b>Paso 2: límites.</b> El sólido está sobre el cono, o sea más cerca del eje \(z\): \(0\le\varphi\le\pi/4\). Cada rayo va desde el origen hasta la esfera: \(0\le\rho\le2a\cos\varphi\). Y \(0\le\theta\le2\pi\).</p>
+ <p><b>Paso 3: integrar.</b> El integrando es \(\rho^2\) y con el jacobiano queda \(\rho^4\operatorname{sen}\varphi\):</p>
+ \[ 2\pi\int_0^{\pi/4}\frac{(2a\cos\varphi)^5}{5}\operatorname{sen}\varphi\,d\varphi=\frac{64\pi a^5}{5}\left[-\frac{\cos^6\varphi}{6}\right]_0^{\pi/4}=\frac{64\pi a^5}{5}\cdot\frac16\left(1-\frac18\right). \]
+ <p>Se usó \(\cos^6(\pi/4)=\left(\tfrac{\sqrt2}{2}\right)^6=\tfrac18\). Entonces \(\dfrac{64\pi a^5}{5}\cdot\dfrac{7}{48}=\dfrac{28\pi a^5}{15}\).</p>
+ <p class="ans"><b>Resultado:</b> \(\dfrac{28\pi a^5}{15}\). Con \(a=1\) (la figura), \(\approx 5.864\).</p>`},
+{id:'p11-2a',grp:'Práctico 11 · Volúmenes',btn:'2a',sm:'Cilindro dentro de la esfera',...CYL,
+ L:[[1,0,2*PI],[0,C(0),C(1)],[2,(t,r)=>-sq(4-r*r),(t,r)=>sq(4-r*r)]],g:C(1),exact:4*PI/3*(8-3*sq(3)),
+ title:'Práctico 11 · 2a · Un tarugo cilíndrico dentro de una esfera',
+ stmt:R`<p>Determine el volumen del sólido \(E\) que se encuentra dentro del cilindro \(x^2+y^2=1\) y de la esfera \(x^2+y^2+z^2=4\).</p>`,
+ thm:R`V=\int_0^{2\pi}\!\!\int_0^{1}\!\!\int_{-\sqrt{4-r^2}}^{\sqrt{4-r^2}}\underbrace{r}_{|J|}\,dz\,dr\,d\theta`,
+ checks:[{label:'Volumen',val:4*PI/3*(8-3*sq(3))}],
+ sol:R`<p><b>Paso 1: coordenadas.</b> El cilindro tiene eje \(z\): cilíndricas. La esfera queda \(r^2+z^2=4\), o sea \(z=\pm\sqrt{4-r^2}\).</p>
+ <p><b>Paso 2: límites.</b> Dentro del cilindro: \(0\le r\le1\). Para cada \(r\), la vertical cruza la esfera de \(z=-\sqrt{4-r^2}\) a \(z=\sqrt{4-r^2}\).</p>
+ \[ V=\int_0^{2\pi}\!\!\int_0^1 2r\sqrt{4-r^2}\,dr\,d\theta. \]
+ <p><b>Paso 3: sustitución.</b> Con \(u=4-r^2\), \(du=-2r\,dr\); \(u\) va de 4 a 3:</p>
+ \[ \int_0^1 2r\sqrt{4-r^2}\,dr=\int_3^4\sqrt u\,du=\frac23\left(8-3\sqrt3\right). \]
+ \[ V=2\pi\cdot\frac23\left(8-3\sqrt3\right)=\frac{4\pi}{3}\left(8-3\sqrt3\right). \]
+ <p class="ans"><b>Resultado:</b> \(V=\dfrac{4\pi}{3}\left(8-3\sqrt3\right)\approx 11.74\ \text{u}^3\).</p>`},
+{id:'p11-2b',grp:'Práctico 11 · Volúmenes',btn:'2b',sm:'Sobre el cono, entre dos esferas',...SPH,
+ L:[[2,0,2*PI],[1,C(0),C(PI/4)],[0,C(1),C(2)]],g:C(1),exact:7*PI/3*(2-sq(2)),
+ title:'Práctico 11 · 2b · Un trozo de cáscara sobre el cono',
+ stmt:R`<p>Determine el volumen del sólido sobre el cono \(z=\sqrt{x^2+y^2}\) y entre las esferas \(x^2+y^2+z^2=1\) y \(x^2+y^2+z^2=4\).</p>`,
+ thm:R`V=\int_0^{2\pi}\!\!\int_0^{\pi/4}\!\!\int_1^{2}\underbrace{\rho^2\operatorname{sen}\varphi}_{|J|}\,d\rho\,d\varphi\,d\theta`,
+ checks:[{label:'\\(\\varphi\\) hasta',val:PI/4},{label:'Volumen',val:7*PI/3*(2-sq(2))}],
+ sol:R`<p><b>Paso 1: límites.</b> Entre las esferas: \(1\le\rho\le2\). Sobre el cono \(z=\sqrt{x^2+y^2}\), que en esféricas es \(\varphi=\pi/4\): \(0\le\varphi\le\pi/4\). Todos los límites son constantes: en esféricas la región es una caja.</p>
+ <p><b>Paso 2: integrar.</b> La integral se separa en tres factores:</p>
+ \[ V=\int_0^{2\pi}d\theta\cdot\int_0^{\pi/4}\operatorname{sen}\varphi\,d\varphi\cdot\int_1^2\rho^2\,d\rho=2\pi\cdot\left(1-\frac{\sqrt2}{2}\right)\cdot\frac{8-1}{3}. \]
+ <p class="ans"><b>Resultado:</b> \(V=\dfrac{7\pi}{3}\left(2-\sqrt2\right)\approx 4.294\ \text{u}^3\).</p>`},
+{id:'p11-2c',grp:'Práctico 11 · Volúmenes',btn:'2c',sm:'Sobre el cono, en ρ = 4 cos φ',...SPH,
+ L:[[2,0,2*PI],[1,C(0),C(PI/4)],[0,C(0),(t,f)=>4*cos(f)]],g:C(1),exact:8*PI,
+ title:'Práctico 11 · 2c · Cono de helado en una esfera desplazada',
+ stmt:R`<p>Determine el volumen del sólido sobre el cono \(z=\sqrt{x^2+y^2}\) e interior a la esfera \(x^2+y^2+z^2=4z\).</p>`,
+ thm:R`V=\int_0^{2\pi}\!\!\int_0^{\pi/4}\!\!\int_0^{4\cos\varphi}\underbrace{\rho^2\operatorname{sen}\varphi}_{|J|}\,d\rho\,d\varphi\,d\theta`,
+ checks:[{label:'\\(\\rho\\) hasta (función de \\(\\varphi\\))',ref:s=>4*cos(s.f),pts:[{f:.2},{f:.7}],ph:'use f para φ'},{label:'Volumen',val:8*PI}],
+ sol:R`<p><b>Paso 1: superficies.</b> La esfera \(x^2+y^2+z^2=4z\) es \(\rho=4\cos\varphi\) (radio 2, centro \((0,0,2)\)); el cono es \(\varphi=\pi/4\).</p>
+ <p><b>Paso 2: límites.</b> \(0\le\theta\le2\pi\), \(0\le\varphi\le\pi/4\), \(0\le\rho\le4\cos\varphi\).</p>
+ <p><b>Paso 3: integrar.</b></p>
+ \[ V=2\pi\int_0^{\pi/4}\frac{(4\cos\varphi)^3}{3}\operatorname{sen}\varphi\,d\varphi=\frac{128\pi}{3}\left[-\frac{\cos^4\varphi}{4}\right]_0^{\pi/4}=\frac{128\pi}{3}\cdot\frac14\left(1-\frac14\right)=8\pi. \]
+ <p class="ans"><b>Resultado:</b> \(V=8\pi\approx 25.13\ \text{u}^3\).</p>`},
 /* ---- aplicaciones físicas ---- */
 {id:'ap1',grp:'Aplicaciones físicas',btn:'Masa',sm:'Barra de material compuesto',...CYL,
  L:[[1,0,2*PI],[0,C(0),C(1)],[2,C(0),C(2)]],g:(x,y)=>3*rr(x,y),exact:4*PI,mainName:'Masa M',
@@ -2435,6 +2566,29 @@ const SP_ITEMS=[
 
 ];
 
+Object.assign(EXTRA,{
+'p11-1a':[[R`<b>Cilíndricas con otro eje.</b> Si la superficie es \(y=x^2+z^2\), el eje de simetría es \(y\): se usan \(x=r\cos\theta,\ z=r\operatorname{sen}\theta\) y \(y=y\). El jacobiano sigue siendo \(r\).`,R`<b>Sólido tipo «entre dos superficies»:</b> sobre la sombra \(D\) en el plano \(xz\), \(y\) va de la superficie de entrada a la de salida.`,R`<b>Intersección:</b> la frontera de la sombra se obtiene igualando las dos superficies: \(r^2=4\).`],
+ [R`<b>Qué mide.</b> \(\sqrt{x^2+z^2}\) es la distancia de cada punto al eje \(y\). La integral suma esas distancias en todo el sólido; dividida por el volumen (\(8\pi\)) da la distancia media al eje: \(\frac{128\pi/15}{8\pi}=\frac{16}{15}\approx1.07\).`,R`<b>Por qué no es 1.</b> El radio máximo es 2, pero la distancia media no es la mitad: el paraboloide es más ancho cerca de \(y=4\), y el factor \(r\) del jacobiano da más peso a las celdas lejanas del eje.`,R`<b>En la figura.</b> El espacio de parámetros es una caja en \(r\) y \(\theta\), pero con fondo curvo \(y=r^2\). Al deformar, cada celda se curva alrededor del eje \(y\).`],
+ [R`Si el plano fuera \(y=h\), ¿cómo cambia el resultado con \(h\)? (Debería crecer como \(h^{5/2}\)).`,R`Calcule el volumen de \(E\) con la misma integral y \(g=1\). ¿Coincide con la mitad del cilindro circunscrito, como dice el resultado de Arquímedes para el paraboloide?`,R`Compare la barra «Sin |J|»: ¿por qué el error es tan grande aquí?`]],
+'p11-1b':[[R`<b>Leer la región desde los límites.</b> En una integral cartesiana, los límites interiores describen las superficies de entrada y salida; los exteriores, la sombra.`,R`<b>Esfera que pasa por el origen:</b> \(x^2+y^2+z^2=2Rz\) se escribe \(\rho=2R\cos\varphi\), con \(0\le\varphi\le\pi/2\).`,R`<b>Integrando radial:</b> \(\left(x^2+y^2+z^2\right)^{3/2}=\rho^3\) solo depende de \(\rho\): las esféricas lo simplifican.`],
+ [R`<b>Qué cambió.</b> En cartesianas hay raíces anidadas y el integrando \((\cdots)^{3/2}\); en esféricas queda \(\rho^5\operatorname{sen}\varphi\) con una sola sustitución.`,R`<b>Lectura.</b> Si \(\rho^3\) fuera una densidad que crece con la distancia al origen, la masa estaría concentrada en la parte alta de la bola, la más lejana al origen (cerca de \((0,0,4)\)).`,R`<b>Cuidado.</b> La esfera no está centrada en el origen; aun así, como pasa por él, en esféricas tiene una ecuación muy simple.`],
+ [R`¿Qué límites tendría la misma bola si el integrando fuera \(z\) en vez de \(\rho^3\)? Calcule \(\iiint z\,dV\) y compruebe que \(\bar z=2\) (el centro).`,R`Si la bola tuviera radio \(R\) (esfera \(\rho=2R\cos\varphi\)), ¿cómo escala el resultado con \(R\)?`,R`En la figura, observe el espacio de parámetros: ¿por qué el «techo» \(\rho=4\cos\varphi\) baja a 0 cuando \(\varphi\to\pi/2\)?`]],
+'p11-1c':[[R`<b>Cono en cilíndricas:</b> \(z^2=k^2(x^2+y^2)\) es \(z=k\,r\) (hoja superior).`,R`<b>Regiones bajo una superficie:</b> la vertical va del piso (\(z=0\)) al techo (\(z=2r\)), sobre la sombra (el disco unitario).`,R`<b>Integral de \(\cos^2\theta\):</b> con la identidad \(\cos^2\theta=\frac{1+\cos2\theta}{2}\).`],
+ [R`<b>Qué mide.</b> \(\iiint x^2\,dV\) es el momento de inercia respecto al plano \(yz\). Por simetría, \(\iiint y^2\,dV\) da lo mismo, así que \(I_z=\iiint(x^2+y^2)\,dV=\frac{4\pi}{5}\).`,R`<b>La forma del sólido.</b> Es un cilindro con un «hoyo» cónico: la altura \(2r\) crece hacia el borde. Casi toda la masa está lejos del eje, por eso el factor \(r^3\cdot r\) da \(r^4\).`,R`<b>Error típico.</b> Confundir «bajo el cono» con «dentro del cono». Dentro del cono sería \(z\ge2r\), que no está acotado sin otra tapa.`],
+ [R`Calcule el volumen de \(E\) (\(g=1\)) y la razón \(\iiint x^2\,dV/V\). Compárela con la de un cilindro macizo de radio 1.`,R`¿Qué pasa si el cono es \(z=k\,r\)? Escriba el resultado como función de \(k\).`,R`Si el sólido estuviera dentro del cilindro y <i>sobre</i> el cono hasta \(z=2\), ¿qué límites cambian?`]],
+'p11-1d':[[R`<b>Esfera tangente al plano \(xy\) en el origen:</b> \(\rho=2a\cos\varphi\).`,R`<b>Cono a 45°:</b> \(z^2=x^2+y^2\) es \(\varphi=\pi/4\).`,R`<b>Integrando radial:</b> \(x^2+y^2+z^2=\rho^2\).`],
+ [R`<b>Cómo depende de \(a\).</b> Al multiplicar todas las longitudes por \(a\), el volumen se multiplica por \(a^3\) y el integrando \(\rho^2\) por \(a^2\): por eso el resultado es proporcional a \(a^5\).`,R`<b>Qué mide.</b> \(\iiint\rho^2\,dV\) es el momento de inercia polar respecto al origen (útil, por ejemplo, para calcular \(I_x+I_y+I_z=2\iiint\rho^2\,dV\)).`,R`<b>En la figura</b> se usa \(a=1\): el sólido es un «cono de helado» con la bola encima.`],
+ [R`Calcule el volumen del mismo sólido (\(g=1\)): debería salir \(\pi a^3\).`,R`Si el cono fuera \(\varphi=\pi/3\), ¿qué cambia en el cálculo?`,R`¿Qué fracción de la integral aporta la parte \(\rho\le a\)?`]],
+'p11-2a':[[R`<b>Volumen como integral de 1:</b> \(V=\iiint_E dV\).`,R`<b>Simetría respecto al plano \(xy\):</b> se puede integrar solo \(z\ge0\) y multiplicar por 2.`,R`<b>Sustitución</b> \(u=4-r^2\) para \(\int r\sqrt{4-r^2}\,dr\).`],
+ [R`<b>Qué sólido es.</b> Un tarugo cilíndrico de radio 1 con tapas esféricas, como un clavo que atraviesa una bola de radio 2.`,R`<b>Comparación.</b> El cilindro de radio 1 y altura 4 (la altura máxima) tiene volumen \(4\pi\approx12.57\). El tarugo tiene 11.74: las tapas curvas le quitan poco.`,R`<b>Complemento.</b> La bola tiene \(\frac{32\pi}{3}\approx33.5\); lo que queda fuera del cilindro (la bola perforada) mide \(\frac{32\pi}{3}-11.74\approx21.8\).`],
+ [R`Calcule el volumen de la bola perforada directamente, con \(1\le r\le2\). ¿Suma con el tarugo el volumen de la bola?`,R`¿Qué fórmula se obtiene si el cilindro tiene radio \(b<2\)?`,R`¿Por qué en esféricas este problema es más incómodo?`]],
+'p11-2b':[[R`<b>Caja en esféricas:</b> si los límites de \(\rho,\varphi,\theta\) son constantes, la integral es un producto de tres integrales simples.`,R`<b>Cono \(z=\sqrt{x^2+y^2}\)</b> \(\Leftrightarrow\varphi=\pi/4\).`],
+ [R`<b>Qué fracción de la cáscara es.</b> La cáscara completa entre \(\rho=1\) y \(\rho=2\) mide \(\frac{4\pi}{3}\cdot7=\frac{28\pi}{3}\). El cono toma la fracción \(\frac{1-\cos(\pi/4)}{2}\approx14.6\%\) de ella.`,R`<b>Por qué no es \(\frac{\pi/4}{\pi}=25\%\).</b> El factor \(\operatorname{sen}\varphi\) del jacobiano da poco peso a los ángulos cercanos al eje: allí los paralelos son pequeños.`,R`<b>En la figura</b> el espacio de parámetros es una caja y la imagen es una «corona» de cáscara sobre el cono.`],
+ [R`Con \(\varphi\) hasta \(\pi/2\) (media cáscara), ¿qué fracción sale? ¿Y con \(\varphi\) hasta \(\pi\)?`,R`Si los radios fueran 1 y \(R\), ¿cómo crece el volumen con \(R\)?`,R`Observe en la barra «Sin |J|» cuánto se equivoca quien olvida \(\rho^2\operatorname{sen}\varphi\).`]],
+'p11-2c':[[R`<b>Esfera \(x^2+y^2+z^2=4z\)</b> \(\Leftrightarrow\rho=4\cos\varphi\).`,R`<b>Sustitución</b> \(u=\cos\varphi\) en \(\int\cos^3\varphi\operatorname{sen}\varphi\,d\varphi\).`],
+ [R`<b>Qué sólido es.</b> Un cono de helado: el cono con vértice en el origen y la parte de la bola (radio 2, centro \((0,0,2)\)) que está sobre él.`,R`<b>Comparación.</b> La bola completa tiene volumen \(\frac{32\pi}{3}\approx33.5\); el sólido ocupa \(\frac{8\pi}{32\pi/3}=75\%\) de ella. El cono a 45° deja fuera solo la parte baja de la bola.`,R`<b>Comparar con el ejemplo «Esf. 2»:</b> es el mismo sólido con todas las longitudes multiplicadas por 4, y \(\frac{\pi}{8}\cdot4^3=8\pi\).`],
+ [R`Verifique el resultado en cilíndricas: \(r\le z\le2+\sqrt{4-r^2}\), con \(0\le r\le2\).`,R`¿Qué volumen da el mismo problema bajo el cono (\(\pi/4\le\varphi\le\pi/2\))? ¿Suman la bola?`,R`¿Cómo cambia el resultado si el cono es \(\varphi=\pi/6\)?`]]
+});
 const SP={it:null,n:6,t:1,sel:[0,0,0],V1:null,V2:null,stop:null,cells:[],cache:{}};
 const spBy=id=>SP_ITEMS.find(x=>x.id===id);
 function spBox(it,s,t,w){const L=it.L,a=L[0][1]+(L[0][2]-L[0][1])*s,b0=L[1][1](a),b=b0+(L[1][2](a)-b0)*t,c0=L[2][1](a,b),c=c0+(L[2][2](a,b)-c0)*w;const p=[0,0,0];p[L[0][0]]=a;p[L[1][0]]=b;p[L[2][0]]=c;return p;}
@@ -2737,6 +2891,384 @@ function fep3d(){
   axes3(V,[b[0],b[1],b[2],b[3],0,0.8],['x','y','u']);frame3(V,[b[0],b[1],b[2],b[3],0,0.8],new THREE.Vector3(1.4,-1.8,1.3),3.5);
 }
 
+/* =====================================================================
+   TEMA 7 · Integrales de línea, campos conservativos y teorema de Green (Práctico 12)
+   ===================================================================== */
+const lnSeg=(A,B,tex)=>({r:t=>A.map((a,i)=>a+(B[i]-a)*t),a:0,b:1,tex});
+const S2=sq(2),S5=sq(5),atn=Math.atan2;
+const LN_ITEMS=[
+{id:'p12-2a',grp:'Práctico 12 · Campo escalar (ds)',btn:'2a',sm:'∫ y² ds, cicloide',kind:'s',dim:2,view:'3d',fence:true,cam:[0.25,-1.8,0.75],
+ f:(x,y)=>y*y,ftex:'y^2',
+ paths:[{n:'Cicloide',exact:2048/15,pcs:[{r:t=>[2*(t-sin(t)),2*(1-cos(t))],a:0,b:2*PI,tex:R`\alpha(t)=\big(2(t-\operatorname{sen}t),\ 2(1-\cos t)\big),\quad 0\le t\le2\pi`}]}],
+ thm:R`\int_C y^2\,ds=\int_0^{2\pi}\underbrace{4(1-\cos t)^2}_{y(t)^2}\;\underbrace{\|\alpha'(t)\|}_{4\operatorname{sen}(t/2)}\,dt`,
+ title:'Práctico 12 · 2a · Integral de línea de un campo escalar sobre una cicloide',
+ stmt:R`<p>Calcule \(\displaystyle\int_C y^2\,ds\), donde \(C\) está parametrizada por</p>\[ \alpha(t)=\big(2(t-\operatorname{sen}t),\ 2(1-\cos t)\big),\qquad 0\le t\le2\pi. \]`,
+ checks:[{label:'\\(\\|\\alpha\'(t)\\|\\) (función de \\(t\\))',ref:s=>4*sin(s.t/2),pts:[{t:.8},{t:2.5},{t:5}],ph:'función de t'},{label:'Valor de la integral',val:2048/15}],
+ sol:R`<p><b>Paso 1: rapidez.</b> \(\alpha'(t)=\big(2(1-\cos t),\ 2\operatorname{sen}t\big)\), así que</p>
+ \[ \|\alpha'(t)\|^2=4\left(1-2\cos t+\cos^2t\right)+4\operatorname{sen}^2t=8(1-\cos t)=16\operatorname{sen}^2\tfrac t2, \]
+ <p>usando \(1-\cos t=2\operatorname{sen}^2\frac t2\). Como \(\frac t2\in[0,\pi]\), el seno es \(\ge0\) y \(\|\alpha'(t)\|=4\operatorname{sen}\frac t2\) (sin valor absoluto).</p>
+ <p><b>Paso 2: el campo sobre la curva.</b> \(y(t)^2=4(1-\cos t)^2=4\left(2\operatorname{sen}^2\tfrac t2\right)^2=16\operatorname{sen}^4\tfrac t2\).</p>
+ <p><b>Paso 3: integrar.</b></p>
+ \[ \int_C y^2\,ds=\int_0^{2\pi}16\operatorname{sen}^4\tfrac t2\cdot4\operatorname{sen}\tfrac t2\,dt=64\int_0^{2\pi}\operatorname{sen}^5\tfrac t2\,dt\overset{u=t/2}{=}128\int_0^{\pi}\operatorname{sen}^5u\,du. \]
+ <p>Con \(\operatorname{sen}^5u=(1-\cos^2u)^2\operatorname{sen}u\) y \(w=\cos u\):</p>
+ \[ \int_0^{\pi}\operatorname{sen}^5u\,du=\int_{-1}^{1}(1-w^2)^2\,dw=2\left(1-\frac23+\frac15\right)=\frac{16}{15}. \]
+ <p class="ans"><b>Resultado:</b> \(128\cdot\dfrac{16}{15}=\dfrac{2048}{15}\approx 136.53\).</p>`},
+{id:'p12-2b',grp:'Práctico 12 · Campo escalar (ds)',btn:'2b',sm:'Hélice, x² + y² + z',kind:'s',dim:3,
+ f:(x,y,z)=>x*x+y*y+z,ftex:'x^2+y^2+z',
+ paths:[{n:'Hélice',exact:S5*(4*PI+PI*PI/2),pcs:[{r:t=>[2*cos(t),2*sin(t),t],a:0,b:PI,tex:R`r(t)=(2\cos t,\ 2\operatorname{sen}t,\ t),\quad 0\le t\le\pi`}]}],
+ thm:R`\int_C(x^2+y^2+z)\,ds=\int_0^{\pi}(4+t)\,\underbrace{\sqrt5}_{\|r'(t)\|}\,dt`,
+ title:'Práctico 12 · 2b · Un alambre en forma de hélice',
+ stmt:R`<p>Calcule \(\displaystyle\int_C\left(x^2+y^2+z\right)ds\), donde \(C\) es la curva \(r(t)=(2\cos t,\ 2\operatorname{sen}t,\ t)\), \(0\le t\le\pi\).</p>`,
+ checks:[{label:'\\(\\|r\'(t)\\|\\)',val:S5},{label:'Valor de la integral',val:S5*(4*PI+PI*PI/2)}],
+ sol:R`<p><b>Paso 1: rapidez.</b> \(r'(t)=(-2\operatorname{sen}t,\ 2\cos t,\ 1)\) y \(\|r'(t)\|=\sqrt{4\operatorname{sen}^2t+4\cos^2t+1}=\sqrt5\): la hélice se recorre con rapidez constante.</p>
+ <p><b>Paso 2: el campo sobre la curva.</b> \(x^2+y^2+z=4\cos^2t+4\operatorname{sen}^2t+t=4+t\).</p>
+ <p><b>Paso 3: integrar.</b></p>
+ \[ \int_0^{\pi}(4+t)\sqrt5\,dt=\sqrt5\left[4t+\frac{t^2}{2}\right]_0^{\pi}=\sqrt5\left(4\pi+\frac{\pi^2}{2}\right). \]
+ <p class="ans"><b>Resultado:</b> \(\sqrt5\left(4\pi+\dfrac{\pi^2}{2}\right)\approx 39.13\).</p>`},
+{id:'p12-3',grp:'Práctico 12 · Campo vectorial',btn:'3',sm:'Tres caminos, un mismo campo',kind:'v',dim:2,bb:[-1.6,1.6,-1.25,2.3],
+ F:(x,y)=>[ex(y)+y*ex(x),x*ex(y)+ex(x)],pot:(x,y)=>x*ex(y)+y*ex(x),
+ paths:[{n:'a) Segmento sobre el eje x',exact:-2,pcs:[lnSeg([1,0],[-1,0],R`\alpha(t)=(1-2t,\ 0),\quad 0\le t\le1`)]},
+        {n:'b) Media elipse 4x² + y² = 4',exact:-2,pcs:[{r:t=>[cos(t),2*sin(t)],a:0,b:PI,tex:R`\alpha(t)=(\cos t,\ 2\operatorname{sen}t),\quad 0\le t\le\pi`}]},
+        {n:'c) Circunferencia (cerrada)',exact:0,pcs:[{r:t=>[cos(t),sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(\cos t,\ \operatorname{sen}t),\quad 0\le t\le2\pi`}]}],
+ thm:R`\int_C F\cdot d\alpha=\int_a^b\big(P(\alpha(t))\,x'(t)+Q(\alpha(t))\,y'(t)\big)\,dt`,
+ title:'Práctico 12 · 3 · El mismo campo sobre tres curvas',
+ stmt:R`<p>Calcule \(\displaystyle\int_C F\cdot d\alpha\), donde \(F(x,y)=\left(e^y+ye^x,\ xe^y+e^x\right)\) y \(C\) es:</p><p>a) el segmento desde \((1,0)\) hasta \((-1,0)\) sobre el eje \(x\);<br>b) la mitad superior de la elipse \(4x^2+y^2=4\), desde \((1,0)\) hasta \((-1,0)\);<br>c) la circunferencia \(x^2+y^2=1\) en sentido antihorario.</p><p class="hint">Use el selector «Trayectoria» de la figura para cambiar de curva.</p>`,
+ checks:[{label:'a)',val:-2},{label:'b)',val:-2},{label:'c)',val:0}],
+ sol:R`<p><b>a) Segmento.</b> \(\alpha(t)=(1-2t,0)\), \(\alpha'(t)=(-2,0)\). Sobre el eje \(x\), \(y=0\), así que \(P=e^0+0=1\):</p>
+ \[ \int_0^1 P(\alpha(t))\,(-2)\,dt=\int_0^1(-2)\,dt=-2. \]
+ <p><b>b) Media elipse.</b> \(\alpha(t)=(\cos t,2\operatorname{sen}t)\), \(\alpha'(t)=(-\operatorname{sen}t,2\cos t)\). Al reemplazar:</p>
+ \[ F(\alpha(t))\cdot\alpha'(t)=\left(e^{2\operatorname{sen}t}+2\operatorname{sen}t\,e^{\cos t}\right)(-\operatorname{sen}t)+\left(\cos t\,e^{2\operatorname{sen}t}+e^{\cos t}\right)2\cos t. \]
+ <p>Agrupe los términos con \(e^{2\operatorname{sen}t}\) y con \(e^{\cos t}\):</p>
+ \[ =\underbrace{e^{2\operatorname{sen}t}\left(-\operatorname{sen}t+2\cos^2t\right)}_{\frac{d}{dt}\left[\cos t\,e^{2\operatorname{sen}t}\right]}+\underbrace{e^{\cos t}\left(2\cos t-2\operatorname{sen}^2t\right)}_{\frac{d}{dt}\left[2\operatorname{sen}t\,e^{\cos t}\right]}. \]
+ <p>¡El integrando es una derivada exacta! Entonces</p>
+ \[ \int_0^{\pi}F\cdot\alpha'\,dt=\Big[\cos t\,e^{2\operatorname{sen}t}+2\operatorname{sen}t\,e^{\cos t}\Big]_0^{\pi}=(-1+0)-(1+0)=-2. \]
+ <p><b>La clave.</b> La función entre corchetes es \(f(x,y)=xe^y+ye^x\) evaluada en \(x=\cos t\), \(y=2\operatorname{sen}t\). Y \(\nabla f=\left(e^y+ye^x,\ xe^y+e^x\right)=F\): el campo es conservativo, y por la regla de la cadena \(F(\alpha(t))\cdot\alpha'(t)=\frac{d}{dt}f(\alpha(t))\) en cualquier curva.</p>
+ <p><b>c) Circunferencia.</b> Por lo mismo, \(\displaystyle\oint_C F\cdot d\alpha=f(\alpha(2\pi))-f(\alpha(0))=f(1,0)-f(1,0)=0\).</p>
+ <p class="ans"><b>Resultados:</b> a) \(-2\), b) \(-2\), c) \(0\).</p>`},
+{id:'p12-4',grp:'Práctico 12 · Campo vectorial',btn:'4',sm:'Segmento + media elipse',kind:'v',dim:2,bb:[-1.4,3,-3.6,3.6],
+ F:(x,y)=>[x*x+x,18*x+8*y*y],curl:()=>18,inD:(x,y)=>x>=0&&x*x/4+y*y/9<=1,green:54*PI,
+ paths:[{n:'Segmento y arco',exact:54*PI,pcs:[lnSeg([0,3],[0,-3],R`C_1:\ \alpha(t)=(0,\ 3-6t),\quad 0\le t\le1`),{r:t=>[2*cos(t),3*sin(t)],a:-PI/2,b:PI/2,tex:R`C_2:\ \alpha(t)=(2\cos t,\ 3\operatorname{sen}t),\quad -\tfrac{\pi}{2}\le t\le\tfrac{\pi}{2}`}]}],
+ thm:R`\int_C(x^2+x)\,dx+(18x+8y^2)\,dy=\int_{C_1}+\int_{C_2}`,
+ title:'Práctico 12 · 4 · Una curva por tramos: segmento y media elipse',
+ stmt:R`<p>Calcule \(\displaystyle\int_C(x^2+x)\,dx+(18x+8y^2)\,dy\), donde \(C\) está compuesta por el segmento de recta desde \((0,3)\) hasta \((0,-3)\), seguido de la curva \(x=\frac23\sqrt{9-y^2}\), recorrida desde \((0,-3)\) hasta \((0,3)\).</p>`,
+ checks:[{label:'Sobre el segmento \\(C_1\\)',val:-144},{label:'Sobre el arco \\(C_2\\)',val:54*PI+144},{label:'Total',val:54*PI}],
+ sol:R`<p><b>Paso 1: reconocer el arco.</b> \(x=\frac23\sqrt{9-y^2}\) con \(x\ge0\) equivale a \(9x^2=4(9-y^2)\), o sea \(\dfrac{x^2}{4}+\dfrac{y^2}{9}=1\): es la mitad derecha de una elipse de semiejes 2 y 3. Se parametriza con \(x=2\cos t,\ y=3\operatorname{sen}t\); para ir de \((0,-3)\) a \((0,3)\) por la derecha, \(t\) va de \(-\frac{\pi}{2}\) a \(\frac{\pi}{2}\).</p>
+ <p><b>Paso 2: segmento \(C_1\).</b> \(x=0\), \(y=3-6t\): \(dx=0\), \(dy=-6\,dt\). Solo queda el término en \(dy\):</p>
+ \[ \int_{C_1}=\int_0^1 8(3-6t)^2(-6)\,dt=\int_{3}^{-3}8y^2\,dy=-\frac{8}{3}\cdot54=-144. \]
+ <p><b>Paso 3: arco \(C_2\).</b> \(dx=-2\operatorname{sen}t\,dt\), \(dy=3\cos t\,dt\).</p>
+ <ul><li>Término en \(dx\): \((4\cos^2t+2\cos t)(-2\operatorname{sen}t)\) es impar en \(t\) (\(\cos\) es par y \(\operatorname{sen}\) impar) y el intervalo es simétrico: integra 0.</li>
+ <li>Término en \(dy\): \((36\cos t+72\operatorname{sen}^2t)\,3\cos t=108\cos^2t+216\operatorname{sen}^2t\cos t\).</li></ul>
+ \[ \int_{-\pi/2}^{\pi/2}108\cos^2t\,dt=108\cdot\frac{\pi}{2}=54\pi,\qquad \int_{-\pi/2}^{\pi/2}216\operatorname{sen}^2t\cos t\,dt=216\left[\frac{\operatorname{sen}^3t}{3}\right]_{-\pi/2}^{\pi/2}=144. \]
+ <p><b>Paso 4: sumar.</b> \(\displaystyle\int_C=-144+(54\pi+144)=54\pi\).</p>
+ <p class="ans"><b>Resultado:</b> \(54\pi\approx 169.6\).</p>`},
+{id:'p12-56a',grp:'Práctico 12 · Campos conservativos',btn:'5a · 6a',sm:'Potencial en ℝ³',kind:'v',dim:3,
+ F:(x,y,z)=>[2*x+2*y*z,2*y+2*x*z,2*x*y],pot:(x,y,z)=>x*x+y*y+2*x*y*z,
+ paths:[{n:'Segmento de A a B',exact:2,pcs:[lnSeg([1,-1,2],[1,1,-1],R`\alpha(t)=(1,\ -1+2t,\ 2-3t),\quad 0\le t\le1`)]},
+        {n:'Curva con desvío',exact:2,pcs:[{r:t=>[1+1.5*sin(PI*t),-1+2*t,2-3*t+sin(PI*t)],a:0,b:1,tex:R`\alpha(t)=\big(1+1.5\operatorname{sen}\pi t,\ -1+2t,\ 2-3t+\operatorname{sen}\pi t\big)`}]}],
+ thm:R`\int_{(1,-1,2)}^{(1,1,-1)}F\cdot d\alpha=f(1,1,-1)-f(1,-1,2)`,
+ title:'Práctico 12 · 5a y 6a · Un campo conservativo en el espacio',
+ stmt:R`<p><b>5a.</b> Demuestre que \(F(x,y,z)=(2x+2yz,\ 2y+2xz,\ 2xy)\) es conservativo en \(\mathbb R^3\) y determine una función potencial.</p><p><b>6a.</b> Pruebe que la integral es independiente de la trayectoria y calcule</p>\[ \int_{(1,-1,2)}^{(1,1,-1)}(2x+2yz)\,dx+(2y+2xz)\,dy+2xy\,dz. \]`,
+ checks:[{label:'Función potencial \\(f(x,y,z)\\) (salvo constante)',ref:s=>s.x*s.x+s.y*s.y+2*s.x*s.y*s.z,base:{x:0,y:0,z:0},pts:[{x:1,y:2,z:-1},{x:-.5,y:.3,z:2}],ph:'use x, y, z'},{label:'Valor de la integral (6a)',val:2}],
+ sol:R`<p><b>Paso 1: condición necesaria.</b> Si \(F=\nabla f\), las derivadas cruzadas deben coincidir:</p>
+ \[ \frac{\partial P}{\partial y}=2z=\frac{\partial Q}{\partial x},\qquad\frac{\partial P}{\partial z}=2y=\frac{\partial R}{\partial x},\qquad\frac{\partial Q}{\partial z}=2x=\frac{\partial R}{\partial y}. \]
+ <p>Se cumplen. Para <i>demostrar</i> que es conservativo, basta construir \(f\).</p>
+ <p><b>Paso 2: integrar la primera componente en \(x\).</b> \(f_x=2x+2yz\Rightarrow f=x^2+2xyz+g(y,z)\), donde \(g\) no depende de \(x\).</p>
+ <p><b>Paso 3: usar la segunda.</b> \(f_y=2xz+g_y=2y+2xz\Rightarrow g_y=2y\Rightarrow g=y^2+h(z)\).</p>
+ <p><b>Paso 4: usar la tercera.</b> \(f_z=2xy+h'(z)=2xy\Rightarrow h'=0\Rightarrow h=C\).</p>
+ \[ f(x,y,z)=x^2+y^2+2xyz\quad(+C),\qquad \nabla f=F. \]
+ <p><b>Paso 5 (6a): teorema fundamental.</b> Como \(F=\nabla f\) en todo \(\mathbb R^3\), la integral solo depende de los extremos:</p>
+ \[ f(1,1,-1)-f(1,-1,2)=(1+1-2)-(1+1-4)=0-(-2)=2. \]
+ <p class="ans"><b>Resultado:</b> \(f=x^2+y^2+2xyz\); la integral vale \(2\) por cualquier camino.</p>`},
+{id:'p12-56b',grp:'Práctico 12 · Campos conservativos',btn:'5b · 6b',sm:'Campo radial 1/r²',kind:'v',dim:2,bb:[-2.6,2.8,-2.3,2.3],
+ F:(x,y)=>{const q=(x*x+y*y)**1.5;return [4*x/q,4*y/q];},pot:(x,y)=>-4/sq(x*x+y*y),dom:(x,y)=>x*x+y*y>0.09,
+ paths:[{n:'Segmento',exact:2*S2-4/S5,pcs:[lnSeg([1,-1],[2,1],R`\alpha(t)=(1+t,\ -1+2t),\quad 0\le t\le1`)]},
+        {n:'Rodeando el origen',exact:2*S2-4/S5,pcs:[{r:t=>{const th=-PI/4+t*(atn(1,2)-2*PI+PI/4),rr=S2+t*(S5-S2);return [rr*cos(th),rr*sin(th)];},a:0,b:1,tex:R`\text{espiral: } \theta \text{ de } -\tfrac{\pi}{4}\text{ a }\arctan\tfrac12-2\pi,\ \ r \text{ de } \sqrt2 \text{ a } \sqrt5`}]},
+        {n:'Circunferencia que rodea el origen',exact:0,pcs:[{r:t=>[1.5*cos(t),1.5*sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(1.5\cos t,\ 1.5\operatorname{sen}t),\quad 0\le t\le2\pi`}]}],
+ thm:R`\int_{(1,-1)}^{(2,1)}\frac{4x\,dx+4y\,dy}{(x^2+y^2)^{3/2}}=g(2,1)-g(1,-1)`,
+ title:'Práctico 12 · 5b y 6b · Un campo radial con un agujero en el origen',
+ stmt:R`<p><b>5b.</b> Demuestre que \(G:\mathbb R^2\setminus\{(0,0)\}\to\mathbb R^2\), \(\displaystyle G(x,y)=\left(\frac{4x}{(x^2+y^2)^{3/2}},\ \frac{4y}{(x^2+y^2)^{3/2}}\right)\), es conservativo y determine una función potencial.</p><p><b>6b.</b> Calcule \(\displaystyle\int_{(1,-1)}^{(2,1)}\frac{4x\,dx+4y\,dy}{(x^2+y^2)^{3/2}}\) a lo largo de cualquier curva contenida en \(\mathbb R^2\setminus\{(0,0)\}\).</p>`,
+ checks:[{label:'Función potencial \\(g(x,y)\\) (salvo constante)',ref:s=>-4/sq(s.x*s.x+s.y*s.y),base:{x:1,y:0},pts:[{x:2,y:1},{x:-.5,y:.7}],ph:'use x, y'},{label:'Valor de la integral (6b)',val:2*S2-4/S5}],
+ sol:R`<p><b>Paso 1: buscar \(g\) con \(g_x=\dfrac{4x}{(x^2+y^2)^{3/2}}\).</b> Con \(u=x^2+y^2\), \(du=2x\,dx\):</p>
+ \[ g=\int\frac{4x}{(x^2+y^2)^{3/2}}\,dx=\int 2u^{-3/2}\,du=-4u^{-1/2}+h(y)=-\frac{4}{\sqrt{x^2+y^2}}+h(y). \]
+ <p><b>Paso 2: comprobar la segunda componente.</b> \(g_y=\dfrac{4y}{(x^2+y^2)^{3/2}}+h'(y)\), que debe ser igual a \(\dfrac{4y}{(x^2+y^2)^{3/2}}\). Entonces \(h'=0\) y \(h=C\).</p>
+ \[ g(x,y)=-\frac{4}{\sqrt{x^2+y^2}},\qquad\nabla g=G\ \text{ en }\mathbb R^2\setminus\{(0,0)\}. \]
+ <p><b>Paso 3 (6b).</b> Como \(g\) está definida en todo el dominio, el teorema fundamental vale para cualquier curva que no pase por el origen:</p>
+ \[ g(2,1)-g(1,-1)=-\frac{4}{\sqrt5}+\frac{4}{\sqrt2}=2\sqrt2-\frac{4\sqrt5}{5}. \]
+ <p class="ans"><b>Resultado:</b> \(g=-\dfrac{4}{\sqrt{x^2+y^2}}\); la integral vale \(2\sqrt2-\dfrac{4\sqrt5}{5}\approx 1.040\).</p>`},
+{id:'p12-7',grp:'Práctico 12 · Campos conservativos',btn:'7',sm:'Sin parametrizar',kind:'v',dim:3,
+ F:(x,y,z)=>{const q=1+x*x+y*y+z*z;return [x/q,y/q,z/q];},pot:(x,y,z)=>0.5*ln(1+x*x+y*y+z*z),
+ paths:[{n:'Segmento de (0,0,0) a (1,1,1)',exact:ln(2),pcs:[lnSeg([0,0,0],[1,1,1],R`\alpha(t)=(t,\ t,\ t),\quad 0\le t\le1`)]},
+        {n:'Curva (t, t², t³)',exact:ln(2),pcs:[{r:t=>[t,t*t,t*t*t],a:0,b:1,tex:R`\alpha(t)=(t,\ t^2,\ t^3),\quad 0\le t\le1`}]}],
+ thm:R`\int_C\frac{x\,dx+y\,dy+z\,dz}{1+x^2+y^2+z^2}=f(1,1,1)-f(0,0,0)`,
+ title:'Práctico 12 · 7 · Calcular sin parametrizar',
+ stmt:R`<p>Calcule \(\displaystyle\int_C\frac{x\,dx+y\,dy+z\,dz}{1+x^2+y^2+z^2}\), donde \(C\) es el segmento de recta desde \((0,0,0)\) hasta \((1,1,1)\), <b>sin parametrizar la curva</b>.</p>`,
+ checks:[{label:'Valor de la integral',val:ln(2)}],
+ sol:R`<p><b>Paso 1: reconocer un gradiente.</b> El numerador \(x\,dx+y\,dy+z\,dz\) es \(\tfrac12\,d\left(x^2+y^2+z^2\right)\). Con \(w=1+x^2+y^2+z^2\), la forma es \(\tfrac12\,\frac{dw}{w}=d\left(\tfrac12\ln w\right)\). Es decir, \(F=\nabla f\) con</p>
+ \[ f(x,y,z)=\tfrac12\ln\left(1+x^2+y^2+z^2\right). \]
+ <p>Comprobación: \(f_x=\tfrac12\cdot\frac{2x}{1+x^2+y^2+z^2}=\frac{x}{1+x^2+y^2+z^2}\), y lo mismo en \(y\) y \(z\).</p>
+ <p><b>Paso 2: teorema fundamental.</b> \(f\) es diferenciable en todo \(\mathbb R^3\) (el argumento del logaritmo es \(\ge1\)), así que</p>
+ \[ \int_CF\cdot d\alpha=f(1,1,1)-f(0,0,0)=\tfrac12\ln4-\tfrac12\ln1=\ln2. \]
+ <p class="ans"><b>Resultado:</b> \(\ln2\approx 0.6931\).</p>`},
+{id:'p12-8',grp:'Práctico 12 · Campos conservativos',btn:'8',sm:'Potencial con z > 0',kind:'v',dim:3,
+ F:(x,y,z)=>[2*y+ex(z*z-x)+y/z,2*x+x/z,1-2*z*ex(z*z-x)-x*y/(z*z)],pot:(x,y,z)=>2*x*y+x*y/z-ex(z*z-x)+z,
+ paths:[{n:'Segmento',exact:2+E,pcs:[lnSeg([0,S2,1],[1,1,1],R`\alpha(t)=\big(t,\ \sqrt2+(1-\sqrt2)t,\ 1\big),\quad 0\le t\le1`)]},
+        {n:'Curva que sube en z',exact:2+E,pcs:[{r:t=>[t,S2+(1-S2)*t,1+0.8*sin(PI*t)],a:0,b:1,tex:R`\alpha(t)=\big(t,\ \sqrt2+(1-\sqrt2)t,\ 1+0.8\operatorname{sen}\pi t\big)`}]}],
+ thm:R`\int_{(0,\sqrt2,1)}^{(1,1,1)}\vec F\cdot d\vec r=f(1,1,1)-f(0,\sqrt2,1)`,
+ title:'Práctico 12 · 8 · Función potencial en el semiespacio z > 0',
+ stmt:R`<p>Considere el campo vectorial</p>\[ \vec F(x,y,z)=\left(2y+e^{z^2-x}+\frac yz,\ 2x+\frac xz,\ 1-2ze^{z^2-x}-\frac{xy}{z^2}\right), \]<p>definido en \(D=\{(x,y,z)\in\mathbb R^3:z>0\}\).</p><p>a) Determine una función potencial para \(\vec F\).<br>b) Calcule \(\displaystyle\int_{(0,\sqrt2,1)}^{(1,1,1)}\vec F\cdot d\vec r\).</p>`,
+ checks:[{label:'Función potencial \\(f(x,y,z)\\) (salvo constante)',ref:s=>2*s.x*s.y+s.x*s.y/s.z-ex(s.z*s.z-s.x)+s.z,base:{x:0,y:0,z:1},pts:[{x:1,y:2,z:.5},{x:-.4,y:.3,z:1.6}],ph:'use x, y, z'},{label:'Valor de la integral',val:2+E}],
+ sol:R`<p><b>Paso 1: integrar la primera componente en \(x\).</b> Para \(e^{z^2-x}\), la derivada respecto de \(x\) del exponente es \(-1\):</p>
+ \[ f=\int\left(2y+e^{z^2-x}+\frac yz\right)dx=2xy-e^{z^2-x}+\frac{xy}{z}+g(y,z). \]
+ <p><b>Paso 2: segunda componente.</b> \(f_y=2x+\dfrac xz+g_y\), que debe ser \(2x+\dfrac xz\): \(g_y=0\), así que \(g=h(z)\).</p>
+ <p><b>Paso 3: tercera componente.</b> \(f_z=-2ze^{z^2-x}-\dfrac{xy}{z^2}+h'(z)\), que debe ser \(1-2ze^{z^2-x}-\dfrac{xy}{z^2}\): \(h'=1\), \(h=z+C\).</p>
+ \[ f(x,y,z)=2xy+\frac{xy}{z}-e^{z^2-x}+z. \]
+ <p>\(f\) es diferenciable en todo \(D\) (allí \(z\ne0\)), así que \(\vec F\) es conservativo en \(D\).</p>
+ <p><b>Paso 4 (b).</b> Ambos extremos tienen \(z=1>0\):</p>
+ \[ f(1,1,1)=2+1-e^{0}+1=3,\qquad f(0,\sqrt2,1)=0+0-e^{1}+1=1-e. \]
+ \[ \int\vec F\cdot d\vec r=3-(1-e)=2+e. \]
+ <p class="ans"><b>Resultado:</b> \(f=2xy+\dfrac{xy}{z}-e^{z^2-x}+z\); la integral vale \(2+e\approx 4.718\).</p>`},
+{id:'p12-10a',grp:'Práctico 12 · Teorema de Green',btn:'10a',sm:'Elipse 9x² + 4y² = 36',kind:'v',dim:2,bb:[-2.8,2.8,-3.5,3.5],
+ F:(x,y)=>[ex(x)*sin(y)-x*y*y,ex(x)*cos(y)+x*x*y],curl:(x,y)=>4*x*y,inD:(x,y)=>x*x/4+y*y/9<=1,green:0,
+ paths:[{n:'Elipse (antihoraria)',exact:0,pcs:[{r:t=>[2*cos(t),3*sin(t)],a:0,b:2*PI,tex:R`\alpha(t)=(2\cos t,\ 3\operatorname{sen}t),\quad 0\le t\le2\pi`}]}],
+ thm:R`\oint_C P\,dx+Q\,dy=\iint_D\Big(\underbrace{\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}}_{4xy}\Big)\,dA`,
+ title:'Práctico 12 · 10a · Green sobre una elipse',
+ stmt:R`<p>Use el teorema de Green para calcular \(\displaystyle\oint_C\left(e^x\operatorname{sen}y-xy^2\right)dx+\left(e^x\cos y+x^2y\right)dy\), donde \(C\) es la elipse \(9x^2+4y^2=36\) en sentido antihorario.</p>`,
+ checks:[{label:'\\(\\partial Q/\\partial x-\\partial P/\\partial y\\)',ref:s=>4*s.x*s.y,pts:[{x:1,y:2},{x:-.7,y:.4}],ph:'use x, y'},{label:'Valor de la integral',val:0}],
+ sol:R`<p><b>Paso 1: hipótesis.</b> \(P\) y \(Q\) son de clase \(C^1\) en todo \(\mathbb R^2\); la elipse es simple, cerrada y está orientada positivamente. Green aplica, con \(D\) el interior de la elipse.</p>
+ <p><b>Paso 2: rotacional.</b></p>
+ \[ \frac{\partial Q}{\partial x}=e^x\cos y+2xy,\qquad\frac{\partial P}{\partial y}=e^x\cos y-2xy,\qquad\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=4xy. \]
+ <p>Los términos con \(e^x\), que harían muy difícil la integral directa, se cancelan.</p>
+ <p><b>Paso 3: integral doble.</b> La elipse \(\frac{x^2}{4}+\frac{y^2}{9}\le1\) es simétrica respecto al eje \(y\) (cambiar \(x\) por \(-x\)), y \(4xy\) es impar en \(x\). Las contribuciones de \(x>0\) y \(x<0\) se cancelan:</p>
+ \[ \oint_C P\,dx+Q\,dy=\iint_D4xy\,dA=0. \]
+ <p>(Si prefiere calcularlo: con \(x=2r\cos\theta,\ y=3r\operatorname{sen}\theta\), \(dA=6r\,dr\,d\theta\), aparece \(\int_0^{2\pi}\cos\theta\operatorname{sen}\theta\,d\theta=0\).)</p>
+ <p class="ans"><b>Resultado:</b> \(0\).</p>`},
+{id:'p12-10b',grp:'Práctico 12 · Teorema de Green',btn:'10b',sm:'Triángulo',kind:'v',dim:2,bb:[-1.35,1.35,-0.3,1.3],
+ F:(x,y)=>[3*x*x*y*y-3*x*y+y**4/4,x*y**3+x**3/3],curl:(x,y)=>x*x-6*x*x*y+3*x,inD:(x,y)=>y>=0&&abs(x)<=1-y,green:-1/30,
+ paths:[{n:'Triángulo (antihorario)',exact:-1/30,pcs:[lnSeg([1,0],[0,1],R`C_1:\ (1,0)\to(0,1)`),lnSeg([0,1],[-1,0],R`C_2:\ (0,1)\to(-1,0)`),lnSeg([-1,0],[1,0],R`C_3:\ (-1,0)\to(1,0)`)]}],
+ thm:R`\oint_C P\,dx+Q\,dy=\iint_D\big(x^2-6x^2y+3x\big)\,dA`,
+ title:'Práctico 12 · 10b · Green sobre un triángulo',
+ stmt:R`<p>Use el teorema de Green para calcular</p>\[ \oint_C\left(3x^2y^2-3xy+\frac{y^4}{4}\right)dx+\left(xy^3+\frac{x^3}{3}\right)dy, \]<p>donde \(C\) es la frontera del triángulo con vértices \((0,1)\), \((1,0)\), \((-1,0)\), en sentido antihorario.</p>`,
+ checks:[{label:'\\(\\partial Q/\\partial x-\\partial P/\\partial y\\)',ref:s=>s.x*s.x-6*s.x*s.x*s.y+3*s.x,pts:[{x:1,y:2},{x:-.7,y:.4}],ph:'use x, y'},{label:'Valor de la integral',val:-1/30}],
+ sol:R`<p><b>Paso 1: rotacional.</b></p>
+ \[ \frac{\partial Q}{\partial x}=y^3+x^2,\qquad\frac{\partial P}{\partial y}=6x^2y-3x+y^3,\qquad\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=x^2-6x^2y+3x. \]
+ <p>El término \(y^3\) se cancela.</p>
+ <p><b>Paso 2: la región.</b> El triángulo es \(0\le y\le1\), \(-(1-y)\le x\le1-y\) (región tipo II, simétrica respecto al eje \(y\)).</p>
+ <p><b>Paso 3: simetría.</b> \(3x\) es impar en \(x\): su integral sobre \([-(1-y),1-y]\) es 0. Queda \(x^2(1-6y)\), con \(\int_{-(1-y)}^{1-y}x^2\,dx=\frac23(1-y)^3\):</p>
+ \[ \iint_D\left(x^2-6x^2y+3x\right)dA=\int_0^1(1-6y)\,\frac23(1-y)^3\,dy. \]
+ <p><b>Paso 4: integrar.</b> Con \(u=1-y\) (\(1-6y=6u-5\)):</p>
+ \[ \frac23\int_0^1(6u-5)\,u^3\,du=\frac23\left(\frac65-\frac54\right)=\frac23\cdot\left(-\frac1{20}\right)=-\frac1{30}. \]
+ <p class="ans"><b>Resultado:</b> \(-\dfrac1{30}\approx -0.0333\).</p>`},
+{id:'p12-10c',grp:'Práctico 12 · Teorema de Green',btn:'10c',sm:'Cuarto de disco',kind:'v',dim:2,bb:[-2.5,0.6,-2.5,0.6],
+ F:(x,y)=>[y*y-y**3+ex(x),x**3+2*x*y],curl:(x,y)=>3*x*x+3*y*y,inD:(x,y)=>x<=0&&y<=0&&x*x+y*y<=4,green:6*PI,
+ paths:[{n:'Frontera del cuarto de disco',exact:6*PI,pcs:[lnSeg([0,-2],[0,0],R`C_1:\ (0,-2)\to(0,0)`),lnSeg([0,0],[-2,0],R`C_2:\ (0,0)\to(-2,0)`),{r:t=>[2*cos(t),2*sin(t)],a:PI,b:1.5*PI,tex:R`C_3:\ (2\cos t,\ 2\operatorname{sen}t),\quad \pi\le t\le\tfrac{3\pi}{2}`}]}],
+ thm:R`\oint_C P\,dx+Q\,dy=\iint_D3\left(x^2+y^2\right)dA=\int_{\pi}^{3\pi/2}\!\!\int_0^2 3r^2\,r\,dr\,d\theta`,
+ title:'Práctico 12 · 10c · Green con coordenadas polares',
+ stmt:R`<p>Use el teorema de Green para calcular \(\displaystyle\oint_C\left(y^2-y^3+e^x\right)dx+\left(x^3+2xy\right)dy\), donde \(C\) está compuesta por los segmentos desde \((0,-2)\) hasta \((0,0)\) y desde \((0,0)\) hasta \((-2,0)\), junto con el cuarto de circunferencia \(x^2+y^2=4\) que une \((-2,0)\) con \((0,-2)\) en el tercer cuadrante.</p>`,
+ checks:[{label:'\\(\\partial Q/\\partial x-\\partial P/\\partial y\\)',ref:s=>3*s.x*s.x+3*s.y*s.y,pts:[{x:1,y:2},{x:-.7,y:.4}],ph:'use x, y'},{label:'Valor de la integral',val:6*PI}],
+ sol:R`<p><b>Paso 1: orientación.</b> La curva sube por el eje \(y\) hasta el origen, va a la izquierda por el eje \(x\) y vuelve por el arco. Al recorrerla, el cuarto de disco del tercer cuadrante queda siempre a la izquierda: la orientación es positiva y Green se aplica tal cual.</p>
+ <p><b>Paso 2: rotacional.</b></p>
+ \[ \frac{\partial Q}{\partial x}=3x^2+2y,\qquad\frac{\partial P}{\partial y}=2y-3y^2,\qquad\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=3x^2+3y^2. \]
+ <p><b>Paso 3: integral doble en polares.</b> \(D\): \(0\le r\le2\), \(\pi\le\theta\le\frac{3\pi}{2}\), y \(3(x^2+y^2)=3r^2\):</p>
+ \[ \int_{\pi}^{3\pi/2}\!\!\int_0^2 3r^3\,dr\,d\theta=\frac{\pi}{2}\cdot\left[\frac{3r^4}{4}\right]_0^2=\frac{\pi}{2}\cdot12=6\pi. \]
+ <p class="ans"><b>Resultado:</b> \(6\pi\approx 18.85\).</p>`}
+];
+Object.assign(EXTRA,{
+'p12-2a':[[R`<b>Integral de línea de un campo escalar:</b> \(\int_Cf\,ds=\int_a^bf(\alpha(t))\,\|\alpha'(t)\|\,dt\). El factor \(\|\alpha'(t)\|\,dt\) es el largo de un trocito de curva (\(ds\)).`,R`<b>Identidad del ángulo medio:</b> \(1-\cos t=2\operatorname{sen}^2\frac t2\). Convierte la raíz en algo sin raíz.`,R`<b>Potencia impar del seno:</b> se separa un \(\operatorname{sen}u\) y el resto se escribe con \(\cos u\).`],
+ [R`<b>Geometría: el área de una valla.</b> Si sobre cada punto de la cicloide se levanta un poste de altura \(y^2\), la integral es el área de esa valla curva. En la figura 3D la valla se pinta a medida que el punto avanza.`,R`<b>Física: masa de un alambre.</b> Si un alambre con forma de cicloide tiene densidad lineal \(\delta=y^2\) (más denso arriba), su masa es 136.5. La cicloide mide \(\int_0^{2\pi}4\operatorname{sen}\frac t2\,dt=16\), así que la densidad media es \(\frac{2048/15}{16}=\frac{128}{15}\approx8.5\), de un máximo de 16.`,R`<b>Lo que muestra el gráfico del integrando.</b> En \(t=0\) y \(t=2\pi\) (las cúspides) el integrando es 0 por dos razones: \(y=0\) y el punto se detiene (\(\|\alpha'\|=0\)). El máximo está en \(t=\pi\), en lo alto del arco, donde además el punto va más rápido.`],
+ [R`Calcule la longitud de la cicloide (\(f=1\)) y compruebe que es 16, ocho veces el radio de la rueda que la genera.`,R`Calcule \(\int_Cy\,ds\) y la altura media \(\bar y=\frac{\int y\,ds}{\int ds}\) del alambre homogéneo (debería dar \(\frac83\)).`,R`Si se recorre la misma curva con \(\beta(s)=\alpha(2s)\), \(0\le s\le\pi\), ¿cambia el resultado? ¿Por qué no depende de la parametrización?`]],
+'p12-2b':[[R`<b>Integral de línea escalar en el espacio:</b> igual que en el plano, con \(\|r'(t)\|=\sqrt{x'^2+y'^2+z'^2}\).`,R`<b>Hélice:</b> \(r(t)=(a\cos t,a\operatorname{sen}t,bt)\) tiene rapidez constante \(\sqrt{a^2+b^2}\).`],
+ [R`<b>Qué mide.</b> Si un resorte de alambre tiene densidad lineal \(\delta=x^2+y^2+z=4+z\) (la parte \(x^2+y^2=4\) es constante porque el radio es fijo), la integral es su masa: 39.1.`,R`<b>Densidad media.</b> El largo es \(\pi\sqrt5\approx7.02\), y la masa dividida por el largo da \(4+\frac{\pi}{2}\approx5.57\): la densidad en la altura media \(z=\frac{\pi}{2}\), porque la densidad crece linealmente con \(z\) y \(z\) crece uniformemente con la longitud.`,R`<b>En la figura</b> el color de la hélice indica el valor de \(f\): más intenso arriba. El gráfico del integrando es una recta, porque \(\|r'\|\) es constante y \(f=4+t\).`],
+ [R`¿Cuánto vale la integral si la hélice da dos vueltas (\(0\le t\le4\pi\))?`,R`Con \(r(t)=(2\cos t,2\operatorname{sen}t,bt)\), ¿cómo cambia la masa al «estirar» el resorte (aumentar \(b\))?`,R`Calcule la altura del centro de masa \(\bar z=\frac{\int z\,\delta\,ds}{\int\delta\,ds}\). ¿Es mayor o menor que \(\frac{\pi}{2}\)?`]],
+'p12-3':[[R`<b>Integral de línea de un campo vectorial:</b> \(\int_CF\cdot d\alpha=\int_a^bF(\alpha(t))\cdot\alpha'(t)\,dt\). Es la suma de la componente del campo en la dirección del movimiento.`,R`<b>Regla de la cadena:</b> si \(F=\nabla f\), entonces \(\frac{d}{dt}f(\alpha(t))=\nabla f(\alpha(t))\cdot\alpha'(t)=F(\alpha(t))\cdot\alpha'(t)\).`,R`<b>Orientación:</b> el sentido del recorrido importa; invertirlo cambia el signo.`],
+ [R`<b>Qué muestran los tres resultados.</b> Dos caminos distintos entre los mismos puntos dan lo mismo (\(-2\)), y el camino cerrado da 0. Es la marca de un campo conservativo: la integral solo depende de dónde se parte y dónde se llega.`,R`<b>Lectura física.</b> Si \(F\) es una fuerza, \(-2\) es el trabajo que hace al llevar una partícula de \((1,0)\) a \((-1,0)\). Es negativo: en ese recorrido la fuerza, en balance, se opone al movimiento (mire el signo del integrando en el gráfico).`,R`<b>En la figura</b> las líneas grises son curvas de nivel de \(f=xe^y+ye^x\). El trabajo es la diferencia de nivel entre el final y el inicio, sin importar por dónde se vaya. El campo es perpendicular a esas curvas.`],
+ [R`Cambie a la trayectoria b) y observe el gráfico del integrando: aunque es distinto al de a), el área total con signo es la misma.`,R`En la circunferencia c), ¿en qué tramos el integrando es positivo y en cuáles negativo? ¿Por qué se compensan exactamente?`,R`Calcule la integral desde \((1,0)\) hasta \((0,1)\). (Respuesta: \(f(0,1)-f(1,0)=1-1=0\).)`]],
+'p12-4':[[R`<b>Curva suave por tramos:</b> \(\int_C=\int_{C_1}+\int_{C_2}\), cada tramo con su propia parametrización y su propio sentido.`,R`<b>Forma diferencial:</b> en \(\int P\,dx+Q\,dy\) se reemplaza \(dx=x'(t)\,dt\) y \(dy=y'(t)\,dt\).`,R`<b>Simetría:</b> una función impar en \(t\) integra 0 en un intervalo simétrico.`],
+ [R`<b>Qué dice el signo de cada tramo.</b> En el segmento, el campo apunta hacia \(y\) positivo (\(Q=8y^2\ge0\)) pero el recorrido va hacia abajo: trabajo negativo (\(-144\)). En el arco, el recorrido sube y el campo también empuja hacia arriba: trabajo positivo.`,R`<b>Comprobación con Green.</b> La curva es cerrada y antihoraria, y \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=18\). Green da \(18\cdot\text{área}=18\cdot\frac{\pi\cdot2\cdot3}{2}=54\pi\): el mismo valor, con mucho menos trabajo. Este campo no es conservativo, y por eso la curva cerrada no da 0.`,R`<b>En la figura</b> la región sombreada es la media elipse y el color uniforme indica que el rotacional es constante (18).`],
+ [R`Recorra la curva en sentido contrario: ¿qué valor se obtiene?`,R`Si se cambia \(18x\) por \(18x+6x\,y\), ¿cambia el resultado? Use Green y la simetría de la región.`,R`¿Qué pasa si en lugar de media elipse fuera la mitad de la circunferencia \(x^2+y^2=9\)?`]],
+'p12-56a':[[R`<b>Campo conservativo:</b> \(F=\nabla f\) para alguna \(f\) (la función potencial).`,R`<b>Condición necesaria:</b> si \(F=\nabla f\) es \(C^1\), las derivadas cruzadas coinciden (teorema de Schwarz). Para probar que es conservativo, se construye \(f\) integrando componente por componente.`,R`<b>Teorema fundamental de las integrales de línea:</b> \(\int_CF\cdot d\alpha=f(\alpha(b))-f(\alpha(a))\).`],
+ [R`<b>Independencia del camino.</b> En la figura se comparan dos caminos de A a B: el segmento y una curva con un desvío. El gráfico del integrando cambia, pero el área total con signo es 2 en ambos.`,R`<b>Lectura física.</b> Si \(F\) es una fuerza, \(-f\) es la energía potencial. El trabajo de la fuerza de A a B es lo que cambia \(f\): \(0-(-2)=2\).`,R`<b>Por qué importa.</b> Para calcular la integral bastaron dos evaluaciones de \(f\), sin parametrizar nada.`],
+ [R`Cambie a la «Curva con desvío» y compare los gráficos del integrando. ¿Dónde se acumula el trabajo en cada caso?`,R`¿Cuánto vale la integral sobre cualquier curva cerrada que pase por A?`,R`¿Sigue siendo conservativo si la tercera componente es \(2xy+z\)? ¿Y si es \(3xy\)? Revise las derivadas cruzadas en cada caso.`]],
+'p12-56b':[[R`<b>Potencial de un campo radial:</b> si \(G=\phi(r)\,\frac{(x,y)}{r}\), su potencial solo depende de \(r=\sqrt{x^2+y^2}\).`,R`<b>Teorema fundamental:</b> vale en cualquier dominio donde exista la función potencial, aunque el dominio tenga un agujero.`,R`<b>Dominio:</b> \(\mathbb R^2\setminus\{(0,0)\}\); las curvas no pueden pasar por el origen.`],
+ [R`<b>Qué campo es.</b> \(G\) apunta hacia afuera desde el origen y su magnitud es \(\frac{4}{r^2}\): es como la fuerza eléctrica de una carga puntual (repulsión). \(g=-\frac4r\) es, salvo el signo, el potencial eléctrico.`,R`<b>El agujero no estorba aquí.</b> La espiral que rodea el origen da el mismo valor que el segmento, y la circunferencia que lo encierra da 0. Esto ocurre porque existe \(g\) en <i>todo</i> el dominio.`,R`<b>Contraste importante.</b> El campo \(\left(\frac{-y}{x^2+y^2},\frac{x}{x^2+y^2}\right)\) también tiene derivadas cruzadas iguales en el mismo dominio, pero su integral en la circunferencia unitaria vale \(2\pi\ne0\): no es conservativo. Derivadas cruzadas iguales no bastan si el dominio tiene agujeros; lo que decide es encontrar \(f\).`],
+ [R`Elija «Rodeando el origen» y observe el integrando: ¿por qué es positivo todo el tiempo? (Pista: \(G\) es radial, así que solo cuenta cuánto se aleja la curva del origen.)`,R`¿Cuánto vale la integral desde \((1,0)\) hasta un punto muy lejano? (Tienda \(r\to\infty\).) Interprételo como un trabajo.`,R`¿Qué pasa con el resultado si el punto inicial se acerca al origen?`]],
+'p12-7':[[R`<b>Reconocer un diferencial exacto:</b> \(x\,dx+y\,dy+z\,dz=\tfrac12\,d(x^2+y^2+z^2)\).`,R`<b>Regla de la cadena:</b> \(d(\ln w)=\frac{dw}{w}\).`,R`<b>Teorema fundamental:</b> si \(F=\nabla f\), la integral es \(f(B)-f(A)\).`],
+ [R`<b>Por qué «sin parametrizar».</b> El enunciado obliga a ver la estructura: el campo es radial y su potencial solo depende de la distancia al origen. Entonces el resultado solo depende de \(|B|^2=3\) y de \(|A|^2=0\).`,R`<b>Comprobación con la figura.</b> El segmento y la curva \((t,t^2,t^3)\) dan \(\ln2\), aunque sus integrandos son distintos.`,R`<b>Lectura.</b> Cualquier punto final a la misma distancia del origen que \((1,1,1)\), por ejemplo \((\sqrt3,0,0)\), da el mismo resultado.`],
+ [R`¿Cuánto vale la integral desde \((0,0,0)\) hasta \((2,2,1)\)?`,R`¿Y desde \((1,1,1)\) hasta \((-1,1,-1)\)? Responda sin calcular.`,R`Calcule la integral sobre el segmento parametrizándolo, y compare el esfuerzo.`]],
+'p12-8':[[R`<b>Construcción de la función potencial</b> integrando una componente y ajustando la «constante» \(g(y,z)\) con las otras dos.`,R`<b>Derivada de \(e^{z^2-x}\):</b> respecto de \(x\) es \(-e^{z^2-x}\); respecto de \(z\) es \(2ze^{z^2-x}\).`,R`<b>Dominio \(z>0\):</b> allí \(\frac yz\) y \(\frac{xy}{z^2}\) están bien definidas, y la curva no puede cruzar el plano \(z=0\).`],
+ [R`<b>Lo que ahorra el potencial.</b> Parametrizar el segmento llevaría a integrar \(e^{1-t}\) y productos de polinomios; con \(f\) basta evaluar dos veces.`,R`<b>En la figura</b> el segmento y la curva que sube en \(z\) dan \(2+e\). La curva no baja de \(z=1\), así que se mantiene dentro de \(D\).`,R`<b>Lectura.</b> \(2+e\) es la diferencia de potencial entre los dos puntos. Si \(F\) fuera una fuerza, sería el trabajo realizado en cualquier recorrido dentro de \(D\).`],
+ [R`Verifique que \(f\) cumple \(\nabla f=\vec F\) derivando las tres componentes.`,R`Calcule la integral desde \((0,\sqrt2,1)\) hasta \((0,\sqrt2,2)\).`,R`¿Por qué no podemos usar una curva que pase por \(z=0\)?`]],
+'p12-10a':[[R`<b>Teorema de Green:</b> \(\oint_CP\,dx+Q\,dy=\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA\), si \(C\) es la frontera de \(D\) orientada positivamente y \(P,Q\) son \(C^1\).`,R`<b>Simetría:</b> la integral de una función impar en \(x\) sobre una región simétrica respecto al eje \(y\) es 0.`],
+ [R`<b>Qué mide \(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\).</b> Es la «rotación» del campo por unidad de área: cuánto tiende a hacer girar una pequeña rueda de paletas en sentido antihorario.`,R`<b>En la figura</b> la región se colorea según \(4xy\): positiva (giro antihorario) en el primer y tercer cuadrante, negativa en el segundo y cuarto. Las cuatro partes se cancelan.`,R`<b>La circulación es 0</b> aunque el campo no es conservativo: sobre la frontera del cuarto de elipse del primer cuadrante, donde \(4xy>0\), el resultado no es 0.`],
+ [R`Mire el integrando sobre la elipse: ¿se anula en todo momento o solo su integral?`,R`Calcule con Green la circulación sobre la frontera del cuarto de elipse del primer cuadrante.`,R`Si se cambia \(x^2y\) por \(x^2y+x\) en \(Q\), ¿qué valor da? (El rotacional aumenta en 1: el resultado es el área, \(6\pi\).)`]],
+'p12-10b':[[R`<b>Teorema de Green</b> con una frontera poligonal: la curva es suave por tramos.`,R`<b>Región tipo II:</b> para cada \(y\), \(x\) va de \(-(1-y)\) a \(1-y\).`,R`<b>Simetría:</b> \(\int_{-a}^{a}x\,dx=0\).`],
+ [R`<b>Valor pequeño, por cancelación.</b> El rotacional cambia de signo dentro del triángulo (vea los colores). El término \(3x\) es positivo a la derecha y negativo a la izquierda, y se cancela por simetría. Lo que queda, \(x^2(1-6y)\), es positivo cerca de la base (\(y<\frac16\)) y negativo más arriba; \(-\frac1{30}\) es el balance.`,R`<b>Comparación con el cálculo directo.</b> Integrar sobre los tres lados obliga a parametrizar tres segmentos con un \(P\) de grado 4. Green lo reduce a una integral doble de un polinomio.`,R`<b>En el gráfico del integrando</b> se ve cuánto aporta cada lado; la suma de los tres coincide con la integral doble.`],
+ [R`Mire el gráfico del integrando: ¿qué lado aporta más? ¿Coincide la suma de los tres lados con \(-\frac1{30}\)?`,R`¿Qué pasa si el triángulo tiene vértices \((0,1),(2,0),(0,0)\)? (Ya no hay simetría: el término \(3x\) sí aporta.)`,R`¿Cómo cambia el signo si se recorre en sentido horario?`]],
+'p12-10c':[[R`<b>Orientación positiva:</b> la región queda a la izquierda al recorrer la frontera.`,R`<b>Teorema de Green</b> y luego <b>coordenadas polares</b> para la integral doble: \(dA=r\,dr\,d\theta\).`],
+ [R`<b>Por qué conviene Green aquí.</b> El término \(e^x\) de \(P\) y el \(-y^3\) desaparecen al derivar. La integral doble queda en polares, sobre un cuarto de disco.`,R`<b>Lectura.</b> El rotacional \(3r^2\) crece hacia el borde: casi toda la circulación viene del borde exterior de la región (el color más intenso).`,R`<b>Comprobación con la figura.</b> El acumulado al final del recorrido coincide con \(6\pi\); los dos segmentos y el arco aportan cada uno una parte.`],
+ [R`¿Cuánto vale la circulación sobre la circunferencia completa \(x^2+y^2=4\)? (Por simetría, cuatro veces más).`,R`Si el radio es \(R\), ¿cómo crece el resultado? (Como \(R^4\)).`,R`Recorra con el control y anote cuánto aporta cada tramo. ¿Cuál aporta más?`]]
+});
+const LN={it:null,pi:0,u:0.35,stop:null,V:null,PA:null,P2:null,fs:1,cache:{}};
+const lnBy=id=>LN_ITEMS.find(x=>x.id===id);
+const lnDot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0),lnN=a=>Math.hypot(...a),lnP3=p=>p.length===3?p:[p[0],p[1],0];
+function lnD(r,t,h){const p=r(t+h),q=r(t-h);return p.map((v,i)=>(v-q[i])/(2*h));}
+function lnG(it,p,d){const q=lnP3(p);if(it.kind==='s')return it.f(...q)*lnN(d);const F=it.F(...q);return lnDot(F.slice(0,d.length),d);}
+function lnTable(it,pi){
+  const key=it.id+'|'+pi;if(LN.cache[key])return LN.cache[key];
+  const path=it.paths[pi],rows=[],seps=[];let T=0,acc=0,len=0,prev=null;
+  path.pcs.forEach((pc,k)=>{const N=1500,h=(pc.b-pc.a)*1e-5;if(k>0)seps.push(T);
+    for(let i=0;i<=N;i++){const t=pc.a+(pc.b-pc.a)*i/N,p=pc.r(t),d=lnD(pc.r,t,h),g=lnG(it,p,d),TT=T+(t-pc.a),sp=lnN(d);
+      if(prev&&TT>prev.T){acc+=(g+prev.g)/2*(TT-prev.T);len+=(sp+prev.sp)/2*(TT-prev.T);}
+      const row={T:TT,t,k,p,d,g,sp,acc};rows.push(row);prev=row;}
+    T+=pc.b-pc.a;});
+  const tot=path.pcs.reduce((s,pc)=>{const h=(pc.b-pc.a)*1e-5;return s+simpson(t=>lnG(it,pc.r(t),lnD(pc.r,t,h)),pc.a,pc.b,800);},0);
+  return LN.cache[key]={rows,seps,T,tot,len};}
+function lnRow(){const D=lnTable(LN.it,LN.pi),Tc=LN.u*D.T,R0=D.rows;let lo=0,hi=R0.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(R0[m].T<Tc)lo=m;else hi=m;}return abs(R0[lo].T-Tc)<abs(R0[hi].T-Tc)?R0[lo]:R0[hi];}
+function lnArrow(g,x0,y0,x1,y1,col,w,hs){const dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);if(L<2)return;const ux=dx/L,uy=dy/L;hs=Math.min(hs||7,L*0.5);
+  g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||1.2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1-ux*hs*0.7,y1-uy*hs*0.7);g.stroke();
+  g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*hs-uy*hs*0.45,y1-uy*hs+ux*hs*0.45);g.lineTo(x1-ux*hs+uy*hs*0.45,y1-uy*hs-ux*hs*0.45);g.closePath();g.fill();}
+const lnV=v=>'('+v.map(fmtS).join(', ')+')';
+function lnSamp(pc,N){const o=[];for(let i=0;i<=N;i++)o.push(pc.r(pc.a+(pc.b-pc.a)*i/N));return o;}
+function lnIs3(it){return it.view==='3d'||it.dim===3;}
+
+/* ---------- vista 2D ---------- */
+function lnContours(P,it){
+  const g=P.g,nx=110,ny=Math.max(20,Math.round(nx*(P.y1-P.y0)/(P.x1-P.x0))),V=[],vals=[];
+  const X=i=>P.x0+(P.x1-P.x0)*i/nx,Y=j=>P.y0+(P.y1-P.y0)*j/ny;
+  for(let j=0;j<=ny;j++){const row=[];for(let i=0;i<=nx;i++){let v=it.pot(X(i),Y(j),0);if(it.dom&&!it.dom(X(i),Y(j),0))v=NaN;row.push(v);if(isFinite(v))vals.push(v);}V.push(row);}
+  if(!vals.length)return;vals.sort((a,b)=>a-b);const q=p=>vals[Math.floor(p*(vals.length-1))],lo=q(0.03),hi=q(0.97);
+  g.save();g.strokeStyle=tok('--muted');g.globalAlpha=0.55;g.lineWidth=1;
+  for(let L=1;L<=13;L++){const c=lo+(hi-lo)*L/14;g.beginPath();
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=V[j][i],b=V[j][i+1],d=V[j+1][i],e=V[j+1][i+1];if(!(isFinite(a)&&isFinite(b)&&isFinite(d)&&isFinite(e)))continue;
+      const pts=[],ed=(v1,v2,x1,y1,x2,y2)=>{if((v1-c)*(v2-c)<0){const s=(c-v1)/(v2-v1);pts.push([x1+(x2-x1)*s,y1+(y2-y1)*s]);}};
+      ed(a,b,X(i),Y(j),X(i+1),Y(j));ed(b,e,X(i+1),Y(j),X(i+1),Y(j+1));ed(e,d,X(i+1),Y(j+1),X(i),Y(j+1));ed(d,a,X(i),Y(j+1),X(i),Y(j));
+      for(let k=0;k+1<pts.length;k+=2){g.moveTo(P.X(pts[k][0]),P.Y(pts[k][1]));g.lineTo(P.X(pts[k+1][0]),P.Y(pts[k+1][1]));}}
+    g.stroke();}
+  g.restore();}
+function lnField(P,it){
+  const nx=17,cell=(P.x1-P.x0)/nx,ny=Math.floor((P.y1-P.y0)/cell),pts=[];
+  for(let i=0;i<nx;i++)for(let j=0;j<=ny;j++){const x=P.x0+cell*(i+0.5),y=P.y0+cell*(j+0.5);if(it.dom&&!it.dom(x,y,0))continue;const F=it.F(x,y,0);const m=Math.hypot(F[0],F[1]);if(isFinite(m))pts.push([x,y,F,m]);}
+  const ms=pts.map(p=>p[3]).sort((a,b)=>a-b),ref=ms[Math.floor(0.7*(ms.length-1))]||1;LN.fs=0.85*cell/ref;LN.fref=ref;LN.cell=cell;
+  const col=rgba(tok('--muted'),0.75);
+  pts.forEach(([x,y,F,m])=>{if(m<1e-12)return;const k=Math.min(1,m/ref)*0.85*cell/m;lnArrow(P.g,P.X(x-F[0]*k/2),P.Y(y-F[1]*k/2),P.X(x+F[0]*k/2),P.Y(y+F[1]*k/2),col,1.1,5.5);});}
+function lnStroke(P,path,col,w,dash){const g=P.g;g.save();g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';if(dash)g.setLineDash(dash);path.pcs.forEach(pc=>{P.path(lnSamp(pc,240));g.stroke();});g.restore();}
+function lnDraw(){
+  const it=LN.it;if(!it||lnIs3(it))return;const cv=$('#lnc'),P=plane(cv,it.bb,{equal:true,minH:300,maxH:470});if(!P)return;LN.P2=P;const g=P.g;
+  P.axes('x','y');P.clip();
+  if(it.curl){const st=4;let mx=0;const cells=[];
+    for(let px=P.pad.l;px<P.W-P.pad.r;px+=st)for(let py=P.pad.t;py<P.H-P.pad.b;py+=st){const x=P.ix(px+st/2),y=P.iy(py+st/2);if(!it.inD(x,y))continue;const c=it.curl(x,y);mx=Math.max(mx,abs(c));cells.push([px,py,c]);}
+    const ca=tok('--accent'),cn=tok('--num');cells.forEach(([px,py,c])=>{g.fillStyle=rgba(c>=0?ca:cn,0.08+0.34*(mx?abs(c)/mx:0.5));g.fillRect(px,py,st,st);});}
+  if(it.pot)lnContours(P,it);
+  lnField(P,it);
+  if(it.dom){g.save();g.beginPath();g.arc(P.X(0),P.Y(0),5,0,7);g.fillStyle=tok('--panel');g.fill();g.strokeStyle=tok('--ink');g.lineWidth=1.4;g.stroke();g.restore();}
+  it.paths.forEach((pa,i)=>{if(i!==LN.pi)lnStroke(P,pa,tok('--muted'),1.4,[6,5]);});
+  const path=it.paths[LN.pi],acc=tok('--accent');lnStroke(P,path,acc,2.8);
+  path.pcs.forEach(pc=>{(path.pcs.length===1?[0.25,0.75]:[0.5]).forEach(s=>{const t=pc.a+(pc.b-pc.a)*s,p=pc.r(t),d=lnD(pc.r,t,(pc.b-pc.a)*1e-4),X=P.X(p[0]),Y=P.Y(p[1]),dx=P.X(p[0]+d[0])-X,dy=P.Y(p[1]+d[1])-Y,L=Math.hypot(dx,dy)||1;lnArrow(g,X-dx/L*8,Y-dy/L*8,X+dx/L*8,Y+dy/L*8,acc,2.4,11);});});
+  // trazo recorrido
+  const D=lnTable(it,LN.pi),r=lnRow();g.save();g.strokeStyle=tok('--edge');g.lineWidth=4.2;g.lineCap='round';g.lineJoin='round';g.globalAlpha=0.85;
+  let k=-1;D.rows.forEach(w=>{if(w.T>r.T)return;if(w.k!==k){if(k>=0)g.stroke();g.beginPath();g.moveTo(P.X(w.p[0]),P.Y(w.p[1]));k=w.k;}else g.lineTo(P.X(w.p[0]),P.Y(w.p[1]));});if(k>=0)g.stroke();g.restore();
+  const A=path.pcs[0].r(path.pcs[0].a),last=path.pcs[path.pcs.length-1],B=last.r(last.b),closed=Math.hypot(A[0]-B[0],A[1]-B[1])<1e-6;
+  g.restore();
+  [[A,closed?'inicio = fin':'A'],...(closed?[]:[[B,'B']])].forEach(([p,l])=>{g.beginPath();g.arc(P.X(p[0]),P.Y(p[1]),4.5,0,7);g.fillStyle=tok('--ink');g.fill();P.label(l,p[0],p[1]+(P.y1-P.y0)*0.035,'c');});
+  // punto, tangente y campo
+  const X=P.X(r.p[0]),Y=P.Y(r.p[1]),tl=46,tx=P.X(r.p[0]+r.d[0])-X,ty=P.Y(r.p[1]+r.d[1])-Y,tn=Math.hypot(tx,ty)||1;
+  lnArrow(g,X,Y,X+tx/tn*tl,Y+ty/tn*tl,tok('--ink'),2,9);
+  const F=it.F(r.p[0],r.p[1],0),m=Math.hypot(F[0],F[1]);
+  if(isFinite(m)&&m>1e-12){const k2=Math.min(1.6,m/LN.fref)*1.5*LN.cell/m;lnArrow(g,X,Y,P.X(r.p[0]+F[0]*k2),P.Y(r.p[1]+F[1]*k2),tok('--im'),2.6,11);}
+  g.beginPath();g.arc(X,Y,6,0,7);g.fillStyle=tok('--edge');g.fill();g.strokeStyle=tok('--panel');g.lineWidth=2;g.stroke();
+}
+
+/* ---------- vista 3D ---------- */
+function lnArrow3(gr,p,v,col,L){const len=lnN(v);if(!(len>1e-9))return;const dir=new THREE.Vector3(v[0],v[1],v[2]).normalize(),hl=Math.min(len*0.3,L*0.035),hw=hl*0.4,s=1-hl/len;
+  gr.add(line3([p,[p[0]+v[0]*s,p[1]+v[1]*s,p[2]+v[2]*s]],col,1));
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(hw,hl,14),new THREE.MeshBasicMaterial({color:col}));cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
+  cone.position.set(p[0]+v[0]*(1-hl/(2*len)),p[1]+v[1]*(1-hl/(2*len)),p[2]+v[2]*(1-hl/(2*len)));gr.add(cone);}
+function ln3Build(){
+  const it=LN.it;if(!HAS3){$('#ln3d').innerHTML='<p class="hint" style="padding:12px">No se pudo cargar la vista 3D.</p>';return;}
+  if(!LN.V)LN.V=make3D($('#ln3d'));const V=LN.V;V.clear();
+  const acc=new THREE.Color(tok('--accent')),mut=new THREE.Color(tok('--muted')),path=it.paths[LN.pi];
+  let bb=[1e9,-1e9,1e9,-1e9,1e9,-1e9];const grow=p=>{bb=[Math.min(bb[0],p[0]),Math.max(bb[1],p[0]),Math.min(bb[2],p[1]),Math.max(bb[3],p[1]),Math.min(bb[4],p[2]),Math.max(bb[5],p[2])];};
+  it.paths.forEach(pa=>pa.pcs.forEach(pc=>lnSamp(pc,120).forEach(p=>grow(lnP3(p)))));
+  const span=()=>Math.max(Math.max(0,bb[1])-Math.min(0,bb[0]),Math.max(0,bb[3])-Math.min(0,bb[2]),Math.max(0,bb[5])-Math.min(0,bb[4]));let L=span();LN.fk=1;
+  if(it.fence){let fm=0;path.pcs.forEach(pc=>lnSamp(pc,200).forEach(p=>{fm=Math.max(fm,it.f(...lnP3(p)));}));LN.fk=Number((0.55*L/fm).toPrecision(1));
+    path.pcs.forEach(pc=>V.root.add(gridMesh((u,w)=>{const p=pc.r(pc.a+(pc.b-pc.a)*u);return [p[0],p[1],w*it.f(p[0],p[1],0)*LN.fk];},240,3,acc,0.14)));
+    path.pcs.forEach(pc=>{const top=lnSamp(pc,240).map(p=>[p[0],p[1],it.f(p[0],p[1],0)*LN.fk]);V.root.add(line3(top,acc,0.6));top.forEach(grow);});
+    L=span();}
+  LN.L3=L;
+  it.paths.forEach((pa,i)=>{if(i!==LN.pi)pa.pcs.forEach(pc=>V.root.add(line3(lnSamp(pc,200).map(lnP3),mut,0.6)));});
+  if(it.kind==='s'&&!it.fence){ // color según f
+    const c0=new THREE.Color(tok('--muted')),pos=[],col=[];let fl=1e9,fh=-1e9;const pts=lnSamp(path.pcs[0],300);pts.forEach(p=>{const v=it.f(...p);fl=Math.min(fl,v);fh=Math.max(fh,v);});
+    for(let i=0;i<pts.length-1;i++)[pts[i],pts[i+1]].forEach(p=>{pos.push(...p);const c=c0.clone().lerp(acc,(it.f(...p)-fl)/((fh-fl)||1));col.push(c.r,c.g,c.b);});
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+    V.root.add(new THREE.LineSegments(geo,new THREE.LineBasicMaterial({vertexColors:true})));}
+  else path.pcs.forEach(pc=>V.root.add(line3(lnSamp(pc,300).map(lnP3),acc,1)));
+  if(it.kind==='v'){let mx=0;const S=[];it.paths.forEach((pa,i)=>{if(i!==LN.pi)return;pa.pcs.forEach(pc=>{for(let j=0;j<=10;j++){const p=lnP3(pc.r(pc.a+(pc.b-pc.a)*j/10)),F=it.F(...p);if(F.every(isFinite)){S.push([p,F]);mx=Math.max(mx,lnN(F));}}});});
+    LN.fs3=0.16*L/(mx||1);S.forEach(([p,F])=>lnArrow3(V.root,p,F.map(v=>v*LN.fs3),mut,L));}
+  const A=lnP3(path.pcs[0].r(path.pcs[0].a)),pl=path.pcs[path.pcs.length-1],B=lnP3(pl.r(pl.b));
+  [[A,'A'],[B,'B']].forEach(([p,l])=>{const s=label3(l,tok('--ink'),L*0.08);s.position.set(p[0],p[1],p[2]+L*0.06);V.root.add(s);const d=new THREE.Mesh(new THREE.SphereGeometry(L*0.012,12,10),new THREE.MeshBasicMaterial({color:new THREE.Color(tok('--ink'))}));d.position.set(...p);V.root.add(d);});
+  axes3(V,bb,['x','y','z']);frame3(V,bb,it.cam?new THREE.Vector3(...it.cam):new THREE.Vector3(1.5,-1.9,1.1),2.9);
+  ln3Dyn();
+}
+function ln3Dyn(){
+  const V=LN.V,it=LN.it;if(!V||!it)return;V.clr(V.dyn);const r=lnRow(),D=lnTable(it,LN.pi),L=LN.L3,p=lnP3(r.p),edge=new THREE.Color(tok('--edge'));
+  const done=D.rows.filter(w=>w.T<=r.T);
+  if(it.fence&&done.length>1){const pos=[];for(let i=0;i<done.length-1;i+=3){const a=done[i].p,b=done[Math.min(i+3,done.length-1)].p,fa=it.f(a[0],a[1],0)*LN.fk,fb=it.f(b[0],b[1],0)*LN.fk;pos.push(a[0],a[1],0,b[0],b[1],0,b[0],b[1],fb,a[0],a[1],0,b[0],b[1],fb,a[0],a[1],fa);}
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));V.dyn.add(new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:edge,transparent:true,opacity:0.45,side:THREE.DoubleSide,depthWrite:false})));}
+  let k=-1,seg=[];done.forEach(w=>{if(w.k!==k){if(seg.length>1)V.dyn.add(line3(seg,edge,1));seg=[];k=w.k;}seg.push(lnP3(w.p));});if(seg.length>1)V.dyn.add(line3(seg,edge,1));
+  const s=new THREE.Mesh(new THREE.SphereGeometry(L*0.02,16,12),new THREE.MeshBasicMaterial({color:edge}));s.position.set(...p);V.dyn.add(s);
+  const T=lnP3(r.d),tn=lnN(T)||1;lnArrow3(V.dyn,p,T.map(v=>v/tn*L*0.14),new THREE.Color(tok('--ink')),L);
+  if(it.kind==='v'){const F=it.F(...p);if(F.every(isFinite))lnArrow3(V.dyn,p,F.map(v=>v*LN.fs3*1.5),new THREE.Color(tok('--im')),L);}
+  V.render();
+}
+
+/* ---------- integrando ---------- */
+function lnChart(){
+  const it=LN.it,D=lnTable(it,LN.pi),cv=$('#lna');let lo=0,hi=0;D.rows.forEach(w=>{if(isFinite(w.g)){lo=Math.min(lo,w.g);hi=Math.max(hi,w.g);}});if(hi-lo<1e-12)hi=lo+1;const m=(hi-lo)*0.1;
+  const P=plane(cv,[-D.T*0.02,D.T*1.02,lo-(lo<0?m:0),hi+(hi>0?m:0)],{hh:290,padL:58});if(!P)return;LN.PA=P;const g=P.g,acc=tok('--accent'),cn=tok('--num');
+  P.axes(D.seps.length?'t (tramos seguidos)':'t',it.kind==='s'?'f(α(t)) ‖α′(t)‖':'F(α(t)) · α′(t)');
+  const r=lnRow(),done=D.rows.filter(w=>w.T<=r.T);
+  if(done.length>1){const poly=[[done[0].T,0],...done.map(w=>[w.T,w.g]),[r.T,0]];
+    [[P.pad.t,P.Y(0)-P.pad.t,acc],[P.Y(0),P.H-P.pad.b-P.Y(0),cn]].forEach(([y,h,c])=>{if(h<=0)return;g.save();g.beginPath();g.rect(P.pad.l,y,P.pw,h);g.clip();P.path(poly,true);g.fillStyle=rgba(c,0.25);g.fill();g.restore();});}
+  g.save();g.strokeStyle=acc;g.lineWidth=2;let k=-1;D.rows.forEach(w=>{if(w.k!==k){if(k>=0)g.stroke();g.beginPath();g.moveTo(P.X(w.T),P.Y(w.g));k=w.k;}else g.lineTo(P.X(w.T),P.Y(w.g));});g.stroke();g.restore();
+  g.save();g.strokeStyle=tok('--muted');g.setLineDash([3,4]);D.seps.forEach(s=>{g.beginPath();g.moveTo(P.X(s),P.pad.t);g.lineTo(P.X(s),P.H-P.pad.b);g.stroke();});g.restore();
+  if(D.seps.length){const b=[0,...D.seps,D.T];for(let i=0;i<b.length-1;i++)P.label('C'+(i+1),(b[i]+b[i+1])/2,P.y1-(P.y1-P.y0)*0.06,'c',tok('--muted'));}
+  g.strokeStyle=tok('--edge');g.setLineDash([4,4]);g.lineWidth=1.2;g.beginPath();g.moveTo(P.X(r.T),P.Y(0));g.lineTo(P.X(r.T),P.Y(r.g));g.stroke();g.setLineDash([]);
+  g.beginPath();g.arc(P.X(r.T),P.Y(r.g),5,0,7);g.fillStyle=tok('--edge');g.fill();
+  const path=it.paths[LN.pi],A=lnP3(path.pcs[0].r(path.pcs[0].a)),pl=path.pcs[path.pcs.length-1],B=lnP3(pl.r(pl.b));
+  $('#lnkv').innerHTML='<dt>Acumulado hasta el punto</dt><dd>'+numF(r.acc)+'</dd><dt>Total (numérica)</dt><dd>'+numF(D.tot)+'</dd><dt>Valor exacto</dt><dd>'+numF(path.exact)+'</dd>'+
+    (it.kind==='s'?'<dt>Longitud de la curva ∫ ds</dt><dd>'+numF(D.len)+'</dd>':'')+
+    (it.pot?'<dt>f(B) − f(A) (teorema fundamental)</dt><dd>'+numF(it.pot(...B)-it.pot(...A))+'</dd>':'')+
+    (it.curl?'<dt>∬<sub>D</sub> (∂Q/∂x − ∂P/∂y) dA (Green)</dt><dd>'+numF(it.green)+'</dd>':'');
+}
+function lnRead(){
+  const it=LN.it,r=lnRow(),path=it.paths[LN.pi],pc=path.pcs[r.k],p=lnP3(r.p);let s='<b>t = '+fmtS(r.t)+'</b>'+(path.pcs.length>1?' (tramo C<sub>'+(r.k+1)+'</sub>)':'')+'. Punto α(t) = '+lnV(r.p)+', velocidad α′(t) = '+lnV(r.d)+', rapidez ‖α′(t)‖ = '+fmtS(r.sp)+'.';
+  if(it.kind==='s')s+='<br>f(α(t)) = '+fmtS(it.f(...p))+'  →  f·‖α′‖ = '+numF(r.g)+'. Cada trocito de curva de largo ds aporta f·ds.';
+  else{const F=it.F(...p),Fs=F.slice(0,r.d.length),c=lnDot(Fs,r.d)/((lnN(Fs)*lnN(r.d))||1);
+    s+='<br>F(α(t)) = '+lnV(Fs)+'  →  F·α′ = '+numF(r.g)+'. '+(abs(c)<0.08?'El campo es casi perpendicular al movimiento: casi no aporta.':c>0?'El campo empuja <b>a favor</b> del recorrido (aporte positivo).':'El campo empuja <b>en contra</b> del recorrido (aporte negativo).');}
+  s+='<br>Acumulado desde el inicio: <b>'+numF(r.acc)+'</b>.';
+  $('#lnread').innerHTML=s;$('#lnsv').textContent='t = '+fmtS(r.t);
+}
+function lnForm(){const it=LN.it,path=it.paths[LN.pi],f=$('#lnform');f.innerHTML='\\[ '+it.thm+' \\]\\[ \\begin{aligned}'+path.pcs.map(pc=>pc.tex).join('\\\\')+'\\end{aligned} \\]';typeset(f);}
+function lnLegend(){const it=LN.it,three=lnIs3(it);
+  $('#lnleg').innerHTML='<span><span class="sw pos"></span>curva C y su sentido</span><span><span class="sw edge"></span>tramo ya recorrido y punto α(t)</span>'+
+    (it.paths.length>1?'<span><span class="sw" style="background:var(--muted)"></span>otras trayectorias'+(three?'':' (segmentadas)')+'</span>':'')+
+    (it.kind==='v'?'<span><span class="sw imc"></span>F en el punto</span><span><span class="sw" style="background:var(--ink)"></span>dirección del movimiento</span>':'<span><span class="sw" style="background:var(--ink)"></span>dirección del movimiento</span>')+
+    (it.kind==='v'&&!three?'<span><span class="sw" style="background:var(--muted);opacity:.6"></span>flechas del campo'+(it.pot?' y curvas de nivel de f':'')+'</span>':'')+
+    (it.kind==='v'&&three?'<span><span class="sw" style="background:var(--muted);opacity:.6"></span>F a lo largo de la curva</span>':'')+
+    (it.curl?'<span><span class="sw pos" style="opacity:.6"></span>región D: ∂Q/∂x − ∂P/∂y &gt; 0</span><span><span class="sw neg" style="opacity:.6"></span>&lt; 0</span>':'')+
+    (it.fence?'<span><span class="sw pos" style="opacity:.5"></span>valla de altura '+it.ftex.replace('^2','²')+' (escala vertical ×'+numF(LN.fk)+'); su área es la integral</span>':'')+
+    (it.kind==='s'&&!it.fence?'<span>color de la curva: valor de f (más intenso = mayor)</span>':'')+
+    (it.dom?'<span>○ origen, fuera del dominio</span>':'');
+  $('#lnhint').textContent=three?'Arrastre para girar, rueda para acercar':'Haga clic sobre la curva para mover el punto';}
+function lnView(){
+  const it=LN.it,three=lnIs3(it);$('#lnbox2').hidden=three;$('#ln3d').hidden=!three;
+  if(three)ln3Build();else lnDraw();lnChart();lnRead();lnLegend();}
+function lnSet(u){LN.u=clamp(u,0,1);$('#lns').value=Math.round(LN.u*1000);if(lnIs3(LN.it))ln3Dyn();else lnDraw();lnChart();lnRead();}
+function lnStop(){if(LN.stop){LN.stop();LN.stop=null;}const b=$('#lnplay');if(b)b.textContent='Recorrer';}
+function lnSelect(id){const it=lnBy(id);if(!it)return;lnStop();LN.it=it;LN.pi=0;LN.u=0.35;$('#lns').value=350;markBar($('#lnbar'),id);renderWorked($('#lnworked'),it);
+  const c=$('#lnctl');if(it.paths.length>1){c.hidden=false;c.innerHTML='<div class="field"><label for="lnpath">Trayectoria</label><select id="lnpath">'+it.paths.map((p,i)=>'<option value="'+i+'">'+p.n+'</option>').join('')+'</select></div>';
+    $('#lnpath').addEventListener('change',e=>{LN.pi=+e.target.value;lnForm();lnView();});}else{c.hidden=true;c.innerHTML='';}
+  lnForm();lnView();}
+
 /* ---------- eventos e inicio ---------- */
 let BOOT={it:false,cv:false,tr:false};
 function boot(topic){
@@ -2745,8 +3277,9 @@ function boot(topic){
   if(topic==='calculo-fem'&&!BOOT.fe){BOOT.fe=true;feSetup();}
   if(topic==='calculo-esfericas'&&!BOOT.sp){BOOT.sp=true;buildBar($('#spbar'),SP_ITEMS,spSelect);spSelect(SP_ITEMS[0].id);}
   if(topic==='calculo-triples'&&!BOOT.tr){BOOT.tr=true;buildBar($('#trbar'),TR_ITEMS,trSelect);trSelect(TR_ITEMS[0].id);}
+  if(topic==='calculo-linea'&&!BOOT.ln){BOOT.ln=true;buildBar($('#lnbar'),LN_ITEMS,lnSelect);lnSelect(LN_ITEMS[0].id);typeset($('#topic-linea .lnideas'));typeset($('#topic-linea header'));}
 }
-window.addEventListener('calctopic',ev=>{const t=ev.detail;if(t!=='calculo-iteradas'&&IT.stop){IT.stop();IT.stop=null;$('#itplay').textContent='Barrer';}if(t!=='calculo-cambio')cvStopAll();if(t!=='calculo-esfericas')spStop();boot(t);});
+window.addEventListener('calctopic',ev=>{const t=ev.detail;if(t!=='calculo-iteradas'&&IT.stop){IT.stop();IT.stop=null;$('#itplay').textContent='Barrer';}if(t!=='calculo-cambio')cvStopAll();if(t!=='calculo-esfericas')spStop();if(t!=='calculo-linea')lnStop();boot(t);});
 $('#its').addEventListener('input',e=>itSetS(e.target.value/1000));
 $('#itplay').addEventListener('click',itPlay);
 ['pointerdown','pointermove'].forEach(tp=>{
@@ -2756,6 +3289,14 @@ $('#itplay').addEventListener('click',itPlay);
 });
 $('#trs').addEventListener('input',e=>trSetS(e.target.value/1000));
 $('#trplay').addEventListener('click',()=>{if(TR.stop){TR.stop();TR.stop=null;$('#trplay').textContent='Barrer';return;}$('#trplay').textContent='Detener';TR.stop=animate(4500,u=>trSetS(u),()=>{TR.stop=null;$('#trplay').textContent='Barrer';});});
+$('#lns').addEventListener('input',e=>{lnStop();lnSet(e.target.value/1000);});
+$('#lnplay').addEventListener('click',()=>{if(LN.stop){lnStop();return;}$('#lnplay').textContent='Detener';const u0=LN.u>=0.999?0:LN.u;LN.stop=animate(6000*(1-u0)+300,u=>lnSet(u0+(1-u0)*u),()=>{LN.stop=null;$('#lnplay').textContent='Recorrer';});});
+['pointerdown','pointermove'].forEach(tp=>{
+  $('#lna').addEventListener(tp,ev=>{if(tp==='pointermove'&&!(ev.buttons&1))return;const P=LN.PA;if(!P||!LN.it)return;const r=$('#lna').getBoundingClientRect(),D=lnTable(LN.it,LN.pi);lnStop();lnSet(P.ix(ev.clientX-r.left)/D.T);});
+  $('#lnc').addEventListener(tp,ev=>{if(tp==='pointermove'&&!(ev.buttons&1))return;const P=LN.P2;if(!P||!LN.it)return;const rc=$('#lnc').getBoundingClientRect(),x=P.ix(ev.clientX-rc.left),y=P.iy(ev.clientY-rc.top),D=lnTable(LN.it,LN.pi);
+    let best=null,bd=1e18;for(let i=0;i<D.rows.length;i+=3){const w=D.rows[i],d=(w.p[0]-x)**2+(w.p[1]-y)**2;if(d<bd){bd=d;best=w;}}
+    if(best&&Math.sqrt(bd)<0.12*(P.x1-P.x0)){lnStop();lnSet(best.T/D.T);}});
+});
 $('#spn').addEventListener('input',e=>{SP.n=+e.target.value;spRefresh(false);});
 ['i','j','k'].forEach((c,d)=>$('#sp'+c).addEventListener('input',e=>{SP.sel[d]=+e.target.value;sp3Build(true);spRead();}));
 function spUnionFrame(){if(SP.framed)return;SP.framed=true;const b0=spBB(p=>p),b1=spBB(p=>SP.it.T(...p));frame3(SP.V2,[Math.min(b0[0],b1[0]),Math.max(b0[1],b1[1]),Math.min(b0[2],b1[2]),Math.max(b0[3],b1[3]),Math.min(b0[4],b1[4]),Math.max(b0[5],b1[5])],new THREE.Vector3(1.5,-1.9,1.2),2.9);}
@@ -2771,12 +3312,12 @@ $('#cvtplay').addEventListener('click',()=>{if(CV.stopT){cvStopAll();return;}cvS
 $('#cvsplay').addEventListener('click',()=>{if(CV.stopS){cvStopAll();return;}cvStopAll();$('#cvsplay').textContent='Detener';
   CV.stopS=animate(4000,u=>{CV.sw=u;$('#cvs').value=Math.round(u*1000);cvDraw();},()=>{CV.stopS=null;$('#cvsplay').textContent='Barrer';});});
 [['uv','#cvuv'],['xy','#cvxy']].forEach(([w,s])=>{$(s).addEventListener('pointermove',ev=>cvHover(ev,w));$(s).addEventListener('pointerleave',cvLeave);$(s).addEventListener('pointerdown',ev=>cvHover(ev,w));});
-const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}});
-['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm'].forEach(s=>ro.observe($(s).parentElement));
+const ro=new ResizeObserver(()=>{if(IT.it&&!$('#topic-iteradas').hidden){itDraw();itChart();}if(CV.it&&!$('#topic-cambio').hidden){cvDrawXY();cvDrawUV();}if(TR.it&&!$('#topic-triples').hidden){trDraw();trChart();}if(BOOT.fe&&!$('#topic-fem').hidden){feDraw();feConvDraw();fepDraw();}if(LN.it&&!$('#topic-linea').hidden){lnDraw();lnChart();}});
+['#itc','#ita','#cvxy','#trc','#tra','#femesh','#feconv','#fepm','#lnc','#lna'].forEach(s=>ro.observe($(s).parentElement));
 $('#feconv').addEventListener('pointermove',feConvTip);$('#feconv').addEventListener('pointerleave',()=>{$('#fetip').hidden=true;});
 const mq=window.matchMedia('(prefers-color-scheme: dark)');(mq.addEventListener?mq.addEventListener('change',retheme):mq.addListener(retheme));
 new MutationObserver(retheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}}
+function retheme(){if(IT.it&&BOOT.it){it3Build();itAll();}if(CV.it&&BOOT.cv){cvDraw();cv3Build();}if(TR.it&&BOOT.tr){tr3Build();trAll();}if(SP.it&&BOOT.sp){sp3Build();}if(BOOT.fe){feDraw();feConvDraw();fepDraw();fep3d();}if(BOOT.ln&&LN.it){lnView();}}
 const h=location.hash.slice(1);if(h.startsWith('calculo-'))boot(h);
 })();
 </script>

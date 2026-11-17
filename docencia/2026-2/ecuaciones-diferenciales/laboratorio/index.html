@@ -305,6 +305,10 @@ details.sol mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-wi
 .site-name{font:600 20px/1.2 var(--display);margin:4px 0 0}
 .methods .slider{grid-template-columns:auto 1fr 7ch}
 /* ---------- Cálculo: temas iteradas / cambio de variables / triples ---------- */
+.lnideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px 24px;margin-bottom:16px}
+.lnideas h3{margin:0 0 4px;font-size:14px}
+.lnideas p{margin:4px 0;font-size:14px}
+.lnideas mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .cx-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;align-items:start}
 @media (max-width:1100px){.cx-top{grid-template-columns:minmax(0,1fr)}}
 .cx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px;align-items:start}
@@ -2024,7 +2028,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'global'},startu
 <script>
 /* ---------- pestañas por curso (ruta en el #) ---------- */
 (function(){
-  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='edo-resortes';
+  const ROUTES={'calculo-riemann':'tab-calculo','calculo-iteradas':'tab-calculo','calculo-cambio':'tab-calculo','calculo-triples':'tab-calculo','calculo-esfericas':'tab-calculo','calculo-fem':'tab-calculo','calculo-linea':'tab-calculo','edo-resortes':'tab-edo','edo-laplace':'tab-edo','calc2-sucesiones':'tab-calc2','calc2-series':'tab-calc2','calc2-potencias':'tab-calc2','calc2-taylor':'tab-calc2','fm2-formativa':'tab-fm2'}, DEF='edo-resortes';
   function show(h){
     if(!ROUTES[h]||!document.getElementById(ROUTES[h]))h=DEF; const id=ROUTES[h];
     document.querySelectorAll('.course').forEach(s=>s.hidden=s.id!==id);

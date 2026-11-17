@@ -45,12 +45,14 @@
                    {"titulo": "Integrales iteradas y regiones (Prácticos 9 y 10)", "lab": "calculo-iteradas"},
                    {"titulo": "Cambio de variables y jacobiano", "lab": "calculo-cambio"},
                    {"titulo": "Integrales triples", "lab": "calculo-triples"},
-                   {"titulo": "Cilíndricas, esféricas y aplicaciones físicas", "lab": "calculo-esfericas"},
+                   {"titulo": "Cilíndricas, esféricas y aplicaciones físicas (Práctico 11)", "lab": "calculo-esfericas"},
                    {"titulo": "Elementos finitos: integrar sobre triángulos", "lab": "calculo-fem"}
                  ]},
                 {"titulo": "Cálculo vectorial",
-                 "temas": ["Integrales de línea y de trayectoria", "Trabajo y longitud de arco", "Teorema de Green", "Superficies paramétricas e integrales de superficie", "Teoremas de Stokes y de Gauss"],
-                 "recursos": []}
+                 "temas": ["Integrales de línea y de trayectoria", "Trabajo y longitud de arco", "Teorema de Green", "Superficies paramétricas e integrales de superficie", "Teoremas de Stokes y de Gauss"], "actual": true,
+                 "recursos": [
+                   {"titulo": "Integrales de línea, campos conservativos y teorema de Green (Práctico 12)", "lab": "calculo-linea"}
+                 ]}
               ]
             },
             {
