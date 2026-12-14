@@ -1,0 +1,63 @@
+/* Base común de las variantes del Inicio (paleta y tipografías acordadas en H-WEB-04) */
+:root{--bg:#f2ede1;--ink:#111;--muted:#5d584d;--rojo:#e63a2e;--azul:#1f4fb4;--amarillo:#f5c400;--papel:#fbf8f0;--linea:#cfc7b6;
+--display:"Archivo Black",Impact,sans-serif;--body:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--lectura:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.mul{mix-blend-mode:multiply}
+.cap{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;flex-wrap:wrap}
+.brand{font:400 15px var(--display);text-transform:uppercase;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;font-size:14px}
+.nav a{text-decoration:none;position:relative;padding:2px 0}
+.nav a[aria-current]:after{content:"";position:absolute;left:50%;bottom:-9px;width:7px;height:7px;border-radius:50%;background:var(--rojo);transform:translateX(-50%)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;text-decoration:none;padding:11px 16px;background:var(--ink);color:var(--bg);border:3px solid var(--ink)}
+.btn.claro{background:transparent;color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pie{border-top:3px solid var(--ink);margin-top:70px}
+.pie .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:20px;font:500 12.5px var(--mono);color:var(--muted)}
+.marca-var{position:fixed;right:12px;bottom:12px;font:500 12px var(--mono);background:var(--ink);color:var(--bg);padding:6px 10px;text-decoration:none;z-index:9}
+@media(max-width:480px){.nav{gap:13px;font-size:13px}}
+
+/* Foto: si foto.jpg no existe, se ve el espacio vacío */
+.foto-marco{position:relative;aspect-ratio:4/5;border:3px solid var(--ink);background:var(--papel);overflow:hidden}
+.foto-marco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.foto-vacia{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;font:500 12px/1.4 var(--mono);color:var(--muted);
+  background:repeating-linear-gradient(135deg,transparent 0 10px,#e7e0cf 10px 11px)}
+.foto-vacia svg{width:42%}
+.foto-vacia code{color:var(--ink)}
+
+/* Mapa de cursos por periodo */
+.mapa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid var(--ink);background:var(--papel)}
+.per{border-left:3px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+.per:first-child{border-left:0}
+.per header{padding:16px 16px 14px;border-bottom:3px solid var(--ink);background:var(--bg)}
+.per .anio{font:400 34px/1 var(--display);letter-spacing:-.02em}
+.per .sem{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-top:6px}
+.per .sem b{color:var(--rojo)}
+.per .n{font-size:13px;color:var(--muted);margin-top:2px}
+.per.ahora header{background:var(--ink);color:var(--bg)}
+.per.ahora .n{color:#cfc7b6}
+.per .lista{display:flex;flex-direction:column}
+.cu{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border-bottom:1.5px solid var(--ink);text-decoration:none}
+.cu .ic{width:44px;height:44px}
+.cu b{display:block;font-weight:700;font-size:14.5px;line-height:1.2}
+.cu .cd{font:500 11.5px var(--mono);color:var(--muted)}
+.cu:hover{background:var(--bg)}
+.cu:hover b{text-decoration:underline}
+.mapa-pie{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:14px;font-size:13.5px}
+.ley{display:flex;flex-wrap:wrap;gap:6px 18px}
+.ley span{display:inline-flex;align-items:center;gap:7px}
+.ley .ic{width:16px;height:16px}
+.tot{font:500 12.5px var(--mono);color:var(--muted)}
+.tot b{color:var(--ink)}
+@media(max-width:760px){
+  .mapa{grid-template-columns:1fr}
+  .per{border-left:0;border-top:3px solid var(--ink)}
+  .per:first-child{border-top:0}
+  .per header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 14px}
+  .per .anio{font-size:26px}
+  .per .sem,.per .n{margin-top:0}
+}
+.captura .marca-var{display:none}

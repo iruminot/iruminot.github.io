@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IN1524C · Cálculo en varias variables · Verano 2027</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="../../../assets/base.css">
+<style>
+.uni{border:3px solid var(--ink);background:var(--papel)}
+.uni-h{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:14px 18px;background:var(--ink);color:var(--bg)}
+.uni-s{font:400 24px var(--display);margin-right:12px}
+.uni-n{font:400 16px var(--lectura);font-style:italic;opacity:.85}
+.uni-t{font:500 12px var(--mono);opacity:.8}
+.an{display:grid;grid-template-columns:118px minmax(0,1fr);border-top:3px solid var(--ink)}
+.an-y{font:400 30px/1 var(--display);letter-spacing:-.02em;padding:18px 14px;border-right:3px solid var(--ink);background:var(--bg)}
+.sm{padding:16px 18px 18px}
+.sm + .sm{border-top:1.5px dashed var(--ink)}
+.sm-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sm-n{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.sm-c{font-size:13px;color:var(--muted);margin-left:auto}
+.sello{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--rojo);color:#fff;padding:3px 8px}
+.sm.ahora{background:#fff8d6;box-shadow:inset 6px 0 0 var(--rojo)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tiles .cu{border:1.5px solid var(--ink);background:var(--papel)}
+.mapa-pie{margin-top:14px}
+@media(max-width:640px){.an{grid-template-columns:1fr}.an-y{border-right:0;border-bottom:1.5px solid var(--ink);font-size:26px;padding:12px 14px}.sm{padding:14px}}
+
+.prosa{font:400 19px/1.6 var(--lectura)}
+.prosa p+p{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 12.5px var(--mono);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px}
+.cont{font:400 18px/1.7 var(--lectura)}
+.formas{display:flex;gap:6px;align-items:center}
+.formas i{display:block;width:16px;height:16px}
+
+.c1{display:grid;grid-template-columns:290px minmax(0,1fr);gap:60px;padding-top:28px;align-items:start}
+.lado{position:sticky;top:20px}
+.lado .foto{position:relative;margin:0 14px 26px 0}
+.lado .foto:after{content:"";position:absolute;left:14px;top:14px;width:100%;height:100%;background:var(--amarillo);z-index:-1}
+.lado h1{font:400 34px/.95 var(--display);text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 12px}
+.lado .cargo{font:400 16.5px/1.45 var(--lectura)}
+.lado .cargo em{color:var(--muted)}
+.lado .formas{margin:20px 0}
+.lado .cont{font-size:16px}
+.indice{display:flex;flex-direction:column;gap:6px;margin:22px 0 24px}
+.indice a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:3px solid var(--ink);background:var(--papel);text-decoration:none;transition:background .15s,color .15s}
+.indice .f{width:18px;height:18px;display:block}
+.indice b{display:block;font:400 15px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.indice small{display:block;font:500 11.5px var(--mono);color:var(--muted);margin-top:3px}
+.indice .num{font:500 11px var(--mono);color:var(--muted)}
+.indice a:hover{background:var(--bg)}
+.indice a.on{background:var(--ink);color:var(--bg)}
+.indice a.on small,.indice a.on .num{color:#cfc7b6}
+.indice a.on .f.k{background:var(--bg)!important}
+@media(max-width:900px){.indice{display:grid;grid-template-columns:1fr 1fr}}
+/* cursos más compactos */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px}
+.tiles .cu{grid-template-columns:34px 1fr;gap:10px;padding:8px 10px}
+.tiles .cu .ic{width:34px;height:34px}
+.tiles .cu b{font-size:13.5px}
+.tiles .cu .cd{font-size:11px}
+.sm{padding:12px 16px 14px}
+.sm-h{margin-bottom:9px}
+.an-y{font-size:26px;padding:14px 12px}
+.an{grid-template-columns:96px minmax(0,1fr)}
+.cuerpo h2{font:400 15px var(--display);text-transform:uppercase;letter-spacing:.06em;margin:0 0 18px;display:flex;align-items:center;gap:12px;padding-top:44px}
+.cuerpo h2:first-child{padding-top:0}
+.cuerpo h2 i{display:inline-block;width:14px;height:14px}
+.cuerpo .prosa{font-size:21px;border-bottom:3px solid var(--ink);padding-bottom:30px}
+@media(max-width:900px){.c1{grid-template-columns:1fr;gap:30px}.lado{position:static}.lado .foto{max-width:200px}}
+
+.marca-curso{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.marca-curso svg{width:68px;height:68px;flex:none}
+.codigo{font:500 13px var(--mono);background:var(--ink);color:var(--bg);padding:3px 8px;display:inline-block}
+.lado h1{font-size:30px}
+.ficha{list-style:none;margin:16px 0 0;border-top:3px solid var(--ink)}
+.ficha li{display:grid;grid-template-columns:86px 1fr;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--ink);font-size:14px}
+.ficha li span:first-child{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.volver{display:inline-block;margin-top:16px;font-weight:700;font-size:14px}
+/* estado */
+.estado{display:grid;grid-template-columns:1.3fr 1fr 1fr;border:3px solid var(--ink);background:var(--papel)}
+.estado > div{padding:16px 18px;border-left:3px solid var(--ink);min-width:0}
+.estado > div:first-child{border-left:0;background:var(--amarillo)}
+.estado .k{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.estado > div:first-child .k{color:var(--ink)}
+.estado .v{font:400 22px/1.15 var(--display);text-transform:uppercase;margin:8px 0 4px}
+.estado .s{font:400 16px/1.4 var(--lectura)}
+.avance{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:12px}
+.avance i{display:block;aspect-ratio:1;border:1.5px solid var(--ink)}
+.avance i.c{border-radius:50%}
+.avance i.ok{background:var(--azul);border-color:var(--azul)}
+.avance i.ok.c{background:var(--rojo);border-color:var(--rojo)}
+@media(max-width:1100px){.estado{grid-template-columns:1fr}.estado > div{border-left:0;border-top:3px solid var(--ink)}.estado > div:first-child{border-top:0}}
+/* unidades */
+.unis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.unis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.unis{grid-template-columns:1fr}}
+.ut{border:3px solid var(--ink);background:var(--papel);padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;text-decoration:none;position:relative}
+.ut .uf{width:30px;height:30px;margin-bottom:6px}
+.ut .un{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ut b{font:600 18px/1.25 var(--lectura)}
+.ut .uj{font:500 12px var(--mono);color:var(--muted);margin-top:auto;padding-top:8px}
+.ut .est{font-size:13.5px;color:var(--muted)}
+.ut .est.ok{color:var(--ink);font-weight:700}
+.ut.disp{box-shadow:6px 6px 0 var(--azul)}
+.ut.disp:hover{background:var(--bg)}
+.ut:not(.disp) b{color:#3b3832}
+/* cronograma */
+.cal{border:3px solid var(--ink);background:var(--papel)}
+.cal-h,.semana{display:grid;grid-template-columns:110px repeat(5,minmax(0,1fr))}
+.cal-h{border-bottom:3px solid var(--ink);font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.cal-h span{padding:8px 10px;border-left:1.5px solid var(--ink)}.cal-h span:first-child{border-left:0}
+.semana + .semana{border-top:1.5px solid var(--ink)}
+.sl{font:500 12px/1.3 var(--mono);color:var(--muted);padding:10px}
+.dia{all:unset;box-sizing:border-box;cursor:pointer;border-left:1.5px solid var(--ink);min-height:74px;padding:7px 9px;position:relative;display:flex;flex-direction:column;gap:2px}
+.dia .fd{font:500 11.5px var(--mono);color:var(--muted)}
+.dia .sym{font:400 15px var(--display);display:inline-grid;place-items:center;align-self:flex-start;min-width:30px;height:30px;padding:0 4px}
+.dia .et{font:500 11px var(--mono);color:var(--muted)}
+.dia.jor .sym{border:2.5px solid var(--uc);color:var(--ink)}
+.dia.u1{--uc:#1f4fb4}.dia.u2{--uc:#e63a2e}.dia.u3{--uc:#c9a100}.dia.u4{--uc:#e63a2e}.dia.u5{--uc:#1f4fb4}.dia.u6{--uc:#111}
+.dia.u1 .sym,.dia.u4 .sym{border-radius:50%}
+.dia.cert .sym{background:var(--rojo);color:#fff;border-radius:50%}
+.dia.exam .sym{background:var(--ink);color:var(--bg)}
+.dia.libre{background:repeating-linear-gradient(135deg,transparent 0 7px,#e7e0cf 7px 8px);cursor:default}
+.dia.fer .et{color:var(--rojo)}
+.dia .ay{position:absolute;right:7px;top:7px;font:500 10px/1 var(--mono);border:1.5px solid var(--ink);padding:2px 3px;background:var(--amarillo)}
+/* ayudantías */
+.ay-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--ink);background:var(--papel);margin-bottom:12px}
+.ay-info > div{padding:12px 16px;border-left:3px solid var(--ink);min-width:0}.ay-info > div:first-child{border-left:0;background:var(--amarillo)}
+.ay-info .k{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.ay-info > div:first-child .k{color:var(--ink)}
+.ay-info .v{font:400 16px/1.4 var(--lectura);margin-top:4px}
+.ay-lista{list-style:none;margin:0;padding:0;border:3px solid var(--ink);background:var(--papel);columns:2;column-gap:0}
+.ay-lista li{display:grid;grid-template-columns:62px 52px 1fr;gap:8px;padding:7px 12px;border-bottom:1.5px solid #d9d1bf;break-inside:avoid;font-size:14px}
+.ay-lista .af,.ay-lista .ad{font:500 12px var(--mono);color:var(--muted);padding-top:2px}
+.ay-lista li.prox{background:var(--amarillo)}.ay-lista li.prox .af,.ay-lista li.prox .ad{color:var(--ink)}
+@media(max-width:900px){.ay-lista{columns:1}.ay-info{grid-template-columns:1fr}.ay-info > div{border-left:0;border-top:3px solid var(--ink)}.ay-info > div:first-child{border-top:0}}
+.dia:hover:not(.libre),.dia.sel{background:var(--bg)}
+.dia.sel{box-shadow:inset 0 0 0 3px var(--ink)}
+.dia.hoy .fd{background:var(--ink);color:var(--bg);padding:0 4px}
+.detalle{border:3px solid var(--ink);border-top:0;background:var(--ink);color:var(--bg);padding:12px 16px;font:400 17px/1.4 var(--lectura);min-height:50px}
+.cal-ley{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13.5px}
+.cal-ley span{display:inline-flex;align-items:center;gap:7px}
+.cal-ley .m{display:inline-grid;place-items:center;width:20px;height:20px;font:400 9px var(--display)}
+@media(max-width:640px){
+  .cal-h,.semana{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cal-h span:first-child{display:none}.cal-h span:nth-child(2){border-left:0}
+  .sl{grid-column:1/-1;border-bottom:1.5px solid var(--ink);padding:6px 8px}
+  .semana .dia:nth-child(2){border-left:0}
+  .dia{min-height:62px;padding:5px}.dia .sym{min-width:26px;height:26px;font-size:12px}.dia .et{display:none}
+}
+/* evaluaciones */
+.pond{margin-bottom:16px}
+.pond .k{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.bar{display:flex;border:3px solid var(--ink);height:34px;font:500 12px var(--mono)}
+.bar span{display:flex;align-items:center;justify-content:center;color:#111;border-left:1.5px solid var(--ink);white-space:nowrap;overflow:hidden}
+.bar span:first-child{border-left:0}
+.bar b,.bar em{font:inherit}
+@media(max-width:640px){.bar em{display:none}.bar{font-size:11px}}
+.pond .nf{margin-top:10px}
+.tabla{width:100%;border-collapse:collapse;border:3px solid var(--ink);background:var(--papel)}
+.tabla td{padding:10px 12px;border-top:1.5px solid var(--ink);vertical-align:top}
+.tabla b{display:block;font-weight:700}
+.tabla small{display:block;font:400 15px/1.35 var(--lectura);color:var(--muted)}
+.tabla .cu2{font:500 12.5px var(--mono);white-space:nowrap}
+.tabla .pe{font:400 20px var(--display);text-align:right;white-space:nowrap}
+.tabla .pe small{font:500 11px var(--mono)}
+.sg{display:inline-grid;place-items:center;width:38px;height:38px;font:400 13px var(--display)}
+.sg.c{background:var(--rojo);color:#fff;border-radius:50%}
+.sg.t{border:2.5px solid var(--ink)}
+.sg.ei{background:var(--ink);color:var(--bg);border-radius:0}
+@media(max-width:640px){.tabla tr{display:grid;grid-template-columns:52px minmax(0,1fr) auto;border-top:1.5px solid var(--ink)}.tabla tr:first-child{border-top:0}.tabla td{display:block;border-top:0;padding:8px 10px}.tabla td:nth-child(1){grid-column:1;grid-row:1/3}.tabla td:nth-child(2){grid-column:2;grid-row:1}.tabla .pe{grid-column:3;grid-row:1}.tabla .cu2{grid-column:2/4;grid-row:2;white-space:normal;padding-top:0}}
+/* descargas */
+.dls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:700px){.dls{grid-template-columns:1fr}}
+.dl{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;padding:10px 14px;border:3px solid var(--ink);background:var(--papel);text-decoration:none}
+.dl svg{width:26px}
+.dl b{display:block;font-size:15px}.dl small{display:block;font-size:13px;color:var(--muted)}
+.dl .tam{font:500 11.5px var(--mono);color:var(--muted)}
+.dl:hover{background:var(--bg)}
+@media(max-width:480px){.indice{grid-template-columns:1fr}.indice .num{display:none}}
+.cuerpo h2 small{font:500 12px var(--mono);text-transform:none;letter-spacing:0;color:var(--muted);margin-left:auto}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../../../index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e63a2e"/><rect class="mul" x="14" y="0" width="20" height="20" fill="#1f4fb4"/></svg>Ignacio Ruminot</a><nav class="nav"><a href="../../../index.html">Inicio</a><a href="../../../cursos/" aria-current=page>Cursos</a><a href="../../../index.html#charlas">Charlas</a><a href="../../../index.html#contacto">Contacto</a></nav></div></header>
+<main class="wrap c1">
+  <aside class="lado">
+    <div class="marca-curso"><svg class="ic" width="68" height="68" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">∂</text></svg><div><span class="codigo">IN1524C</span><div class="cap" style="margin-top:8px">UCSC · Verano 2027</div></div></div>
+    <h1>Cálculo en varias variables</h1>
+    <ul class="ficha">
+      <li><span>Fechas</span><span>15 dic → 21 ene · 16 cátedras y 4 evaluaciones</span></li>
+      <li><span>Cátedra</span><span>Lunes a viernes, 08:10–12:00 · Sala 04-02</span></li>
+      <li><span>Ayudantía</span><span>Lunes a viernes, 14:10–16:00 · Sala 04-02</span></li>
+      <li><span>Profesor</span><span>Ignacio Ruminot Aburto</span></li>
+    </ul>
+    <nav class="indice" aria-label="En esta página"><a href="#estado" class=on><i class="f" style="width:18px;height:18px;background:var(--amarillo);"></i><span><b>Estado</b><small>Próxima clase y avance</small></span><span class="num">01</span></a><a href="#unidades"><i class="f" style="width:18px;height:18px;background:var(--azul);border-radius:50%;"></i><span><b>Unidades</b><small>6 unidades</small></span><span class="num">02</span></a><a href="#cronograma"><i class="f" style="width:18px;height:18px;background:var(--ink);"></i><span><b>Cronograma</b><small>20 días · 6 semanas</small></span><span class="num">03</span></a><a href="#ayudantias"><i class="f" style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:18px solid var(--azul);"></i><span><b>Ayudantías</b><small>16 ayudantías · 14:10</small></span><span class="num">04</span></a><a href="#evaluaciones"><i class="f" style="width:18px;height:18px;background:var(--rojo);border-radius:50%;"></i><span><b>Evaluaciones</b><small>4 evaluaciones</small></span><span class="num">05</span></a><a href="#descargas"><i class="f" style="width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:18px solid var(--amarillo);"></i><span><b>Descargas</b><small>5 archivos</small></span><span class="num">06</span></a></nav>
+    <a class="volver" href="../../../cursos/">← Todos los cursos</a>
+  </aside>
+  <div class="cuerpo">
+    <h2 id="estado"><i style="background:var(--amarillo)"></i>Estado</h2>
+    <div class="estado">
+      <div><div class="k" id="e-k">Próxima cátedra</div><div class="v" id="e-v">martes 15 de diciembre</div><div class="s" id="e-s">La topología de ℝⁿ: bolas, abiertos, cerrados y compactos</div></div>
+      <div><div class="k">Avance · días de clases</div><div class="v" id="a-v">0 de 20</div><div class="avance"><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><i data-n="5"></i><i data-n="6"></i><i data-n="7" class=c></i><i data-n="8"></i><i data-n="9"></i><i data-n="10"></i><i data-n="11"></i><i data-n="12"></i><i data-n="13" class=c></i><i data-n="14"></i><i data-n="15"></i><i data-n="16"></i><i data-n="17"></i><i data-n="18"></i><i data-n="19" class=c></i><i data-n="20" class=c></i></div></div>
+      <div><div class="k">Próxima evaluación</div><div class="v" id="p-v">Certamen 1</div><div class="s" id="p-s">miércoles 23 de diciembre</div></div>
+    </div>
+
+    <h2 id="unidades"><i style="background:var(--azul);border-radius:50%"></i>Unidades</h2>
+    <div class="unis"><a class="ut disp" href=unidades/u1.html><svg class="uf" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20.0" cy="20.0" r="20.0" fill="#1f4fb4"/></svg><span class="un">Unidad 1</span><b>Topología de ℝⁿ</b><span class="uj">Día 1 · 1 cátedra</span><span class="est ok">Disponible →</span></a><div class="ut"><svg class="uf" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#e63a2e"/></svg><span class="un">Unidad 2</span><b>Funciones de varias variables, gráficas y curvas de nivel</b><span class="uj">Día 2 · 1 cátedra</span><span class="est">Desde el 16 de diciembre</span></div><div class="ut"><svg class="uf" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20.0,0 40,40 0,40" fill="#f5c400"/></svg><span class="un">Unidad 3</span><b>Límites y continuidad</b><span class="uj">Día 3 · 1 cátedra</span><span class="est">Desde el 17 de diciembre</span></div><div class="ut"><svg class="uf" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20.0" cy="20.0" r="20.0" fill="#e63a2e"/></svg><span class="un">Unidad 4</span><b>Cálculo diferencial</b><span class="uj">Días 4–9 · 5 cátedras</span><span class="est">Desde el 18 de diciembre</span></div><div class="ut"><svg class="uf" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#1f4fb4"/></svg><span class="un">Unidad 5</span><b>Integrales múltiples</b><span class="uj">Días 10–14 · 4 cátedras</span><span class="est">Desde el 6 de enero</span></div><div class="ut"><svg class="uf" viewBox="0 0 40 40" aria-hidden="true"><polygon points="20.0,0 40,40 0,40" fill="#111"/></svg><span class="un">Unidad 6</span><b>Cálculo vectorial</b><span class="uj">Días 15–18 · 4 cátedras</span><span class="est">Desde el 13 de enero</span></div></div>
+
+    <h2 id="cronograma"><i style="background:var(--ink)"></i>Cronograma <small>toca un día para ver su contenido</small></h2>
+    <div class="cal"><div class="cal-h"><span></span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span></div><div class="semana"><div class="sl">Semana del 14 dic</div><button class="dia libre" data-d="2026-12-14" title="Lunes 14 de diciembre · Sin clases"><span class="fd">14</span><span class="sym"></span><span class="et"></span></button><button class="dia jor u1" data-d="2026-12-15" title="Martes 15 de diciembre · Día 1 · Cátedra: Unidad 1, La topología de ℝⁿ: bolas, abiertos, cerrados y compactos · Ayudantía: Listado U1 (topología de ℝⁿ)."><span class="fd">15</span><span class="sym">1</span><span class="et">U1</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u2" data-d="2026-12-16" title="Miércoles 16 de diciembre · Día 2 · Cátedra: Unidad 2, Funciones de varias variables, gráficas y conjuntos de nivel · Ayudantía: Listado U2 (funciones, cuádricas y nivel)."><span class="fd">16</span><span class="sym">2</span><span class="et">U2</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u3" data-d="2026-12-17" title="Jueves 17 de diciembre · Día 3 · Cátedra: Unidad 3, Límites iterados, acotamiento y continuidad · Ayudantía: Listado U3 (límites y continuidad)."><span class="fd">17</span><span class="sym">3</span><span class="et">U3</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u4" data-d="2026-12-18" title="Viernes 18 de diciembre · Día 4 · Cátedra: Unidad 4, Derivadas parciales y diferenciabilidad · Ayudantía: Listado U4 (parciales y diferenciabilidad)."><span class="fd">18</span><span class="sym">4</span><span class="et">U4</span><span class="ay" title="Ayudantía">A</span></button></div><div class="semana"><div class="sl">Semana del 21 dic</div><button class="dia jor u4" data-d="2026-12-21" title="Lunes 21 de diciembre · Día 5 · Cátedra: Unidad 4, Plano tangente, gradiente y derivada direccional · Ayudantía: Listado U4 (plano tangente y gradiente)."><span class="fd">21</span><span class="sym">5</span><span class="et">U4</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u4" data-d="2026-12-22" title="Martes 22 de diciembre · Día 6 · Cátedra: Unidad 4, Regla de la cadena · Ayudantía: Ejercicios de preparación para C1."><span class="fd">22</span><span class="sym">6</span><span class="et">U4</span><span class="ay" title="Ayudantía">A</span></button><button class="dia cert" data-d="2026-12-23" title="Miércoles 23 de diciembre · Día 7 · Dudas de 08:10 a 10:00 y Certamen 1 a las 10:10 (Sala 04-02) · sin ayudantía"><span class="fd">23</span><span class="sym">C1</span><span class="et">Día 7</span></button><button class="dia libre" data-d="2026-12-24" title="Jueves 24 de diciembre · Sin clases"><span class="fd">24</span><span class="sym"></span><span class="et"></span></button><button class="dia libre fer" data-d="2026-12-25" title="Viernes 25 de diciembre · Feriado · Navidad"><span class="fd">25</span><span class="sym"></span><span class="et">Navidad</span></button></div><div class="semana"><div class="sl">Semana del 28 dic</div><button class="dia libre" data-d="2026-12-28" title="Lunes 28 de diciembre · Sin clases"><span class="fd">28</span><span class="sym"></span><span class="et"></span></button><button class="dia libre" data-d="2026-12-29" title="Martes 29 de diciembre · Sin clases"><span class="fd">29</span><span class="sym"></span><span class="et"></span></button><button class="dia libre" data-d="2026-12-30" title="Miércoles 30 de diciembre · Sin clases"><span class="fd">30</span><span class="sym"></span><span class="et"></span></button><button class="dia libre" data-d="2026-12-31" title="Jueves 31 de diciembre · Sin clases"><span class="fd">31</span><span class="sym"></span><span class="et"></span></button><button class="dia libre fer" data-d="2027-01-01" title="Viernes 1 de enero · Feriado · Año Nuevo"><span class="fd">1</span><span class="sym"></span><span class="et">Año Nuevo</span></button></div><div class="semana"><div class="sl">Semana del 4 ene</div><button class="dia jor u4" data-d="2027-01-04" title="Lunes 4 de enero · Día 8 · Cátedra: Unidad 4, Hessiana, Taylor y extremos locales · Ayudantía: Listado U4 (Taylor y extremos locales)."><span class="fd">4</span><span class="sym">8</span><span class="et">U4</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u4" data-d="2027-01-05" title="Martes 5 de enero · Día 9 · Cátedra: Unidad 4, Extremos absolutos y multiplicadores de Lagrange · Ayudantía: Listado U4 (absolutos y Lagrange)."><span class="fd">5</span><span class="sym">9</span><span class="et">U4</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u5" data-d="2027-01-06" title="Miércoles 6 de enero · Día 10 · Cátedra: Unidad 5, La integral doble · Ayudantía: Listado U5 (integrales dobles)."><span class="fd">6</span><span class="sym">10</span><span class="et">U5</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u5" data-d="2027-01-07" title="Jueves 7 de enero · Día 11 · Cátedra: Unidad 5, Cambio de variables, coordenadas polares y aplicaciones de la integral doble · Ayudantía: Listado U5 (polares y aplicaciones)."><span class="fd">7</span><span class="sym">11</span><span class="et">U5</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u5" data-d="2027-01-08" title="Viernes 8 de enero · Día 12 · Cátedra: Unidad 5, Integrales triples y coordenadas cilíndricas · Ayudantía: Ejercicios de preparación para C2."><span class="fd">8</span><span class="sym">12</span><span class="et">U5</span><span class="ay" title="Ayudantía">A</span></button></div><div class="semana"><div class="sl">Semana del 11 ene</div><button class="dia cert" data-d="2027-01-11" title="Lunes 11 de enero · Día 13 · Dudas de 08:10 a 10:00 y Certamen 2 a las 10:10 (Sala 04-02) · sin ayudantía"><span class="fd">11</span><span class="sym">C2</span><span class="et">Día 13</span></button><button class="dia jor u5" data-d="2027-01-12" title="Martes 12 de enero · Día 14 · Cátedra: Unidad 5, Coordenadas esféricas, aplicaciones e integradores de integrales múltiples · Ayudantía: Listado U5 (cilíndricas, esféricas e integradores)."><span class="fd">12</span><span class="sym">14</span><span class="et">U5</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u6" data-d="2027-01-13" title="Miércoles 13 de enero · Día 15 · Cátedra: Unidad 6, Curvas parametrizadas, campos vectoriales e integral de línea · Ayudantía: Listado U6 (curvas e integral de línea)."><span class="fd">13</span><span class="sym">15</span><span class="et">U6</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u6" data-d="2027-01-14" title="Jueves 14 de enero · Día 16 · Cátedra: Unidad 6, Campos conservativos y teorema de Green · Ayudantía: Listado U6 (conservativos y Green)."><span class="fd">14</span><span class="sym">16</span><span class="et">U6</span><span class="ay" title="Ayudantía">A</span></button><button class="dia jor u6" data-d="2027-01-15" title="Viernes 15 de enero · Día 17 · Cátedra: Unidad 6, Integrales de superficie, rotacional y divergencia · Ayudantía: Listado U6 (superficies, rotacional y div.)."><span class="fd">15</span><span class="sym">17</span><span class="et">U6</span><span class="ay" title="Ayudantía">A</span></button></div><div class="semana"><div class="sl">Semana del 18 ene</div><button class="dia jor u6" data-d="2027-01-18" title="Lunes 18 de enero · Día 18 · Cátedra: Unidad 6, Teoremas de Stokes y de Gauss · Ayudantía: Ejercicios de preparación para C3."><span class="fd">18</span><span class="sym">18</span><span class="et">U6</span><span class="ay" title="Ayudantía">A</span></button><button class="dia cert" data-d="2027-01-19" title="Martes 19 de enero · Día 19 · Dudas de 08:10 a 10:00 y Certamen 3 a las 10:10 (Sala 04-02) · sin ayudantía"><span class="fd">19</span><span class="sym">C3</span><span class="et">Día 19</span></button><button class="dia libre" data-d="2027-01-20" title="Miércoles 20 de enero · Sin clases"><span class="fd">20</span><span class="sym"></span><span class="et"></span></button><button class="dia exam" data-d="2027-01-21" title="Jueves 21 de enero · Día 20 · Evaluación Integradora, todo el curso (08:10, Sala 04-02)"><span class="fd">21</span><span class="sym">EI</span><span class="et">Día 20</span></button><button class="dia libre" data-d="2027-01-22" title="Viernes 22 de enero · Sin clases"><span class="fd">22</span><span class="sym"></span><span class="et"></span></button></div></div>
+    <div class="detalle" id="detalle">Toca un día del calendario.</div>
+    <div class="cal-ley">
+      <span><span class="m" style="border:2.5px solid #1f4fb4;border-radius:50%">1</span>Cátedra (número del día; el color es la unidad)</span>
+      <span><span class="m" style="border:1.5px solid #111;background:#f5c400;font:500 10px var(--mono);width:16px;height:16px">A</span>Ayudantía</span>
+      <span><span class="m" style="background:#e63a2e;color:#fff;border-radius:50%">C</span>Certamen</span>
+      <span><span class="m" style="background:#111;color:#f2ede1">EI</span>Evaluación integradora</span>
+      <span><span class="m" style="background:repeating-linear-gradient(135deg,transparent 0 4px,#cfc7b6 4px 5px);border:1.5px solid #111"></span>Sin clases</span>
+    </div>
+
+    <h2 id="ayudantias"><i style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--azul)"></i>Ayudantías</h2>
+    <div class="ay-info">
+      <div><div class="k">Horario</div><div class="v">Lunes a viernes, 14:10–16:00</div></div>
+      <div><div class="k">Sala</div><div class="v">04-02</div></div>
+      <div><div class="k">Qué se hace</div><div class="v">Ejercicios del listado de la unidad; antes de cada certamen, preparación. Sin ayudantía los días de evaluación.</div></div>
+    </div>
+    <ul class="ay-lista"><li data-d="2026-12-15"><span class="af">mar 15/12</span><span class="ad">Día 1</span><span class="ac"><a href="descargas/listado_u1.pdf?v=91ce1670">Listado U1</a> (topología de ℝⁿ).</span></li><li data-d="2026-12-16"><span class="af">mié 16/12</span><span class="ad">Día 2</span><span class="ac">Listado U2 (funciones, cuádricas y nivel).</span></li><li data-d="2026-12-17"><span class="af">jue 17/12</span><span class="ad">Día 3</span><span class="ac">Listado U3 (límites y continuidad).</span></li><li data-d="2026-12-18"><span class="af">vie 18/12</span><span class="ad">Día 4</span><span class="ac">Listado U4 (parciales y diferenciabilidad).</span></li><li data-d="2026-12-21"><span class="af">lun 21/12</span><span class="ad">Día 5</span><span class="ac">Listado U4 (plano tangente y gradiente).</span></li><li data-d="2026-12-22"><span class="af">mar 22/12</span><span class="ad">Día 6</span><span class="ac">Ejercicios de preparación para C1.</span></li><li data-d="2027-01-04"><span class="af">lun 04/01</span><span class="ad">Día 8</span><span class="ac">Listado U4 (Taylor y extremos locales).</span></li><li data-d="2027-01-05"><span class="af">mar 05/01</span><span class="ad">Día 9</span><span class="ac">Listado U4 (absolutos y Lagrange).</span></li><li data-d="2027-01-06"><span class="af">mié 06/01</span><span class="ad">Día 10</span><span class="ac">Listado U5 (integrales dobles).</span></li><li data-d="2027-01-07"><span class="af">jue 07/01</span><span class="ad">Día 11</span><span class="ac">Listado U5 (polares y aplicaciones).</span></li><li data-d="2027-01-08"><span class="af">vie 08/01</span><span class="ad">Día 12</span><span class="ac">Ejercicios de preparación para C2.</span></li><li data-d="2027-01-12"><span class="af">mar 12/01</span><span class="ad">Día 14</span><span class="ac">Listado U5 (cilíndricas, esféricas e integradores).</span></li><li data-d="2027-01-13"><span class="af">mié 13/01</span><span class="ad">Día 15</span><span class="ac">Listado U6 (curvas e integral de línea).</span></li><li data-d="2027-01-14"><span class="af">jue 14/01</span><span class="ad">Día 16</span><span class="ac">Listado U6 (conservativos y Green).</span></li><li data-d="2027-01-15"><span class="af">vie 15/01</span><span class="ad">Día 17</span><span class="ac">Listado U6 (superficies, rotacional y div.).</span></li><li data-d="2027-01-18"><span class="af">lun 18/01</span><span class="ad">Día 18</span><span class="ac">Ejercicios de preparación para C3.</span></li></ul>
+
+    <h2 id="evaluaciones"><i style="background:var(--rojo);border-radius:50%"></i>Evaluaciones</h2>
+    <div class="pond">
+      <div class="k">Nota de presentación (NP)</div><div class="bar"><span style="flex:30;background:#1f4fb4" title="Certamen 1 · 30 %"><b>C1</b><em>&nbsp;30%</em></span><span style="flex:35;background:#e63a2e" title="Certamen 2 · 35 %"><b>C2</b><em>&nbsp;35%</em></span><span style="flex:35;background:#f5c400" title="Certamen 3 · 35 %"><b>C3</b><em>&nbsp;35%</em></span></div>
+      <div class="k nf">Nota final (NF)</div><div class="bar"><span style="flex:60;background:#f2ede1">NP 60%</span><span style="flex:40;background:#111;color:#f2ede1">EI 40%</span></div>
+    </div>
+    <table class="tabla"><tr><td><span class="sg c">C1</span></td><td><b>Certamen 1</b><small>Días 1–5: ℝⁿ y topología hasta derivada direccional y gradiente</small></td><td class="cu2">Mié 23/12, 10:10 · Sala 04-02</td><td class="pe">30 %<small>NP</small></td></tr><tr><td><span class="sg c">C2</span></td><td><b>Certamen 2</b><small>Días 6 y 8–11: regla de la cadena, Taylor, extremos, Lagrange e integrales dobles</small></td><td class="cu2">Lun 11/01, 10:10 · Sala 04-02</td><td class="pe">35 %<small>NP</small></td></tr><tr><td><span class="sg c">C3</span></td><td><b>Certamen 3</b><small>Días 12 y 14–18: integrales triples y cálculo vectorial hasta Stokes y Gauss</small></td><td class="cu2">Mar 19/01, 10:10 · Sala 04-02</td><td class="pe">35 %<small>NP</small></td></tr><tr><td><span class="sg c ei">EI</span></td><td><b>Evaluación Integradora</b><small>Todo el curso (solo estudiantes no eximidos)</small></td><td class="cu2">Jue 21/01, 08:10 · Sala 04-02</td><td class="pe">40 %<small>NF</small></td></tr></table>
+
+    <h2 id="descargas"><i style="width:0;height:0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid var(--amarillo)"></i>Descargas</h2>
+    <div class="dls"><a class="dl" href="descargas/apunte_u1.pdf?v=af1ca5f8"><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M2 2h18l8 8v24H2z" fill="#fbf8f0" stroke="#111" stroke-width="2.5"/><path d="M20 2v8h8" fill="none" stroke="#111" stroke-width="2.5"/><rect x="6" y="20" width="18" height="7" fill="#e63a2e"/></svg><span><b>Apunte · Unidad 1</b><small>Topología de ℝⁿ.</small></span><span class="tam">0.3 MB</span></a><a class="dl" href="descargas/apunte_anexo_a.pdf?v=10ea7624"><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M2 2h18l8 8v24H2z" fill="#fbf8f0" stroke="#111" stroke-width="2.5"/><path d="M20 2v8h8" fill="none" stroke="#111" stroke-width="2.5"/><rect x="6" y="20" width="18" height="7" fill="#e63a2e"/></svg><span><b>Apunte · Anexo A</b><small>Álgebra lineal de ℝⁿ: el repaso que el curso supone.</small></span><span class="tam">0.3 MB</span></a><a class="dl" href="descargas/listado_u1.pdf?v=91ce1670"><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M2 2h18l8 8v24H2z" fill="#fbf8f0" stroke="#111" stroke-width="2.5"/><path d="M20 2v8h8" fill="none" stroke="#111" stroke-width="2.5"/><rect x="6" y="20" width="18" height="7" fill="#e63a2e"/></svg><span><b>Listado 1</b><small>Ejercicios de la Unidad 1.</small></span><span class="tam">0.5 MB</span></a><a class="dl" href="descargas/syllabus.pdf?v=1fafa57f"><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M2 2h18l8 8v24H2z" fill="#fbf8f0" stroke="#111" stroke-width="2.5"/><path d="M20 2v8h8" fill="none" stroke="#111" stroke-width="2.5"/><rect x="6" y="20" width="18" height="7" fill="#e63a2e"/></svg><span><b>Programa del curso</b><small>Resultados de aprendizaje y evaluación.</small></span><span class="tam">0.2 MB</span></a><a class="dl" href="descargas/cronograma.pdf?v=200f050e"><svg viewBox="0 0 30 36" aria-hidden="true"><path d="M2 2h18l8 8v24H2z" fill="#fbf8f0" stroke="#111" stroke-width="2.5"/><path d="M20 2v8h8" fill="none" stroke="#111" stroke-width="2.5"/><rect x="6" y="20" width="18" height="7" fill="#e63a2e"/></svg><span><b>Cronograma</b><small>Los 20 días de clases: cátedras, ayudantías y evaluaciones.</small></span><span class="tam">0.2 MB</span></a></div>
+  </div>
+</main>
+<script>
+(function(){
+  var J=[{"n": 1, "f": "2026-12-15", "t": "La topología de ℝⁿ: bolas, abiertos, cerrados y compactos", "c": false, "a": "Listado U1 (topología de ℝⁿ).", "u": [1]}, {"n": 2, "f": "2026-12-16", "t": "Funciones de varias variables, gráficas y conjuntos de nivel", "c": false, "a": "Listado U2 (funciones, cuádricas y nivel).", "u": [2]}, {"n": 3, "f": "2026-12-17", "t": "Límites iterados, acotamiento y continuidad", "c": false, "a": "Listado U3 (límites y continuidad).", "u": [3]}, {"n": 4, "f": "2026-12-18", "t": "Derivadas parciales y diferenciabilidad", "c": false, "a": "Listado U4 (parciales y diferenciabilidad).", "u": [4]}, {"n": 5, "f": "2026-12-21", "t": "Plano tangente, gradiente y derivada direccional", "c": false, "a": "Listado U4 (plano tangente y gradiente).", "u": [4]}, {"n": 6, "f": "2026-12-22", "t": "Regla de la cadena", "c": false, "a": "Ejercicios de preparación para C1.", "u": [4]}, {"n": 7, "f": "2026-12-23", "t": "Dudas y Certamen 1", "c": true, "a": "", "u": []}, {"n": 8, "f": "2027-01-04", "t": "Hessiana, Taylor y extremos locales", "c": false, "a": "Listado U4 (Taylor y extremos locales).", "u": [4]}, {"n": 9, "f": "2027-01-05", "t": "Extremos absolutos y multiplicadores de Lagrange", "c": false, "a": "Listado U4 (absolutos y Lagrange).", "u": [4]}, {"n": 10, "f": "2027-01-06", "t": "La integral doble", "c": false, "a": "Listado U5 (integrales dobles).", "u": [5]}, {"n": 11, "f": "2027-01-07", "t": "Cambio de variables, coordenadas polares y aplicaciones de la integral doble", "c": false, "a": "Listado U5 (polares y aplicaciones).", "u": [5]}, {"n": 12, "f": "2027-01-08", "t": "Integrales triples y coordenadas cilíndricas", "c": false, "a": "Ejercicios de preparación para C2.", "u": [5]}, {"n": 13, "f": "2027-01-11", "t": "Dudas y Certamen 2", "c": true, "a": "", "u": []}, {"n": 14, "f": "2027-01-12", "t": "Coordenadas esféricas, aplicaciones e integradores de integrales múltiples", "c": false, "a": "Listado U5 (cilíndricas, esféricas e integradores).", "u": [5]}, {"n": 15, "f": "2027-01-13", "t": "Curvas parametrizadas, campos vectoriales e integral de línea", "c": false, "a": "Listado U6 (curvas e integral de línea).", "u": [6]}, {"n": 16, "f": "2027-01-14", "t": "Campos conservativos y teorema de Green", "c": false, "a": "Listado U6 (conservativos y Green).", "u": [6]}, {"n": 17, "f": "2027-01-15", "t": "Integrales de superficie, rotacional y divergencia", "c": false, "a": "Listado U6 (superficies, rotacional y div.).", "u": [6]}, {"n": 18, "f": "2027-01-18", "t": "Teoremas de Stokes y de Gauss", "c": false, "a": "Ejercicios de preparación para C3.", "u": [6]}, {"n": 19, "f": "2027-01-19", "t": "Dudas y Certamen 3", "c": true, "a": "", "u": []}, {"n": 20, "f": "2027-01-21", "t": "eicell08:10–09:50: Evaluación Integradora (Examen).", "c": true, "a": "", "u": []}],E=[{"s": "C1", "n": "Certamen 1", "f": "2026-12-23"}, {"s": "C2", "n": "Certamen 2", "f": "2027-01-11"}, {"s": "C3", "n": "Certamen 3", "f": "2027-01-19"}, {"s": "EI", "n": "Evaluación Integradora", "f": "2027-01-21"}],D={"2026-12-14": "Lunes 14 de diciembre · Sin clases", "2026-12-15": "Martes 15 de diciembre · Día 1 · Cátedra: Unidad 1, La topología de ℝⁿ: bolas, abiertos, cerrados y compactos · Ayudantía: Listado U1 (topología de ℝⁿ).", "2026-12-16": "Miércoles 16 de diciembre · Día 2 · Cátedra: Unidad 2, Funciones de varias variables, gráficas y conjuntos de nivel · Ayudantía: Listado U2 (funciones, cuádricas y nivel).", "2026-12-17": "Jueves 17 de diciembre · Día 3 · Cátedra: Unidad 3, Límites iterados, acotamiento y continuidad · Ayudantía: Listado U3 (límites y continuidad).", "2026-12-18": "Viernes 18 de diciembre · Día 4 · Cátedra: Unidad 4, Derivadas parciales y diferenciabilidad · Ayudantía: Listado U4 (parciales y diferenciabilidad).", "2026-12-21": "Lunes 21 de diciembre · Día 5 · Cátedra: Unidad 4, Plano tangente, gradiente y derivada direccional · Ayudantía: Listado U4 (plano tangente y gradiente).", "2026-12-22": "Martes 22 de diciembre · Día 6 · Cátedra: Unidad 4, Regla de la cadena · Ayudantía: Ejercicios de preparación para C1.", "2026-12-23": "Miércoles 23 de diciembre · Día 7 · Dudas de 08:10 a 10:00 y Certamen 1 a las 10:10 (Sala 04-02) · sin ayudantía", "2026-12-24": "Jueves 24 de diciembre · Sin clases", "2026-12-25": "Viernes 25 de diciembre · Feriado · Navidad", "2026-12-28": "Lunes 28 de diciembre · Sin clases", "2026-12-29": "Martes 29 de diciembre · Sin clases", "2026-12-30": "Miércoles 30 de diciembre · Sin clases", "2026-12-31": "Jueves 31 de diciembre · Sin clases", "2027-01-01": "Viernes 1 de enero · Feriado · Año Nuevo", "2027-01-04": "Lunes 4 de enero · Día 8 · Cátedra: Unidad 4, Hessiana, Taylor y extremos locales · Ayudantía: Listado U4 (Taylor y extremos locales).", "2027-01-05": "Martes 5 de enero · Día 9 · Cátedra: Unidad 4, Extremos absolutos y multiplicadores de Lagrange · Ayudantía: Listado U4 (absolutos y Lagrange).", "2027-01-06": "Miércoles 6 de enero · Día 10 · Cátedra: Unidad 5, La integral doble · Ayudantía: Listado U5 (integrales dobles).", "2027-01-07": "Jueves 7 de enero · Día 11 · Cátedra: Unidad 5, Cambio de variables, coordenadas polares y aplicaciones de la integral doble · Ayudantía: Listado U5 (polares y aplicaciones).", "2027-01-08": "Viernes 8 de enero · Día 12 · Cátedra: Unidad 5, Integrales triples y coordenadas cilíndricas · Ayudantía: Ejercicios de preparación para C2.", "2027-01-11": "Lunes 11 de enero · Día 13 · Dudas de 08:10 a 10:00 y Certamen 2 a las 10:10 (Sala 04-02) · sin ayudantía", "2027-01-12": "Martes 12 de enero · Día 14 · Cátedra: Unidad 5, Coordenadas esféricas, aplicaciones e integradores de integrales múltiples · Ayudantía: Listado U5 (cilíndricas, esféricas e integradores).", "2027-01-13": "Miércoles 13 de enero · Día 15 · Cátedra: Unidad 6, Curvas parametrizadas, campos vectoriales e integral de línea · Ayudantía: Listado U6 (curvas e integral de línea).", "2027-01-14": "Jueves 14 de enero · Día 16 · Cátedra: Unidad 6, Campos conservativos y teorema de Green · Ayudantía: Listado U6 (conservativos y Green).", "2027-01-15": "Viernes 15 de enero · Día 17 · Cátedra: Unidad 6, Integrales de superficie, rotacional y divergencia · Ayudantía: Listado U6 (superficies, rotacional y div.).", "2027-01-18": "Lunes 18 de enero · Día 18 · Cátedra: Unidad 6, Teoremas de Stokes y de Gauss · Ayudantía: Ejercicios de preparación para C3.", "2027-01-19": "Martes 19 de enero · Día 19 · Dudas de 08:10 a 10:00 y Certamen 3 a las 10:10 (Sala 04-02) · sin ayudantía", "2027-01-20": "Miércoles 20 de enero · Sin clases", "2027-01-21": "Jueves 21 de enero · Día 20 · Evaluación Integradora, todo el curso (08:10, Sala 04-02)", "2027-01-22": "Viernes 22 de enero · Sin clases"};
+  var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var DIA=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  function F(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+  function larga(d){return DIA[d.getDay()]+" "+d.getDate()+" de "+MES[d.getMonth()]}
+  var h=new Date();h=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+  var CAT=J.filter(function(j){return !j.c});
+  var hechas=J.filter(function(j){return F(j.f)<h}).length;
+  document.getElementById('a-v').textContent=hechas+" de "+J.length;
+  document.querySelectorAll('.avance i').forEach(function(i,k){if(k<hechas)i.classList.add('ok')});
+  var p=J.find(function(j){return F(j.f)>=h});
+  if(p){
+    var dd=Math.round((F(p.f)-h)/864e5);
+    var qu=p.c?"Próxima evaluación":"Próxima cátedra";
+    document.getElementById('e-k').textContent=dd===0?"Hoy":(hechas===0?"El curso comienza en "+dd+" día"+(dd>1?"s":""):qu+" · en "+dd+" día"+(dd>1?"s":""));
+    var lv=larga(F(p.f));document.getElementById('e-v').textContent=lv.charAt(0).toUpperCase()+lv.slice(1);
+    document.getElementById('e-s').textContent=p.t+(p.u.length?" (Unidad "+p.u.join(" y ")+")":"")+(p.a?". Ayudantía: "+p.a:"");
+  } else { document.getElementById('e-k').textContent="Curso terminado"; }
+  var e=E.slice().sort(function(a,b){return F(a.f)-F(b.f)}).find(function(e){return F(e.f)>=h});
+  if(e){var de=Math.round((F(e.f)-h)/864e5);document.getElementById('p-v').textContent=e.n;
+    document.getElementById('p-s').textContent=larga(F(e.f))+(de===0?" · hoy":" · en "+de+" día"+(de>1?"s":""));}
+  var det=document.getElementById('detalle'),sel=null;
+  document.querySelectorAll('.dia').forEach(function(b){
+    if(F(b.dataset.d).getTime()===h.getTime())b.classList.add('hoy');
+    b.addEventListener('click',function(){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');det.textContent=D[b.dataset.d]});
+  });
+  var pa=J.find(function(j){return F(j.f)>=h&&j.a});
+  if(pa){var li=document.querySelector('.ay-lista li[data-d="'+pa.f+'"]');if(li)li.classList.add('prox')}
+  var pd=p&&document.querySelector('.dia[data-d="'+p.f+'"]');
+  if(pd){sel=pd;pd.classList.add('sel');det.textContent=D[p.f]}
+})();
+</script>
+<footer class="pie"><div class="wrap"><span>Ignacio Ruminot Aburto · UCSC</span><span><a href="mailto:Ignacio.Ruminot@ucsc.cl">Ignacio.Ruminot@ucsc.cl</a> · <a href="https://github.com/iruminot">github.com/iruminot</a></span></div></footer>
+
+<script>
+(function(){
+  var ls=[].slice.call(document.querySelectorAll('.indice a'));
+  var hs=ls.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function marca(){
+    if(document.documentElement.classList.contains('captura'))return;
+    var y=window.scrollY+140,k=0;
+    hs.forEach(function(h,i){if(h&&h.getBoundingClientRect().top+window.scrollY<=y)k=i});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)k=hs.length-1;
+    ls.forEach(function(a,i){a.classList.toggle('on',i===k)});
+  }
+  window.addEventListener('scroll',marca,{passive:true});marca();
+})();
+</script>
+</body></html>

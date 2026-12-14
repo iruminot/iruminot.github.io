@@ -1,40 +1,114 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ignacio Ruminot Aburto</title>
-<meta name="description" content="Enseño cálculo, álgebra y ecuaciones diferenciales en carreras de ingeniería y arquitectura. Desarrollo material interactivo para que mis estudiantes exploren los conceptos de cada curso.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/sitio.css">
-</head>
-<body>
-<div class="top"><div class="wrap"><a class="brand" href="">Ignacio Ruminot Aburto</a><nav class="nav" aria-label="Secciones"><a href="" aria-current=page>Inicio</a><a href="docencia/">Docencia</a><a href="presentaciones/">Presentaciones</a></nav></div></div>
-<main><div class="wrap">
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ignacio Ruminot Aburto · Variante C1 · Barra lateral</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+.uni{border:3px solid var(--ink);background:var(--papel)}
+.uni-h{display:flex;justify-content:space-between;align-items:center;gap:10px 20px;flex-wrap:wrap;padding:14px 18px;background:var(--ink);color:var(--bg)}
+.uni-s{font:400 24px var(--display);margin-right:12px}
+.uni-n{font:400 16px var(--lectura);font-style:italic;opacity:.85}
+.uni-t{font:500 12px var(--mono);opacity:.8}
+.an{display:grid;grid-template-columns:118px minmax(0,1fr);border-top:3px solid var(--ink)}
+.an-y{font:400 30px/1 var(--display);letter-spacing:-.02em;padding:18px 14px;border-right:3px solid var(--ink);background:var(--bg)}
+.sm{padding:16px 18px 18px}
+.sm + .sm{border-top:1.5px dashed var(--ink)}
+.sm-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sm-n{font:500 13px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.sm-c{font-size:13px;color:var(--muted);margin-left:auto}
+.sello{font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;background:var(--rojo);color:#fff;padding:3px 8px}
+.sm.ahora{background:#fff8d6;box-shadow:inset 6px 0 0 var(--rojo)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tiles .cu{border:1.5px solid var(--ink);background:var(--papel)}
+.mapa-pie{margin-top:14px}
+@media(max-width:640px){.an{grid-template-columns:1fr}.an-y{border-right:0;border-bottom:1.5px solid var(--ink);font-size:26px;padding:12px 14px}.sm{padding:14px}}
 
-<section class="hero">
-  <div class="avatar" aria-hidden="true">IR</div>
-  <div>
-    <p class="eyebrow">Profesor</p>
+.prosa{font:400 19px/1.6 var(--lectura)}
+.prosa p+p{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 12.5px var(--mono);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px}
+.cont{font:400 18px/1.7 var(--lectura)}
+.formas{display:flex;gap:6px;align-items:center}
+.formas i{display:block;width:16px;height:16px}
+
+.c1{display:grid;grid-template-columns:290px minmax(0,1fr);gap:60px;padding-top:28px;align-items:start}
+.lado{position:sticky;top:20px}
+.lado .foto{position:relative;margin:0 14px 26px 0}
+.lado .foto:after{content:"";position:absolute;left:14px;top:14px;width:100%;height:100%;background:var(--amarillo);z-index:-1}
+.lado h1{font:400 34px/.95 var(--display);text-transform:uppercase;letter-spacing:-.02em;margin:10px 0 12px}
+.lado .cargo{font:400 16.5px/1.45 var(--lectura)}
+.lado .cargo em{color:var(--muted)}
+.lado .formas{margin:20px 0}
+.lado .cont{font-size:16px}
+.indice{display:flex;flex-direction:column;gap:6px;margin:22px 0 24px}
+.indice a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:3px solid var(--ink);background:var(--papel);text-decoration:none;transition:background .15s,color .15s}
+.indice .f{width:18px;height:18px;display:block}
+.indice b{display:block;font:400 15px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.indice small{display:block;font:500 11.5px var(--mono);color:var(--muted);margin-top:3px}
+.indice .num{font:500 11px var(--mono);color:var(--muted)}
+.indice a:hover{background:var(--bg)}
+.indice a.on{background:var(--ink);color:var(--bg)}
+.indice a.on small,.indice a.on .num{color:#cfc7b6}
+.indice a.on .f.k{background:var(--bg)!important}
+@media(max-width:900px){.indice{display:grid;grid-template-columns:1fr 1fr}}
+/* cursos más compactos */
+.tiles{grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:8px}
+.tiles .cu{grid-template-columns:34px 1fr;gap:10px;padding:8px 10px}
+.tiles .cu .ic{width:34px;height:34px}
+.tiles .cu b{font-size:13.5px}
+.tiles .cu .cd{font-size:11px}
+.sm{padding:12px 16px 14px}
+.sm-h{margin-bottom:9px}
+.an-y{font-size:26px;padding:14px 12px}
+.an{grid-template-columns:96px minmax(0,1fr)}
+.cuerpo h2{font:400 15px var(--display);text-transform:uppercase;letter-spacing:.06em;margin:0 0 18px;display:flex;align-items:center;gap:12px;padding-top:44px}
+.cuerpo h2:first-child{padding-top:0}
+.cuerpo h2 i{display:inline-block;width:14px;height:14px}
+.cuerpo .prosa{font-size:21px;border-bottom:3px solid var(--ink);padding-bottom:30px}
+@media(max-width:900px){.c1{grid-template-columns:1fr;gap:30px}.lado{position:static}.lado .foto{max-width:200px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#e63a2e"/><rect class="mul" x="14" y="0" width="20" height="20" fill="#1f4fb4"/></svg>Ignacio Ruminot</a><nav class="nav"><a href="index.html" aria-current="page">Inicio</a><a href="cursos/">Cursos</a><a href="index.html#charlas">Charlas</a><a href="#contacto">Contacto</a></nav></div></header>
+<main class="wrap c1">
+  <aside class="lado">
+    
+    <div class="cap">Profesor · Matemática</div>
     <h1>Ignacio Ruminot Aburto</h1>
-    <p class="affil">Departamento de Matemática y Física Aplicadas, Facultad de Ingeniería<span>Universidad Católica de la Santísima Concepción (UCSC)</span></p>
-    <p class="lede">Enseño cálculo, álgebra y ecuaciones diferenciales en carreras de ingeniería y arquitectura. Desarrollo material interactivo para que mis estudiantes exploren los conceptos de cada curso.</p>
-    <div class="links"><a href="mailto:Ignacio.Ruminot@ucsc.cl">Ignacio.Ruminot@ucsc.cl</a><a href="https://github.com/iruminot">GitHub</a></div>
+    <p class="cargo">Departamento de Matemática y Física Aplicadas, Facultad de Ingeniería<br><em>Universidad Católica de la Santísima Concepción</em></p>
+    <nav class="indice" aria-label="En esta página">
+      <a href="#sobre" class="on"><i class="f" style="background:var(--amarillo)"></i><span><b>Sobre mí</b><small>Qué enseño y cómo</small></span><span class="num">01</span></a>
+      <a href="#areas"><i class="f k" style="background:var(--ink);border-radius:50%"></i><span><b>Áreas</b><small>5 temas</small></span><span class="num">02</span></a>
+      <a href="#cursos"><i class="f" style="background:var(--azul)"></i><span><b>Cursos</b><small>10 cursos · 4 periodos</small></span><span class="num">03</span></a>
+      <a href="#charlas"><i class="f" style="background:var(--rojo);border-radius:50%"></i><span><b>Charlas</b><small>Presentaciones</small></span><span class="num">04</span></a>
+    </nav>
+    <p class="cont"><a href="mailto:Ignacio.Ruminot@ucsc.cl">Ignacio.Ruminot@ucsc.cl</a><br><a href="https://github.com/iruminot">github.com/iruminot</a></p>
+  </aside>
+  <div class="cuerpo">
+    <h2 id="sobre"><i style="background:var(--amarillo)"></i>Sobre mí</h2>
+    <section class="prosa"><p>Enseño cálculo, álgebra y ecuaciones diferenciales en carreras de ingeniería, arquitectura y negocios. Me interesa que la matemática se vea y se pueda manipular: por eso cada curso tiene apuntes propios y material interactivo.</p></section>
+    <h2 id="areas"><i style="background:var(--ink);border-radius:50%"></i>Áreas</h2>
+    <div class="chips"><span class="chip">Cálculo</span><span class="chip">Álgebra lineal</span><span class="chip">Ecuaciones diferenciales</span><span class="chip">Métodos numéricos</span><span class="chip">Material interactivo</span></div>
+    <h2 id="cursos"><i style="background:var(--azul)"></i>Cursos</h2>
+    <div class="uni"><div class="uni-h"><div><span class="uni-s">UCSC</span><span class="uni-n">Universidad Católica de la Santísima Concepción</span></div><span class="uni-t">8 asignaturas · 10 cursos</span></div><div class="an" id="a2027"><div class="an-y">2027</div><div class="an-s"><div class="sm ahora"><div class="sm-h"><span class="sm-n">Verano</span><span class=sello>Ahora</span><span class="sm-c">1 curso</span></div><div class="tiles"><a class="cu" href="cursos/2027-v/in1524c/"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">∂</text></svg><span class="nm"><b>Cálculo en varias variables</b><span class="cd">IN1524C</span></span></a></div></div></div></div><div class="an" id="a2026"><div class="an-y">2026</div><div class="an-s"><div class="sm"><div class="sm-h"><span class="sm-n">Segundo semestre</span><span class="sm-c">5 cursos</span></div><div class="tiles"><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">∂</text></svg><span class="nm"><b>Cálculo en varias variables</b><span class="cd">IN1524C</span></span></div><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">∫</text></svg><span class="nm"><b>Cálculo II</b><span class="cd">IN1523C</span></span></div><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="3" width="50" height="50" fill="#e63a2e"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">ℝ</text></svg><span class="nm"><b>Álgebra</b><span class="cd">IN1514C</span></span></div><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,2 54,54 2,54" fill="#f5c400"/><text x="28" y="48" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="18" fill="#111">y′</text></svg><span class="nm"><b>Ecuaciones diferenciales</b><span class="cd">IN1526C</span></span></div><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M12 54 A16 16 0 0 1 44 54 Z" fill="#111"/><rect x="2" y="2" width="52" height="52" fill="none" stroke="#111" stroke-width="2"/><text x="28" y="30" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#111">∠</text></svg><span class="nm"><b>Fundamentos matemáticos II</b><span class="cd">IN1481C</span></span></div></div></div><div class="sm"><div class="sm-h"><span class="sm-n">Primer semestre</span><span class="sm-c">3 cursos</span></div><div class="tiles"><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="24" fill="#fff">f′</text></svg><span class="nm"><b>Cálculo I</b><span class="cd">IN1515C</span></span></div><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">∫</text></svg><span class="nm"><b>Cálculo II</b><span class="cd">IN1523C</span></span></div><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="3" width="50" height="50" fill="#e63a2e"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#fff">A</text></svg><span class="nm"><b>Álgebra lineal</b><span class="cd">IN1522C</span></span></div></div></div></div></div><div class="an" id="a2025"><div class="an-y">2025</div><div class="an-s"><div class="sm"><div class="sm-h"><span class="sm-n">Segundo semestre</span><span class="sm-c">1 curso</span></div><div class="tiles"><div class="cu"><svg class="ic" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><path d="M12 54 A16 16 0 0 1 44 54 Z" fill="#111"/><rect x="2" y="2" width="52" height="52" fill="none" stroke="#111" stroke-width="2"/><text x="28" y="30" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="28" fill="#111">%</text></svg><span class="nm"><b>Matemática para Negocios II</b><span class="cd">IN0071C</span></span></div></div></div></div></div></div><div class="mapa-pie"><div class="ley"><span><svg class="ic" width="16" height="16" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="#1f4fb4"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="24" fill="#fff"></text></svg>Cálculo</span><span><svg class="ic" width="16" height="16" viewBox="0 0 56 56" aria-hidden="true"><rect x="3" y="3" width="50" height="50" fill="#e63a2e"/><text x="28" y="37" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="24" fill="#fff"></text></svg>Álgebra</span><span><svg class="ic" width="16" height="16" viewBox="0 0 56 56" aria-hidden="true"><polygon points="28,2 54,54 2,54" fill="#f5c400"/><text x="28" y="48" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="18" fill="#111"></text></svg>Ecuaciones diferenciales</span><span><svg class="ic" width="16" height="16" viewBox="0 0 56 56" aria-hidden="true"><path d="M12 54 A16 16 0 0 1 44 54 Z" fill="#111"/><rect x="2" y="2" width="52" height="52" fill="none" stroke="#111" stroke-width="2"/><text x="28" y="30" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-style="italic" font-weight="600" font-size="24" fill="#111"></text></svg>Matemática para arquitectura y negocios</span></div></div>
+    <h2 id="charlas"><i style="background:var(--rojo);border-radius:50%"></i>Charlas</h2>
+    <p class="cont">Presentaciones y material de divulgación.</p>
   </div>
-</section>
-<section class="section">
-  <div class="cards">
-    <a class="card" href="docencia/"><h3>Docencia</h3><p>Mis cursos por año y semestre, con sus unidades y el material de cada una.</p><span class="go">Ver cursos →</span></a>
-    <a class="card" href="docencia/laboratorio/"><h3>Laboratorios interactivos</h3><p>Un laboratorio por curso, con visualizaciones y ejercicios: series, integrales múltiples, ecuaciones diferenciales, matrices y vectores.</p><span class="go">Abrir el laboratorio →</span></a>
-    <a class="card" href="presentaciones/"><h3>Presentaciones</h3><p>Charlas, exposiciones y material de presentaciones.</p><span class="go">Ver presentaciones →</span></a>
-  </div>
-</section>
-<section class="section">
-  <h2>Cursos este semestre</h2>
-  <p class="muted" style="margin-top:-6px">2026 · Segundo semestre</p>
-  <ul><li><a href="docencia/2026-2/calculo-varias-variables/">Cálculo en varias variables</a> <span class="code">IN1524C</span></li><li><a href="docencia/2026-2/ecuaciones-diferenciales/">Ecuaciones Diferenciales</a> <span class="code">IN1526C</span></li><li><a href="docencia/2026-2/fundamentos-matematicos-2/">Fundamentos Matemáticos II</a> <span class="code">IN1481C</span></li><li><a href="docencia/2026-2/calculo-ii/">Cálculo II</a> <span class="code">IN1523C</span></li><li><a href="docencia/2026-2/algebra/">Álgebra</a> <span class="code">IN1514C</span></li></ul>
-</section>
-</div></main>
-<footer><div class="wrap"><span>Ignacio Ruminot Aburto · Universidad Católica de la Santísima Concepción (UCSC)</span><span><a href="mailto:Ignacio.Ruminot@ucsc.cl">Ignacio.Ruminot@ucsc.cl</a></span></div></footer>
-</body>
-</html>
+</main>
+<script>
+(function(){
+  var ls=[].slice.call(document.querySelectorAll('.indice a'));
+  var hs=ls.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function marca(){
+    if(document.documentElement.classList.contains('captura'))return;
+    var y=window.scrollY+140, k=0;
+    hs.forEach(function(h,i){if(h&&h.offsetTop<=y)k=i});
+    if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)k=hs.length-1;
+    ls.forEach(function(a,i){a.classList.toggle('on',i===k)});
+  }
+  window.addEventListener('scroll',marca,{passive:true});marca();
+})();
+</script>
+<footer class="pie" id="contacto"><div class="wrap"><span>Ignacio Ruminot Aburto · UCSC</span><span><a href="mailto:Ignacio.Ruminot@ucsc.cl">Ignacio.Ruminot@ucsc.cl</a> · <a href="https://github.com/iruminot">github.com/iruminot</a></span></div></footer>
+
+
+</body></html>
