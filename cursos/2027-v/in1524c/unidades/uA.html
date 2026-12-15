@@ -1,4 +1,4 @@
-<!doctype html><html lang="es" class="bauhaus unidad"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<!doctype html><html lang="es" class="bauhaus unidad"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}</style><style>#pr-guion-panel{display:none!important}</style></head><body>
 <title>Unidad 1 · Topología de ℝⁿ</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1212,7 +1212,7 @@ Las dos maneras coinciden (Figura&nbsp;<a class="ref" href="#fig:sintesis-u1">A.
 <div id="pres" hidden role="dialog" aria-label="Presentación de la clase">
   <div id="escenario"></div>
   <div id="pr-guion-panel" hidden></div>
-  <div class="controles"><button type="button" id="pr-ant" aria-label="Anterior">←</button><span id="pr-cont"></span><button type="button" id="pr-sig" aria-label="Siguiente">→</button><button type="button" id="pr-guion" title="Guion del profesor (tecla G)">Guion</button><button type="button" id="pr-full">Pantalla completa</button><button type="button" id="pr-salir" aria-label="Salir">✕</button></div>
+  <div class="controles"><button type="button" id="pr-ant" aria-label="Anterior">←</button><span id="pr-cont"></span><button type="button" id="pr-sig" aria-label="Siguiente">→</button><button type="button" id="pr-guion" hidden></button><button type="button" id="pr-full">Pantalla completa</button><button type="button" id="pr-salir" aria-label="Salir">✕</button></div>
   <div class="barra"><div id="pr-barra"></div></div>
 </div>
 
@@ -2645,7 +2645,7 @@ document.addEventListener("keydown", (e) => {
 
 /* GUION-JS:INICIO */
 /* ================================================================ guion del profesor
-   Cada lámina puede traer <div class="guion" data-min="N">…</div>: no se proyecta.
+   Cada lámina puede traer : no se proyecta.
    Tecla G (o el botón «Guion») abre una ventana para la pantalla del profesor que sigue a la presentación:
    lámina y paso actuales, el guion, los minutos previstos, un reloj y la lámina que sigue.
    Las flechas también funcionan en esa ventana. Si el navegador bloquea la ventana, el guion aparece
